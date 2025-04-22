@@ -1,0 +1,2213 @@
+	; Module start
+	.compiler_version	"TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler v1.1r8 Build 22011964"
+	.compiler_invocation	"ctc -f cc2432a --dep-file=MKMath.d -c99 --fp-model=3cflnrSTz -D__CPU__=tc37x -D__CPU_TC37X__ --core=tc1.6.2 --fp-model=+float -D__CPU__=tc37x -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Balance -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Battery -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\FOC -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\IMU -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Image -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Menu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\PurpleMood -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Vofa -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Configurations -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore\\\\Compilers -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A\\\\_Reg -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If\\\\Ccu6If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\StdIf -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Bsp -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Comm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\General -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Math -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Time -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\_Utilities -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Asc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Lin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Spi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Icu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmBc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TPwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TimerWithTrigger -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Irq -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Trap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Adc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Crc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Eth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\IncrEnc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\In -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Trig -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Io -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiMaster -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiSlave -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Impl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\DataHandling -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\InternalMux -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_PinMap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_common -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_components -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_device -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\user -g2 -w544 -w557 -t4 --language=+volatile -N0 -O0 -Y0 -Z0 --compact-max-size=200 --misrac-version=2004 -o code/IMU/MKMath.src ../code/IMU/MKMath.c"
+	.compiler_name		"ctc"
+	;source	'../code/IMU/MKMath.c'
+
+	
+$TC162
+	
+	.sdecl	'.text.MKMath.myRsqrt',code,cluster('myRsqrt')
+	.sect	'.text.MKMath.myRsqrt'
+	.align	2
+	
+	.global	myRsqrt
+; Function myRsqrt
+.L50:
+myRsqrt:	.type	func
+	movh	d15,#16128
+.L238:
+	mul.f	d0,d4,d15
+.L168:
+	mov	d15,#23174
+	addih	d15,d15,#24375
+.L239:
+	sha	d4,#-1
+.L167:
+	sub	d15,d4
+.L240:
+	movh	d1,#16320
+.L241:
+	mul.f	d0,d0,d15
+.L169:
+	msub.f	d0,d1,d0,d15
+.L242:
+	mul.f	d2,d15,d0
+.L170:
+	j	.L2
+.L2:
+	ret
+.L121:
+	
+__myRsqrt_function_end:
+	.size	myRsqrt,__myRsqrt_function_end-myRsqrt
+.L75:
+	; End of function
+	
+	.sdecl	'.text.MKMath.myabs_f',code,cluster('myabs_f')
+	.sect	'.text.MKMath.myabs_f'
+	.align	2
+	
+	.global	myabs_f
+; Function myabs_f
+.L52:
+myabs_f:	.type	func
+	mov	d15,#0
+.L247:
+	cmp.f	d15,d4,d15
+	jnz.t	d15:0,.L3
+.L248:
+	j	.L4
+.L3:
+	insn.t	d4,d4:31,d4:31
+.L4:
+	mov	d2,d4
+.L171:
+	j	.L5
+.L5:
+	ret
+.L127:
+	
+__myabs_f_function_end:
+	.size	myabs_f,__myabs_f_function_end-myabs_f
+.L80:
+	; End of function
+	
+	.sdecl	'.text.MKMath.mx_sin',code,cluster('mx_sin')
+	.sect	'.text.MKMath.mx_sin'
+	.align	2
+	
+	.global	mx_sin
+; Function mx_sin
+.L54:
+mx_sin:	.type	func
+	mov	d15,#0
+.L361:
+	cmp.f	d15,d4,d15
+	jnz.t	d15:0,.L6
+.L362:
+	mov.u	d15,#63875
+	addih	d15,d15,#16290
+.L363:
+	mov.u	d0,#33147
+	addih	d0,d0,#16079
+.L364:
+	msub.f	d15,d15,d4,d0
+.L365:
+	mul.f	d15,d4,d15
+.L172:
+	j	.L7
+.L6:
+	mov.u	d15,#33147
+	addih	d15,d15,#16079
+.L366:
+	mov.u	d0,#63875
+	addih	d0,d0,#16290
+.L367:
+	madd.f	d15,d0,d4,d15
+.L368:
+	mul.f	d15,d4,d15
+.L7:
+	mov	d0,#0
+.L369:
+	cmp.f	d0,d15,d0
+	jnz.t	d0:0,.L8
+.L370:
+	movh	d0,#16256
+.L371:
+	sub.f	d0,d15,d0
+.L372:
+	mov	d1,#26214
+	addih	d1,d1,#15974
+.L373:
+	movh	d2,#16256
+.L374:
+	madd.f	d0,d2,d0,d1
+.L375:
+	mul.f	d2,d15,d0
+.L173:
+	j	.L9
+.L8:
+	movh	d0,#16256
+.L376:
+	add.f	d0,d15,d0
+.L377:
+	mov	d1,#26214
+	addih	d1,d1,#48742
+.L378:
+	movh	d2,#16256
+.L379:
+	madd.f	d0,d2,d0,d1
+.L380:
+	mul.f	d2,d15,d0
+.L9:
+	j	.L10
+.L10:
+	ret
+.L157:
+	
+__mx_sin_function_end:
+	.size	mx_sin,__mx_sin_function_end-mx_sin
+.L110:
+	; End of function
+	
+	.sdecl	'.text.MKMath.my_sin',code,cluster('my_sin')
+	.sect	'.text.MKMath.my_sin'
+	.align	2
+	
+	.global	my_sin
+; Function my_sin
+.L56:
+my_sin:	.type	func
+	mov	d8,#1
+.L175:
+	mov	d15,#4058
+	addih	d15,d15,#16457
+.L253:
+	cmp.f	d15,d4,d15
+	and	d15,#6
+	ne	d15,d15,#0
+.L254:
+	jeq	d15,#0,.L11
+.L255:
+	mov	d15,#4058
+	addih	d15,d15,#16457
+.L256:
+	sub.f	d4,d4,d15
+.L257:
+	mov	d8,#-1
+.L11:
+	call	mx_sin
+.L174:
+	itof	d15,d8
+.L258:
+	mul.f	d2,d2,d15
+.L259:
+	j	.L12
+.L12:
+	ret
+.L130:
+	
+__my_sin_function_end:
+	.size	my_sin,__my_sin_function_end-my_sin
+.L85:
+	; End of function
+	
+	.sdecl	'.text.MKMath.my_cos',code,cluster('my_cos')
+	.sect	'.text.MKMath.my_cos'
+	.align	2
+	
+	.global	my_cos
+; Function my_cos
+.L58:
+my_cos:	.type	func
+	mov	d8,#1
+.L177:
+	mov	d15,#4058
+	addih	d15,d15,#16329
+.L264:
+	add.f	d4,d4,d15
+.L265:
+	mov	d15,#4058
+	addih	d15,d15,#16457
+.L266:
+	cmp.f	d15,d4,d15
+	and	d15,#6
+	ne	d15,d15,#0
+.L267:
+	jeq	d15,#0,.L13
+.L268:
+	mov	d8,#-1
+.L269:
+	mov	d15,#4058
+	addih	d15,d15,#16457
+.L270:
+	sub.f	d4,d4,d15
+.L13:
+	call	my_sin
+.L176:
+	itof	d15,d8
+.L271:
+	mul.f	d2,d2,d15
+.L272:
+	j	.L14
+.L14:
+	ret
+.L134:
+	
+__my_cos_function_end:
+	.size	my_cos,__my_cos_function_end-my_cos
+.L90:
+	; End of function
+	
+	.sdecl	'.text.MKMath.my_asin',code,cluster('my_asin')
+	.sect	'.text.MKMath.my_asin'
+	.align	2
+	
+	.global	my_asin
+; Function my_asin
+.L60:
+my_asin:	.type	func
+	mov	d8,d4
+.L178:
+	mov	d9,#1
+.L179:
+	mov	e10,d8,d8
+.L385:
+	j	.L15
+.L16:
+	mov	d4,d11
+.L180:
+	call	myabs_f
+.L181:
+	mov.u	d15,#49045
+	addih	d15,d15,#13270
+.L386:
+	cmp.f	d15,d2,d15
+	extr.u	d15,d15,#0,#1
+.L387:
+	jeq	d15,#0,.L17
+.L388:
+	j	.L18
+.L17:
+	mul	d15,d9,#2
+.L389:
+	add	d15,#-1
+	itof	d15,d15
+.L182:
+	mul.f	d0,d11,d15
+.L183:
+	mul	d15,d9,#2
+.L390:
+	add	d15,#-1
+	itof	d15,d15
+.L391:
+	mul.f	d15,d0,d15
+.L392:
+	mul.f	d15,d15,d8
+.L393:
+	mul.f	d0,d15,d8
+.L394:
+	mul	d15,d9,#2
+.L395:
+	mul	d1,d9,#2
+.L396:
+	add	d1,#1
+.L397:
+	mul	d15,d1
+	itof	d15,d15
+.L398:
+	div.f	d11,d0,d15
+.L184:
+	add	d9,#1
+.L186:
+	add.f	d10,d10,d11
+.L15:
+	mov	d4,d11
+.L185:
+	call	myabs_f
+.L187:
+	mov.u	d15,#49045
+	addih	d15,d15,#13270
+.L399:
+	cmp.f	d15,d2,d15
+	and	d15,#6
+	ne	d15,d15,#0
+.L400:
+	jne	d15,#0,.L16
+.L18:
+	mov	d2,d10
+.L188:
+	j	.L19
+.L19:
+	ret
+.L160:
+	
+__my_asin_function_end:
+	.size	my_asin,__my_asin_function_end-my_asin
+.L115:
+	; End of function
+	
+	.sdecl	'.text.MKMath.fast_atan2',code,cluster('fast_atan2')
+	.sect	'.text.MKMath.fast_atan2'
+	.align	2
+	
+	.global	fast_atan2
+; Function fast_atan2
+.L62:
+fast_atan2:	.type	func
+	mov	e8,d5,d4
+.L190:
+	extr.u	d15,d8,#23,#8
+.L191:
+	jeq	d15,#0,.L20
+.L192:
+	extr.u	d15,d9,#23,#8
+.L193:
+	eq	d15,d15,#0
+	jeq	d15,#0,.L21
+.L20:
+	mov	d2,#0
+.L194:
+	j	.L22
+.L21:
+	mov	d4,d8
+.L195:
+	call	myabs_f
+.L189:
+	mov	d10,d2
+.L197:
+	mov	d4,d9
+.L198:
+	call	myabs_f
+.L196:
+	mov	d3,d2
+.L200:
+	cmp.f	d15,d10,d3
+	jnz.t	d15:0,.L23
+.L277:
+	div.f	d2,d3,d10
+.L199:
+	j	.L24
+.L23:
+	div.f	d2,d10,d3
+.L24:
+	mov.u	d15,#32897
+	addih	d15,d15,#15232
+.L278:
+	cmp.f	d15,d2,d15
+	jnz.t	d15:0,.L25
+.L279:
+	movh	d15,#17280
+.L280:
+	mul.f	d15,d2,d15
+.L281:
+	movh	d0,#16128
+.L282:
+	sub.f	d0,d15,d0
+.L202:
+	ftoiz	d1,d0
+.L203:
+	itof	d15,d1
+.L283:
+	sub.f	d0,d0,d15
+.L284:
+	mul	d15,d1,#4
+.L285:
+	movh.a	a15,#@his(fast_atan_table)
+	lea	a15,[a15]@los(fast_atan_table)
+.L286:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d2,[a15]
+.L201:
+	add	d15,d1,#1
+.L287:
+	mul	d15,d15,#4
+.L288:
+	movh.a	a15,#@his(fast_atan_table)
+	lea	a15,[a15]@los(fast_atan_table)
+.L289:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d4,[a15]
+.L290:
+	mul	d15,d1,#4
+.L291:
+	movh.a	a15,#@his(fast_atan_table)
+	lea	a15,[a15]@los(fast_atan_table)
+.L292:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d15,[a15]
+.L293:
+	sub.f	d15,d4,d15
+.L294:
+	madd.f	d2,d2,d15,d0
+.L204:
+	j	.L26
+.L25:
+.L26:
+	cmp.f	d15,d3,d10
+	extr.u	d15,d15,#2,#1
+.L295:
+	jeq	d15,#0,.L27
+.L296:
+	mov	d15,#0
+.L206:
+	cmp.f	d15,d9,d15
+.L207:
+	and	d15,#6
+	ne	d15,d15,#0
+.L297:
+	jeq	d15,#0,.L28
+.L298:
+	mov	d15,#0
+.L208:
+	cmp.f	d15,d8,d15
+.L209:
+	and	d15,#6
+	ne	d15,d15,#0
+.L299:
+	jne	d15,#0,.L29
+.L300:
+	insn.t	d2,d2:31,d2:31
+.L301:
+	j	.L30
+.L29:
+.L30:
+	j	.L31
+.L28:
+	mov	d0,#4059
+.L205:
+	addih	d0,d0,#16457
+.L302:
+	mov	d15,#0
+.L211:
+	cmp.f	d15,d8,d15
+.L212:
+	and	d15,#6
+	ne	d15,d15,#0
+.L303:
+	jne	d15,#0,.L32
+.L304:
+	sub.f	d2,d2,d0
+.L210:
+	j	.L33
+.L32:
+	sub.f	d2,d0,d2
+.L33:
+.L31:
+	j	.L34
+.L27:
+	mov	d15,#0
+.L214:
+	cmp.f	d15,d8,d15
+.L215:
+	and	d15,#6
+	ne	d15,d15,#0
+.L305:
+	jeq	d15,#0,.L35
+.L306:
+	mov	d0,#4059
+.L213:
+	addih	d0,d0,#16329
+.L307:
+	mov	d15,#0
+.L217:
+	cmp.f	d15,d9,d15
+.L218:
+	and	d15,#6
+	ne	d15,d15,#0
+.L308:
+	jne	d15,#0,.L36
+.L309:
+	add.f	d2,d0,d2
+.L216:
+	j	.L37
+.L36:
+	sub.f	d2,d0,d2
+.L37:
+	j	.L38
+.L35:
+	mov	d0,#4059
+.L219:
+	addih	d0,d0,#49097
+.L310:
+	mov	d15,#0
+.L221:
+	cmp.f	d15,d9,d15
+.L222:
+	and	d15,#6
+	ne	d15,d15,#0
+.L311:
+	jne	d15,#0,.L39
+.L312:
+	sub.f	d2,d0,d2
+.L220:
+	j	.L40
+.L39:
+	add.f	d2,d0,d2
+.L40:
+.L38:
+.L34:
+.L22:
+	j	.L41
+.L41:
+	ret
+.L137:
+	
+__fast_atan2_function_end:
+	.size	fast_atan2,__fast_atan2_function_end-fast_atan2
+.L95:
+	; End of function
+	
+	.sdecl	'.text.MKMath.init_arcsin_table',code,cluster('init_arcsin_table')
+	.sect	'.text.MKMath.init_arcsin_table'
+	.align	2
+	
+	.global	init_arcsin_table
+; Function init_arcsin_table
+.L64:
+init_arcsin_table:	.type	func
+	mov	d8,#0
+.L223:
+	j	.L42
+.L43:
+	itof	d15,d8
+.L317:
+	movh	d0,#16384
+.L318:
+	mul.f	d15,d15,d0
+.L319:
+	mov.u	d0,#49152
+	addih	d0,d0,#17529
+.L320:
+	div.f	d15,d15,d0
+.L321:
+	movh	d0,#49024
+.L322:
+	add.f	d4,d15,d0
+.L224:
+	mul	d15,d8,#4
+.L323:
+	movh.a	a15,#@his(arcsin_table)
+	lea	a15,[a15]@los(arcsin_table)
+.L324:
+	addsc.a	a15,a15,d15,#0
+.L325:
+	call	asin
+.L225:
+	st.w	[a15],d2
+.L149:
+	add	d8,#1
+.L42:
+	mov	d15,#1000
+.L326:
+	jlt	d8,d15,.L43
+.L327:
+	ret
+.L147:
+	
+__init_arcsin_table_function_end:
+	.size	init_arcsin_table,__init_arcsin_table_function_end-init_arcsin_table
+.L100:
+	; End of function
+	
+	.sdecl	'.text.MKMath.arcsin_lookup',code,cluster('arcsin_lookup')
+	.sect	'.text.MKMath.arcsin_lookup'
+	.align	2
+	
+	.global	arcsin_lookup
+; Function arcsin_lookup
+.L66:
+arcsin_lookup:	.type	func
+	movh	d15,#49024
+.L332:
+	cmp.f	d15,d4,d15
+	and	d15,#3
+	ne	d15,d15,#0
+.L333:
+	jeq	d15,#0,.L44
+.L334:
+	mov	d2,#4058
+	addih	d2,d2,#49097
+.L335:
+	j	.L45
+.L44:
+	movh	d15,#16256
+.L336:
+	cmp.f	d15,d4,d15
+	and	d15,#6
+	ne	d15,d15,#0
+.L337:
+	jeq	d15,#0,.L46
+.L338:
+	mov	d2,#4058
+	addih	d2,d2,#16329
+.L339:
+	j	.L47
+.L46:
+	movh	d15,#16256
+.L340:
+	add.f	d15,d4,d15
+.L341:
+	movh	d0,#16128
+.L342:
+	mul.f	d15,d15,d0
+.L343:
+	mov.u	d0,#49152
+	addih	d0,d0,#17529
+.L344:
+	mul.f	d0,d15,d0
+.L226:
+	ftoiz	d1,d0
+.L228:
+	itof	d15,d1
+.L345:
+	sub.f	d0,d0,d15
+.L227:
+	add	d15,d1,#1
+.L346:
+	mul	d15,d15,#4
+.L347:
+	movh.a	a15,#@his(arcsin_table)
+	lea	a15,[a15]@los(arcsin_table)
+.L348:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d2,[a15]
+.L349:
+	mul	d15,d1,#4
+.L350:
+	movh.a	a15,#@his(arcsin_table)
+	lea	a15,[a15]@los(arcsin_table)
+.L351:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d15,[a15]
+.L352:
+	sub.f	d2,d2,d15
+.L353:
+	mul	d15,d1,#4
+.L354:
+	movh.a	a15,#@his(arcsin_table)
+	lea	a15,[a15]@los(arcsin_table)
+.L355:
+	addsc.a	a15,a15,d15,#0
+	ld.w	d15,[a15]
+.L356:
+	madd.f	d2,d15,d0,d2
+.L229:
+	j	.L48
+.L48:
+.L47:
+.L45:
+	ret
+.L151:
+	
+__arcsin_lookup_function_end:
+	.size	arcsin_lookup,__arcsin_lookup_function_end-arcsin_lookup
+.L105:
+	; End of function
+	
+	.sdecl	'.data.MKMath.fast_atan_table',data,cluster('fast_atan_table')
+	.sect	'.data.MKMath.fast_atan_table'
+	.global	fast_atan_table
+	.align	2
+fast_atan_table:	.type	object
+	.size	fast_atan_table,1028
+	.space	4
+	.word	998277206,1006665683,1010876023,1015053775,1017158491,1019262886,1021366894,1023440311
+	.word	1024491829,1025543057,1026593963,1027644512,1028694674,1029744421,1030793713,1031820655
+	.word	1032344803,1032868679,1033392268,1033915551,1034438514,1034961143,1035483419,1036005330
+	.word	1036526860,1037047986,1037568710,1038089005,1038608857,1039128240,1039647166,1040165595
+	.word	1040435460,1040694165,1040952608,1041210775,1041468661,1041726265,1041983574,1042240574
+	.word	1042497272,1042753655,1043009716,1043265441,1043520837,1043775891,1044030589,1044284938
+	.word	1044538919,1044792536,1045045778,1045298631,1045551102,1045803183,1046054854,1046306123
+	.word	1046556983,1046807420,1047057434,1047307018,1047556167,1047804872,1048053128,1048300934
+	.word	1048548277,1048685582,1048808787,1048931758,1049054486,1049176973,1049299215,1049421209
+	.word	1049542955,1049664449,1049785684,1049906665,1050027387,1050147847,1050268043,1050387970
+	.word	1050507631,1050627021,1050746140,1050864983,1050983551,1051101837,1051219844,1051337570
+	.word	1051455011,1051572162,1051689029,1051805604,1051921890,1052037881,1052153577,1052268977
+	.word	1052384079,1052498882,1052613383,1052727582,1052841476,1052955068,1053068351,1053181326
+	.word	1053293988,1053406345,1053518387,1053630116,1053741530,1053852629,1053963412,1054073880
+	.word	1054184026,1054293856,1054403361,1054512547,1054621411,1054729953,1054838170,1054946061
+	.word	1055053626,1055160866,1055267781,1055374363,1055480623,1055586551,1055692150,1055797417
+	.word	1055902355,1056006965,1056111238,1056215183,1056318793,1056422073,1056525018,1056627631
+	.word	1056729912,1056831857,1056933466,1056999676,1057050147,1057100450,1057150587,1057200556
+	.word	1057250358,1057299991,1057349457,1057398755,1057447886,1057496850,1057545645,1057594274
+	.word	1057642735,1057691028,1057739155,1057787113,1057834906,1057882530,1057929987,1057977279
+	.word	1058024403,1058071361,1058118152,1058164778,1058211236,1058257529,1058303656,1058349619
+	.word	1058395416,1058441047,1058486513,1058531815,1058576952,1058621927,1058666735,1058711381
+	.word	1058755864,1058800183,1058844339,1058888334,1058932164,1058975834,1059019342,1059062689
+	.word	1059105874,1059148899,1059191763,1059234468,1059277013,1059319399,1059361626,1059403693
+	.word	1059445603,1059487354,1059528948,1059570386,1059611667,1059652791,1059693759,1059734572
+	.word	1059775230,1059815731,1059856081,1059896274,1059936316,1059976204,1060015939,1060055521
+	.word	1060094953,1060134233,1060173363,1060212341,1060251169,1060289849,1060328379,1060366761
+	.word	1060404994,1060443079,1060481017,1060518809,1060556454,1060593953,1060631307,1060668516
+	.word	1060705582,1060742501,1060779279,1060815914,1060852404,1060888755,1060924962,1060961030
+	.word	1060996957,1061032742,1061068391,1061103898,1061139268,1061174500,1061209593,1061244550
+	.word	1061279369,1061314054,1061348602,1061383015,1061417295,1061451440,1061485452,1061519330
+	.word	1061553076,1061586689,1061620171,1061653523,1061686743,1061719833,1061752797,1061752797
+	.sdecl	'.bss.MKMath.arcsin_table',data,cluster('arcsin_table')
+	.sect	'.bss.MKMath.arcsin_table'
+	.global	arcsin_table
+	.align	2
+arcsin_table:	.type	object
+	.size	arcsin_table,4000
+	.space	4000
+	.calls	'my_sin','mx_sin'
+	.calls	'my_cos','my_sin'
+	.calls	'my_asin','myabs_f'
+	.calls	'fast_atan2','myabs_f'
+	.calls	'init_arcsin_table','asin'
+	.calls	'myRsqrt','',0
+	.calls	'myabs_f','',0
+	.calls	'mx_sin','',0
+	.calls	'my_sin','',0
+	.calls	'my_cos','',0
+	.calls	'my_asin','',0
+	.calls	'fast_atan2','',0
+	.calls	'init_arcsin_table','',0
+	.extern	asin
+	.calls	'arcsin_lookup','',0
+	.sdecl	'.debug_info',debug
+	.sect	'.debug_info'
+.L68:
+	.word	264
+	.half	3
+	.word	.L69
+	.byte	4
+.L67:
+	.byte	1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L70
+.L120:
+	.byte	2
+	.byte	'float',0,4,4,3
+	.byte	'asin',0,1,97,25
+	.word	166
+	.byte	1,1,1,1,4,1,97,43
+	.word	166
+	.byte	0
+.L125:
+	.byte	2
+	.byte	'long int',0,4,5
+.L132:
+	.byte	2
+	.byte	'int',0,4,5,5,1,6
+	.word	220
+	.byte	7
+	.byte	'__codeptr',0,2,1,1
+	.word	222
+.L165:
+	.byte	8,132,8
+	.word	166
+	.byte	9,128,2,0
+.L166:
+	.byte	8,160,31
+	.word	166
+	.byte	9,231,7,0,0
+	.sdecl	'.debug_abbrev',debug
+	.sect	'.debug_abbrev'
+.L69:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,16,6,0,0,2,36,0,3,8,11,15,62,15,0,0,3,46,1,3,8,58,15,59,15,57,15
+	.byte	73,19,54,15,39,12,63,12,60,12,0,0,4,5,0,58,15,59,15,57,15,73,19,0,0,5,21,0,54,15,0,0,6,15,0,73,19,0,0
+	.byte	7,22,0,3,8,58,15,59,15,57,15,73,19,0,0,8,1,1,11,15,73,19,0,0,9,33,0,47,15,0,0,0
+	.sdecl	'.debug_line',debug
+	.sect	'.debug_line'
+.L70:
+	.word	.L231-.L230
+.L230:
+	.half	3
+	.word	.L233-.L232
+.L232:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1
+	.byte	'D:\\software\\AURIX-Studio-1.10.2\\tools\\Compilers\\Tasking_1.1r8\\ctc\\include\\',0,0
+	.byte	'math.h',0,1,0,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L233:
+.L231:
+	.sdecl	'.debug_info',debug,cluster('myRsqrt')
+	.sect	'.debug_info'
+.L71:
+	.word	276
+	.half	3
+	.word	.L72
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L74,.L73
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'myRsqrt',0,1,8,7
+	.word	.L120
+	.byte	1,1,1
+	.word	.L50,.L121,.L49
+	.byte	4
+	.byte	'num',0,1,8,21
+	.word	.L120,.L122
+	.byte	5
+	.word	.L50,.L121
+	.byte	6
+	.byte	'halfx',0,1,10,11
+	.word	.L120,.L123
+	.byte	6
+	.byte	'y',0,1,11,11
+	.word	.L120,.L124
+	.byte	6
+	.byte	'i',0,1,12,10
+	.word	.L125,.L126
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('myRsqrt')
+	.sect	'.debug_abbrev'
+.L72:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('myRsqrt')
+	.sect	'.debug_line'
+.L73:
+	.word	.L235-.L234
+.L234:
+	.half	3
+	.word	.L237-.L236
+.L236:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L237:
+	.byte	5,19,7,0,5,2
+	.word	.L50
+	.byte	3,9,1,5,24,9
+	.half	.L238-.L50
+	.byte	1,5,9,9
+	.half	.L168-.L238
+	.byte	3,3,1,5,25,9
+	.half	.L239-.L168
+	.byte	1,5,20,9
+	.half	.L167-.L239
+	.byte	1,5,14,9
+	.half	.L240-.L167
+	.byte	3,2,1,5,28,9
+	.half	.L241-.L240
+	.byte	1,5,19,9
+	.half	.L169-.L241
+	.byte	1,5,11,9
+	.half	.L242-.L169
+	.byte	1,5,5,9
+	.half	.L170-.L242
+	.byte	3,1,1,5,1,9
+	.half	.L2-.L170
+	.byte	3,1,1,7,9
+	.half	.L75-.L2
+	.byte	0,1,1
+.L235:
+	.sdecl	'.debug_ranges',debug,cluster('myRsqrt')
+	.sect	'.debug_ranges'
+.L74:
+	.word	-1,.L50,0,.L75-.L50,0,0
+	.sdecl	'.debug_info',debug,cluster('myabs_f')
+	.sect	'.debug_info'
+.L76:
+	.word	245
+	.half	3
+	.word	.L77
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L79,.L78
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'myabs_f',0,1,96,7
+	.word	.L120
+	.byte	1,1,1
+	.word	.L52,.L127,.L51
+	.byte	4
+	.byte	'a',0,1,96,21
+	.word	.L120,.L128
+	.byte	5
+	.word	.L52,.L127
+	.byte	6
+	.byte	'temp',0,1,98,11
+	.word	.L120,.L129
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('myabs_f')
+	.sect	'.debug_abbrev'
+.L77:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('myabs_f')
+	.sect	'.debug_line'
+.L78:
+	.word	.L244-.L243
+.L243:
+	.half	3
+	.word	.L246-.L245
+.L245:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L246:
+	.byte	5,10,7,0,5,2
+	.word	.L52
+	.byte	3,226,0,1,5,5,9
+	.half	.L247-.L52
+	.byte	1,5,24,9
+	.half	.L248-.L247
+	.byte	1,5,22,9
+	.half	.L3-.L248
+	.byte	1,5,5,9
+	.half	.L4-.L3
+	.byte	3,2,1,5,1,9
+	.half	.L5-.L4
+	.byte	3,1,1,7,9
+	.half	.L80-.L5
+	.byte	0,1,1
+.L244:
+	.sdecl	'.debug_ranges',debug,cluster('myabs_f')
+	.sect	'.debug_ranges'
+.L79:
+	.word	-1,.L52,0,.L80-.L52,0,0
+	.sdecl	'.debug_info',debug,cluster('my_sin')
+	.sect	'.debug_info'
+.L81:
+	.word	246
+	.half	3
+	.word	.L82
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L84,.L83
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'my_sin',0,1,117,8
+	.word	.L120
+	.byte	1,1,1
+	.word	.L56,.L130,.L55
+	.byte	4
+	.byte	'rad',0,1,117,22
+	.word	.L120,.L131
+	.byte	5
+	.word	.L56,.L130
+	.byte	6
+	.byte	'flag',0,1,119,9
+	.word	.L132,.L133
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('my_sin')
+	.sect	'.debug_abbrev'
+.L82:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('my_sin')
+	.sect	'.debug_line'
+.L83:
+	.word	.L250-.L249
+.L249:
+	.half	3
+	.word	.L252-.L251
+.L251:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L252:
+	.byte	5,14,7,0,5,2
+	.word	.L56
+	.byte	3,246,0,1,5,16,9
+	.half	.L175-.L56
+	.byte	3,2,1,5,13,9
+	.half	.L253-.L175
+	.byte	1,5,5,9
+	.half	.L254-.L253
+	.byte	1,5,16,7,9
+	.half	.L255-.L254
+	.byte	3,2,1,5,13,9
+	.half	.L256-.L255
+	.byte	1,5,14,9
+	.half	.L257-.L256
+	.byte	3,1,1,5,19,9
+	.half	.L11-.L257
+	.byte	3,3,1,5,26,9
+	.half	.L174-.L11
+	.byte	1,5,24,9
+	.half	.L258-.L174
+	.byte	1,5,5,9
+	.half	.L259-.L258
+	.byte	1,5,1,9
+	.half	.L12-.L259
+	.byte	3,1,1,7,9
+	.half	.L85-.L12
+	.byte	0,1,1
+.L250:
+	.sdecl	'.debug_ranges',debug,cluster('my_sin')
+	.sect	'.debug_ranges'
+.L84:
+	.word	-1,.L56,0,.L85-.L56,0,0
+	.sdecl	'.debug_info',debug,cluster('my_cos')
+	.sect	'.debug_info'
+.L86:
+	.word	249
+	.half	3
+	.word	.L87
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L89,.L88
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'my_cos',0,1,129,1,7
+	.word	.L120
+	.byte	1,1,1
+	.word	.L58,.L134,.L57
+	.byte	4
+	.byte	'rad',0,1,129,1,21
+	.word	.L120,.L135
+	.byte	5
+	.word	.L58,.L134
+	.byte	6
+	.byte	'flag',0,1,131,1,9
+	.word	.L132,.L136
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('my_cos')
+	.sect	'.debug_abbrev'
+.L87:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('my_cos')
+	.sect	'.debug_line'
+.L88:
+	.word	.L261-.L260
+.L260:
+	.half	3
+	.word	.L263-.L262
+.L262:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L263:
+	.byte	5,14,7,0,5,2
+	.word	.L58
+	.byte	3,130,1,1,5,16,9
+	.half	.L177-.L58
+	.byte	3,1,1,5,9,9
+	.half	.L264-.L177
+	.byte	1,5,16,9
+	.half	.L265-.L264
+	.byte	3,2,1,5,13,9
+	.half	.L266-.L265
+	.byte	1,5,5,9
+	.half	.L267-.L266
+	.byte	1,5,14,7,9
+	.half	.L268-.L267
+	.byte	3,2,1,5,16,9
+	.half	.L269-.L268
+	.byte	3,1,1,5,13,9
+	.half	.L270-.L269
+	.byte	1,5,19,9
+	.half	.L13-.L270
+	.byte	3,3,1,5,24,9
+	.half	.L176-.L13
+	.byte	1,5,23,9
+	.half	.L271-.L176
+	.byte	1,5,5,9
+	.half	.L272-.L271
+	.byte	1,5,1,9
+	.half	.L14-.L272
+	.byte	3,1,1,7,9
+	.half	.L90-.L14
+	.byte	0,1,1
+.L261:
+	.sdecl	'.debug_ranges',debug,cluster('my_cos')
+	.sect	'.debug_ranges'
+.L89:
+	.word	-1,.L58,0,.L90-.L58,0,0
+	.sdecl	'.debug_info',debug,cluster('fast_atan2')
+	.sect	'.debug_info'
+.L91:
+	.word	382
+	.half	3
+	.word	.L92
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L94,.L93
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'fast_atan2',0,1,157,1,7
+	.word	.L120
+	.byte	1,1,1
+	.word	.L62,.L137,.L61
+	.byte	4
+	.byte	'y',0,1,157,1,24
+	.word	.L120,.L138
+	.byte	4
+	.byte	'x',0,1,157,1,33
+	.word	.L120,.L139
+	.byte	5
+	.word	.L62,.L137
+	.byte	6
+	.byte	'x_abs',0,1,159,1,11
+	.word	.L120,.L140
+	.byte	6
+	.byte	'y_abs',0,1,159,1,18
+	.word	.L120,.L141
+	.byte	6
+	.byte	'z',0,1,159,1,25
+	.word	.L120,.L142
+	.byte	6
+	.byte	'alpha',0,1,160,1,11
+	.word	.L120,.L143
+	.byte	6
+	.byte	'angle',0,1,160,1,18
+	.word	.L120,.L144
+	.byte	6
+	.byte	'base_angle',0,1,160,1,25
+	.word	.L120,.L145
+	.byte	6
+	.byte	'index',0,1,161,1,9
+	.word	.L132,.L146
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('fast_atan2')
+	.sect	'.debug_abbrev'
+.L92:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('fast_atan2')
+	.sect	'.debug_line'
+.L93:
+	.word	.L274-.L273
+.L273:
+	.half	3
+	.word	.L276-.L275
+.L275:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L276:
+	.byte	5,7,7,0,5,2
+	.word	.L62
+	.byte	3,156,1,1,5,9,9
+	.half	.L190-.L62
+	.byte	3,7,1,5,27,9
+	.half	.L192-.L190
+	.byte	1,5,15,9
+	.half	.L20-.L192
+	.byte	3,2,1,5,21,9
+	.half	.L194-.L20
+	.byte	1,5,25,9
+	.half	.L21-.L194
+	.byte	3,5,1,5,15,9
+	.half	.L189-.L21
+	.byte	1,5,25,9
+	.half	.L197-.L189
+	.byte	3,1,1,5,15,9
+	.half	.L196-.L197
+	.byte	1,5,14,9
+	.half	.L200-.L196
+	.byte	3,1,1,5,52,9
+	.half	.L277-.L200
+	.byte	1,5,44,9
+	.half	.L199-.L277
+	.byte	1,5,36,9
+	.half	.L23-.L199
+	.byte	1,5,17,9
+	.half	.L24-.L23
+	.byte	3,3,1,5,9,9
+	.half	.L278-.L24
+	.byte	1,5,25,9
+	.half	.L279-.L278
+	.byte	3,7,1,5,23,9
+	.half	.L280-.L279
+	.byte	1,5,48,9
+	.half	.L281-.L280
+	.byte	1,5,46,9
+	.half	.L282-.L281
+	.byte	1,5,21,9
+	.half	.L202-.L282
+	.byte	3,1,1,5,22,9
+	.half	.L203-.L202
+	.byte	3,1,1,5,19,9
+	.half	.L283-.L203
+	.byte	1,5,41,9
+	.half	.L284-.L283
+	.byte	3,3,1,5,26,9
+	.half	.L285-.L284
+	.byte	1,5,41,9
+	.half	.L286-.L285
+	.byte	1,5,50,9
+	.half	.L201-.L286
+	.byte	3,1,1,5,43,9
+	.half	.L287-.L201
+	.byte	1,5,28,9
+	.half	.L288-.L287
+	.byte	1,5,43,9
+	.half	.L289-.L288
+	.byte	1,5,72,9
+	.half	.L290-.L289
+	.byte	1,5,57,9
+	.half	.L291-.L290
+	.byte	1,5,72,9
+	.half	.L292-.L291
+	.byte	1,5,55,9
+	.half	.L293-.L292
+	.byte	1,5,24,9
+	.half	.L294-.L293
+	.byte	1,5,27,9
+	.half	.L204-.L294
+	.byte	3,117,1,5,19,9
+	.half	.L26-.L204
+	.byte	3,13,1,5,9,9
+	.half	.L295-.L26
+	.byte	1,5,22,7,9
+	.half	.L296-.L295
+	.byte	3,2,1,5,19,9
+	.half	.L206-.L296
+	.byte	1,5,13,9
+	.half	.L297-.L206
+	.byte	1,5,26,7,9
+	.half	.L298-.L297
+	.byte	3,2,1,5,23,9
+	.half	.L208-.L298
+	.byte	1,5,17,9
+	.half	.L299-.L208
+	.byte	1,5,29,7,9
+	.half	.L300-.L299
+	.byte	3,3,1,5,39,9
+	.half	.L301-.L300
+	.byte	3,126,1,5,17,9
+	.half	.L30-.L301
+	.byte	3,1,1,5,25,9
+	.half	.L28-.L30
+	.byte	3,5,1,5,26,9
+	.half	.L302-.L28
+	.byte	3,2,1,5,23,9
+	.half	.L211-.L302
+	.byte	1,5,17,9
+	.half	.L303-.L211
+	.byte	1,5,40,7,9
+	.half	.L304-.L303
+	.byte	3,3,1,9
+	.half	.L210-.L304
+	.byte	3,126,1,5,27,9
+	.half	.L32-.L210
+	.byte	1,5,13,9
+	.half	.L31-.L32
+	.byte	3,123,1,5,22,9
+	.half	.L27-.L31
+	.byte	3,12,1,5,19,9
+	.half	.L214-.L27
+	.byte	1,5,13,9
+	.half	.L305-.L214
+	.byte	1,5,25,7,9
+	.half	.L306-.L305
+	.byte	3,2,1,5,26,9
+	.half	.L307-.L306
+	.byte	3,2,1,5,23,9
+	.half	.L217-.L307
+	.byte	1,5,17,9
+	.half	.L308-.L217
+	.byte	1,5,27,7,9
+	.half	.L309-.L308
+	.byte	3,3,1,5,40,9
+	.half	.L216-.L309
+	.byte	3,126,1,5,27,9
+	.half	.L36-.L216
+	.byte	1,5,17,9
+	.half	.L37-.L36
+	.byte	3,1,1,5,25,9
+	.half	.L35-.L37
+	.byte	3,5,1,5,26,9
+	.half	.L310-.L35
+	.byte	3,2,1,5,23,9
+	.half	.L221-.L310
+	.byte	1,5,17,9
+	.half	.L311-.L221
+	.byte	1,5,27,7,9
+	.half	.L312-.L311
+	.byte	3,3,1,5,40,9
+	.half	.L220-.L312
+	.byte	3,126,1,5,27,9
+	.half	.L39-.L220
+	.byte	1,5,5,9
+	.half	.L22-.L39
+	.byte	3,6,1,5,1,9
+	.half	.L41-.L22
+	.byte	3,1,1,7,9
+	.half	.L95-.L41
+	.byte	0,1,1
+.L274:
+	.sdecl	'.debug_ranges',debug,cluster('fast_atan2')
+	.sect	'.debug_ranges'
+.L94:
+	.word	-1,.L62,0,.L95-.L62,0,0
+	.sdecl	'.debug_info',debug,cluster('init_arcsin_table')
+	.sect	'.debug_info'
+.L96:
+	.word	261
+	.half	3
+	.word	.L97
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L99,.L98
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'init_arcsin_table',0,1,243,1,6,1,1,1
+	.word	.L64,.L147,.L63
+	.byte	4
+	.word	.L64,.L147
+	.byte	5
+	.byte	'i',0,1,245,1,9
+	.word	.L132,.L148
+	.byte	4
+	.word	.L43,.L149
+	.byte	5
+	.byte	'x',0,1,248,1,16
+	.word	.L120,.L150
+	.byte	0,0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('init_arcsin_table')
+	.sect	'.debug_abbrev'
+.L97:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
+	.byte	39,12,63,12,17,1,18,1,64,6,0,0,4,11,1,17,1,18,1,0,0,5,52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('init_arcsin_table')
+	.sect	'.debug_line'
+.L98:
+	.word	.L314-.L313
+.L313:
+	.half	3
+	.word	.L316-.L315
+.L315:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L316:
+	.byte	5,12,7,0,5,2
+	.word	.L64
+	.byte	3,245,1,1,5,31,9
+	.half	.L223-.L64
+	.byte	1,5,33,9
+	.half	.L43-.L223
+	.byte	3,2,1,5,27,9
+	.half	.L317-.L43
+	.byte	1,5,31,9
+	.half	.L318-.L317
+	.byte	1,5,49,9
+	.half	.L319-.L318
+	.byte	1,5,35,9
+	.half	.L320-.L319
+	.byte	1,5,20,9
+	.half	.L321-.L320
+	.byte	1,5,35,9
+	.half	.L322-.L321
+	.byte	1,5,21,9
+	.half	.L224-.L322
+	.byte	3,1,1,5,9,9
+	.half	.L323-.L224
+	.byte	1,5,21,9
+	.half	.L324-.L323
+	.byte	1,5,32,9
+	.half	.L325-.L324
+	.byte	1,5,25,9
+	.half	.L225-.L325
+	.byte	1,5,34,9
+	.half	.L149-.L225
+	.byte	3,125,1,5,21,9
+	.half	.L42-.L149
+	.byte	1,5,31,9
+	.half	.L326-.L42
+	.byte	1,5,1,7,9
+	.half	.L327-.L326
+	.byte	3,5,1,7,9
+	.half	.L100-.L327
+	.byte	0,1,1
+.L314:
+	.sdecl	'.debug_ranges',debug,cluster('init_arcsin_table')
+	.sect	'.debug_ranges'
+.L99:
+	.word	-1,.L64,0,.L100-.L64,0,0
+	.sdecl	'.debug_info',debug,cluster('arcsin_lookup')
+	.sect	'.debug_info'
+.L101:
+	.word	308
+	.half	3
+	.word	.L102
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L104,.L103
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'arcsin_lookup',0,1,130,2,8
+	.word	.L120
+	.byte	1,1,1
+	.word	.L66,.L151,.L65
+	.byte	4
+	.byte	'x',0,1,130,2,29
+	.word	.L120,.L152
+	.byte	5
+	.word	.L66,.L151
+	.byte	6
+	.byte	'index',0,1,132,2,12
+	.word	.L120,.L153
+	.byte	6
+	.byte	'result',0,1,133,2,12
+	.word	.L120,.L154
+	.byte	6
+	.byte	'i',0,1,134,2,9
+	.word	.L132,.L155
+	.byte	6
+	.byte	'frac',0,1,135,2,12
+	.word	.L120,.L156
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('arcsin_lookup')
+	.sect	'.debug_abbrev'
+.L102:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('arcsin_lookup')
+	.sect	'.debug_line'
+.L103:
+	.word	.L329-.L328
+.L328:
+	.half	3
+	.word	.L331-.L330
+.L330:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L331:
+	.byte	5,14,7,0,5,2
+	.word	.L66
+	.byte	3,135,2,1,5,11,9
+	.half	.L332-.L66
+	.byte	1,5,5,9
+	.half	.L333-.L332
+	.byte	1,5,22,7,9
+	.half	.L334-.L333
+	.byte	3,1,1,5,9,9
+	.half	.L335-.L334
+	.byte	1,5,14,9
+	.half	.L44-.L335
+	.byte	3,1,1,5,11,9
+	.half	.L336-.L44
+	.byte	1,5,5,9
+	.half	.L337-.L336
+	.byte	1,5,21,7,9
+	.half	.L338-.L337
+	.byte	3,1,1,5,9,9
+	.half	.L339-.L338
+	.byte	1,5,18,9
+	.half	.L46-.L339
+	.byte	3,1,1,5,16,9
+	.half	.L340-.L46
+	.byte	1,5,25,9
+	.half	.L341-.L340
+	.byte	1,5,23,9
+	.half	.L342-.L341
+	.byte	1,5,43,9
+	.half	.L343-.L342
+	.byte	1,5,29,9
+	.half	.L344-.L343
+	.byte	1,5,9,9
+	.half	.L226-.L344
+	.byte	3,1,1,5,20,9
+	.half	.L228-.L226
+	.byte	3,1,1,5,18,9
+	.half	.L345-.L228
+	.byte	1,5,55,9
+	.half	.L227-.L345
+	.byte	3,1,1,5,52,9
+	.half	.L346-.L227
+	.byte	1,5,40,9
+	.half	.L347-.L346
+	.byte	1,5,52,9
+	.half	.L348-.L347
+	.byte	1,5,74,9
+	.half	.L349-.L348
+	.byte	1,5,62,9
+	.half	.L350-.L349
+	.byte	1,5,74,9
+	.half	.L351-.L350
+	.byte	1,5,60,9
+	.half	.L352-.L351
+	.byte	1,5,26,9
+	.half	.L353-.L352
+	.byte	1,5,14,9
+	.half	.L354-.L353
+	.byte	1,5,26,9
+	.half	.L355-.L354
+	.byte	1,5,30,9
+	.half	.L356-.L355
+	.byte	1,5,5,9
+	.half	.L229-.L356
+	.byte	3,1,1,5,1,9
+	.half	.L45-.L229
+	.byte	3,1,1,7,9
+	.half	.L105-.L45
+	.byte	0,1,1
+.L329:
+	.sdecl	'.debug_ranges',debug,cluster('arcsin_lookup')
+	.sect	'.debug_ranges'
+.L104:
+	.word	-1,.L66,0,.L105-.L66,0,0
+	.sdecl	'.debug_info',debug,cluster('mx_sin')
+	.sect	'.debug_info'
+.L106:
+	.word	246
+	.half	3
+	.word	.L107
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L109,.L108
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'mx_sin',0,1,104,8
+	.word	.L120
+	.byte	1,1,1
+	.word	.L54,.L157,.L53
+	.byte	4
+	.byte	'rad',0,1,104,22
+	.word	.L120,.L158
+	.byte	5
+	.word	.L54,.L157
+	.byte	6
+	.byte	'sine',0,1,106,12
+	.word	.L120,.L159
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('mx_sin')
+	.sect	'.debug_abbrev'
+.L107:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('mx_sin')
+	.sect	'.debug_line'
+.L108:
+	.word	.L358-.L357
+.L357:
+	.half	3
+	.word	.L360-.L359
+.L359:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L360:
+	.byte	5,15,7,0,5,2
+	.word	.L54
+	.byte	3,234,0,1,5,5,9
+	.half	.L361-.L54
+	.byte	1,5,23,9
+	.half	.L362-.L361
+	.byte	3,3,1,5,37,9
+	.half	.L363-.L362
+	.byte	1,5,35,9
+	.half	.L364-.L363
+	.byte	1,5,20,9
+	.half	.L365-.L364
+	.byte	1,5,54,9
+	.half	.L172-.L365
+	.byte	3,126,1,5,35,9
+	.half	.L6-.L172
+	.byte	1,5,21,9
+	.half	.L366-.L6
+	.byte	1,5,33,9
+	.half	.L367-.L366
+	.byte	1,5,19,9
+	.half	.L368-.L367
+	.byte	1,5,16,9
+	.half	.L7-.L368
+	.byte	3,3,1,5,5,9
+	.half	.L369-.L7
+	.byte	1,5,41,9
+	.half	.L370-.L369
+	.byte	3,3,1,5,39,9
+	.half	.L371-.L370
+	.byte	1,5,24,9
+	.half	.L372-.L371
+	.byte	1,5,46,9
+	.half	.L373-.L372
+	.byte	1,5,44,9
+	.half	.L374-.L373
+	.byte	1,5,21,9
+	.half	.L375-.L374
+	.byte	1,5,47,9
+	.half	.L173-.L375
+	.byte	3,126,1,5,40,9
+	.half	.L8-.L173
+	.byte	1,5,38,9
+	.half	.L376-.L8
+	.byte	1,5,22,9
+	.half	.L377-.L376
+	.byte	1,5,45,9
+	.half	.L378-.L377
+	.byte	1,5,43,9
+	.half	.L379-.L378
+	.byte	1,5,20,9
+	.half	.L380-.L379
+	.byte	1,5,5,9
+	.half	.L9-.L380
+	.byte	3,3,1,5,1,9
+	.half	.L10-.L9
+	.byte	3,1,1,7,9
+	.half	.L110-.L10
+	.byte	0,1,1
+.L358:
+	.sdecl	'.debug_ranges',debug,cluster('mx_sin')
+	.sect	'.debug_ranges'
+.L109:
+	.word	-1,.L54,0,.L110-.L54,0,0
+	.sdecl	'.debug_info',debug,cluster('my_asin')
+	.sect	'.debug_info'
+.L111:
+	.word	277
+	.half	3
+	.word	.L112
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L114,.L113
+	.byte	2
+	.word	.L67
+	.byte	3
+	.byte	'my_asin',0,1,142,1,7
+	.word	.L120
+	.byte	1,1,1
+	.word	.L60,.L160,.L59
+	.byte	4
+	.byte	'x',0,1,142,1,21
+	.word	.L120,.L161
+	.byte	5
+	.word	.L60,.L160
+	.byte	6
+	.byte	'n',0,1,144,1,9
+	.word	.L132,.L162
+	.byte	6
+	.byte	'u',0,1,145,1,11
+	.word	.L120,.L163
+	.byte	6
+	.byte	'ans',0,1,145,1,13
+	.word	.L120,.L164
+	.byte	0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('my_asin')
+	.sect	'.debug_abbrev'
+.L112:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,73,16
+	.byte	54,15,39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6
+	.byte	52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('my_asin')
+	.sect	'.debug_line'
+.L113:
+	.word	.L382-.L381
+.L381:
+	.half	3
+	.word	.L384-.L383
+.L383:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/IMU/MKMath.c',0,0,0,0,0
+.L384:
+	.byte	5,7,7,0,5,2
+	.word	.L60
+	.byte	3,141,1,1,5,10,9
+	.half	.L178-.L60
+	.byte	3,2,1,5,8,9
+	.half	.L179-.L178
+	.byte	3,2,1,5,30,9
+	.half	.L385-.L179
+	.byte	3,2,1,5,25,9
+	.half	.L16-.L385
+	.byte	3,1,1,5,28,9
+	.half	.L181-.L16
+	.byte	1,5,27,9
+	.half	.L386-.L181
+	.byte	1,5,13,9
+	.half	.L387-.L386
+	.byte	1,5,36,7,9
+	.half	.L388-.L387
+	.byte	1,5,19,9
+	.half	.L17-.L388
+	.byte	3,1,1,5,21,9
+	.half	.L389-.L17
+	.byte	1,5,16,9
+	.half	.L182-.L389
+	.byte	1,5,27,9
+	.half	.L183-.L182
+	.byte	1,5,29,9
+	.half	.L390-.L183
+	.byte	1,5,24,9
+	.half	.L391-.L390
+	.byte	1,5,32,9
+	.half	.L392-.L391
+	.byte	1,5,34,9
+	.half	.L393-.L392
+	.byte	1,5,40,9
+	.half	.L394-.L393
+	.byte	1,5,46,9
+	.half	.L395-.L394
+	.byte	1,5,48,9
+	.half	.L396-.L395
+	.byte	1,5,43,9
+	.half	.L397-.L396
+	.byte	1,5,36,9
+	.half	.L398-.L397
+	.byte	1,5,14,9
+	.half	.L184-.L398
+	.byte	3,1,1,5,20,9
+	.half	.L186-.L184
+	.byte	3,1,1,9
+	.half	.L15-.L186
+	.byte	3,124,1,5,24,9
+	.half	.L187-.L15
+	.byte	1,5,22,9
+	.half	.L399-.L187
+	.byte	1,5,30,9
+	.half	.L400-.L399
+	.byte	1,5,5,7,9
+	.half	.L18-.L400
+	.byte	3,6,1,5,1,9
+	.half	.L19-.L18
+	.byte	3,1,1,7,9
+	.half	.L115-.L19
+	.byte	0,1,1
+.L382:
+	.sdecl	'.debug_ranges',debug,cluster('my_asin')
+	.sect	'.debug_ranges'
+.L114:
+	.word	-1,.L60,0,.L115-.L60,0,0
+	.sdecl	'.debug_info',debug,cluster('fast_atan_table')
+	.sect	'.debug_info'
+.L116:
+	.word	195
+	.half	3
+	.word	.L117
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1,2
+	.word	.L67
+	.byte	3
+	.byte	'fast_atan_table',0,2,27,7
+	.word	.L165
+	.byte	1,5,3
+	.word	fast_atan_table
+	.byte	0
+	.sdecl	'.debug_abbrev',debug,cluster('fast_atan_table')
+	.sect	'.debug_abbrev'
+.L117:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,0,0,2,61,0,24,16,0,0,3,52,0,3,8,58,15,59,15,57,15,73,16,63,12,2,9
+	.byte	0,0,0
+	.sdecl	'.debug_info',debug,cluster('arcsin_table')
+	.sect	'.debug_info'
+.L118:
+	.word	193
+	.half	3
+	.word	.L119
+	.byte	4,1
+	.byte	'../code/IMU/MKMath.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1,2
+	.word	.L67
+	.byte	3
+	.byte	'arcsin_table',0,2,235,1,8
+	.word	.L166
+	.byte	1,5,3
+	.word	arcsin_table
+	.byte	0
+	.sdecl	'.debug_abbrev',debug,cluster('arcsin_table')
+	.sect	'.debug_abbrev'
+.L119:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,0,0,2,61,0,24,16,0,0,3,52,0,3,8,58,15,59,15,57,15,73,16,63,12,2,9
+	.byte	0,0,0
+	.sdecl	'.debug_loc',debug,cluster('arcsin_lookup')
+	.sect	'.debug_loc'
+.L65:
+	.word	-1,.L66,0,.L151-.L66
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L156:
+	.word	-1,.L66,.L227-.L66,.L45-.L66
+	.half	5
+	.byte	144,32,157,32,0
+	.word	0,0
+.L155:
+	.word	-1,.L66,.L228-.L66,.L45-.L66
+	.half	1
+	.byte	81
+	.word	0,0
+.L153:
+	.word	-1,.L66,.L226-.L66,.L227-.L66
+	.half	5
+	.byte	144,32,157,32,0
+	.word	0,0
+.L154:
+	.word	-1,.L66,.L229-.L66,.L45-.L66
+	.half	1
+	.byte	82
+	.word	0,0
+.L152:
+	.word	-1,.L66,0,.L151-.L66
+	.half	1
+	.byte	84
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('fast_atan2')
+	.sect	'.debug_loc'
+.L143:
+	.word	-1,.L62,.L202-.L62,.L26-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	0,0
+.L144:
+	.word	-1,.L62,.L194-.L62,.L21-.L62
+	.half	1
+	.byte	82
+	.word	.L199-.L62,.L23-.L62
+	.half	1
+	.byte	82
+	.word	.L24-.L62,.L201-.L62
+	.half	1
+	.byte	82
+	.word	.L204-.L62,.L205-.L62
+	.half	1
+	.byte	82
+	.word	.L205-.L62,.L210-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L210-.L62,.L32-.L62
+	.half	1
+	.byte	82
+	.word	.L32-.L62,.L31-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L31-.L62,.L213-.L62
+	.half	1
+	.byte	82
+	.word	.L213-.L62,.L216-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L216-.L62,.L36-.L62
+	.half	1
+	.byte	82
+	.word	.L36-.L62,.L37-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L37-.L62,.L219-.L62
+	.half	1
+	.byte	82
+	.word	.L219-.L62,.L220-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L220-.L62,.L39-.L62
+	.half	1
+	.byte	82
+	.word	.L39-.L62,.L22-.L62
+	.half	5
+	.byte	144,32,157,32,0
+	.word	.L22-.L62,.L137-.L62
+	.half	1
+	.byte	82
+	.word	0,0
+.L145:
+	.word	-1,.L62,.L194-.L62,.L21-.L62
+	.half	1
+	.byte	82
+	.word	.L199-.L62,.L23-.L62
+	.half	1
+	.byte	82
+	.word	.L24-.L62,.L137-.L62
+	.half	1
+	.byte	82
+	.word	0,0
+.L61:
+	.word	-1,.L62,0,.L137-.L62
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L146:
+	.word	-1,.L62,.L203-.L62,.L26-.L62
+	.half	1
+	.byte	81
+	.word	0,0
+.L139:
+	.word	-1,.L62,0,.L189-.L62
+	.half	1
+	.byte	85
+	.word	.L192-.L62,.L193-.L62
+	.half	1
+	.byte	89
+	.word	.L197-.L62,.L198-.L62
+	.half	1
+	.byte	89
+	.word	.L198-.L62,.L196-.L62
+	.half	1
+	.byte	84
+	.word	.L206-.L62,.L207-.L62
+	.half	1
+	.byte	89
+	.word	.L217-.L62,.L218-.L62
+	.half	1
+	.byte	89
+	.word	.L221-.L62,.L222-.L62
+	.half	1
+	.byte	89
+	.word	0,0
+.L140:
+	.word	-1,.L62,.L196-.L62,.L199-.L62
+	.half	1
+	.byte	82
+	.word	.L200-.L62,.L22-.L62
+	.half	1
+	.byte	83
+	.word	.L23-.L62,.L24-.L62
+	.half	1
+	.byte	82
+	.word	0,0
+.L138:
+	.word	-1,.L62,0,.L189-.L62
+	.half	1
+	.byte	84
+	.word	.L190-.L62,.L191-.L62
+	.half	1
+	.byte	88
+	.word	.L21-.L62,.L195-.L62
+	.half	1
+	.byte	88
+	.word	.L208-.L62,.L209-.L62
+	.half	1
+	.byte	88
+	.word	.L211-.L62,.L212-.L62
+	.half	1
+	.byte	88
+	.word	.L214-.L62,.L215-.L62
+	.half	1
+	.byte	88
+	.word	0,0
+.L141:
+	.word	-1,.L62,.L189-.L62,.L196-.L62
+	.half	1
+	.byte	82
+	.word	.L197-.L62,.L22-.L62
+	.half	1
+	.byte	90
+	.word	0,0
+.L142:
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('init_arcsin_table')
+	.sect	'.debug_loc'
+.L148:
+	.word	-1,.L64,.L223-.L64,.L147-.L64
+	.half	1
+	.byte	88
+	.word	0,0
+.L63:
+	.word	-1,.L64,0,.L147-.L64
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L150:
+	.word	-1,.L64,.L224-.L64,.L225-.L64
+	.half	1
+	.byte	84
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('mx_sin')
+	.sect	'.debug_loc'
+.L53:
+	.word	-1,.L54,0,.L157-.L54
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L158:
+	.word	-1,.L54,0,.L157-.L54
+	.half	1
+	.byte	84
+	.word	0,0
+.L159:
+	.word	-1,.L54,.L172-.L54,.L6-.L54
+	.half	1
+	.byte	95
+	.word	.L7-.L54,.L173-.L54
+	.half	1
+	.byte	95
+	.word	.L173-.L54,.L8-.L54
+	.half	1
+	.byte	82
+	.word	.L8-.L54,.L9-.L54
+	.half	1
+	.byte	95
+	.word	.L9-.L54,.L157-.L54
+	.half	1
+	.byte	82
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('myRsqrt')
+	.sect	'.debug_loc'
+.L123:
+	.word	-1,.L50,.L168-.L50,.L169-.L50
+	.half	5
+	.byte	144,32,157,32,0
+	.word	0,0
+.L126:
+	.word	-1,.L50,.L167-.L50,.L121-.L50
+	.half	1
+	.byte	95
+	.word	0,0
+.L49:
+	.word	-1,.L50,0,.L121-.L50
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L122:
+	.word	-1,.L50,0,.L167-.L50
+	.half	1
+	.byte	84
+	.word	0,0
+.L124:
+	.word	-1,.L50,0,.L167-.L50
+	.half	1
+	.byte	84
+	.word	.L170-.L50,.L121-.L50
+	.half	1
+	.byte	82
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('my_asin')
+	.sect	'.debug_loc'
+.L164:
+	.word	-1,.L60,.L186-.L60,.L15-.L60
+	.half	1
+	.byte	90
+	.word	.L18-.L60,.L188-.L60
+	.half	1
+	.byte	90
+	.word	.L188-.L60,.L160-.L60
+	.half	1
+	.byte	82
+	.word	0,0
+.L59:
+	.word	-1,.L60,0,.L160-.L60
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L162:
+	.word	-1,.L60,.L179-.L60,.L160-.L60
+	.half	1
+	.byte	89
+	.word	0,0
+.L163:
+	.word	-1,.L60,.L16-.L60,.L180-.L60
+	.half	1
+	.byte	91
+	.word	.L180-.L60,.L181-.L60
+	.half	1
+	.byte	84
+	.word	.L182-.L60,.L183-.L60
+	.half	1
+	.byte	91
+	.word	.L184-.L60,.L185-.L60
+	.half	1
+	.byte	91
+	.word	.L185-.L60,.L187-.L60
+	.half	1
+	.byte	84
+	.word	0,0
+.L161:
+	.word	-1,.L60,0,.L16-.L60
+	.half	1
+	.byte	84
+	.word	.L178-.L60,.L160-.L60
+	.half	1
+	.byte	88
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('my_cos')
+	.sect	'.debug_loc'
+.L136:
+	.word	-1,.L58,.L177-.L58,.L134-.L58
+	.half	1
+	.byte	88
+	.word	0,0
+.L57:
+	.word	-1,.L58,0,.L134-.L58
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L135:
+	.word	-1,.L58,0,.L176-.L58
+	.half	1
+	.byte	84
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('my_sin')
+	.sect	'.debug_loc'
+.L133:
+	.word	-1,.L56,.L175-.L56,.L130-.L56
+	.half	1
+	.byte	88
+	.word	0,0
+.L55:
+	.word	-1,.L56,0,.L130-.L56
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L131:
+	.word	-1,.L56,0,.L174-.L56
+	.half	1
+	.byte	84
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('myabs_f')
+	.sect	'.debug_loc'
+.L128:
+	.word	-1,.L52,0,.L127-.L52
+	.half	1
+	.byte	84
+	.word	0,0
+.L51:
+	.word	-1,.L52,0,.L127-.L52
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L129:
+	.word	-1,.L52,0,.L127-.L52
+	.half	1
+	.byte	84
+	.word	.L171-.L52,.L127-.L52
+	.half	1
+	.byte	82
+	.word	0,0
+	.sdecl	'.debug_frame',debug
+	.sect	'.debug_frame'
+.L401:
+	.word	48
+	.word	-1
+	.byte	3,0,2,1,27,12,26,0,8,26,8,27,8,30,8,29,8,28,8,16,8,17,8,24,8,25,8,31,8,32,8,33,8,34,8,35,8,36,8,37,8,38
+	.byte	8,39
+	.sdecl	'.debug_frame',debug,cluster('myRsqrt')
+	.sect	'.debug_frame'
+	.word	24
+	.word	.L401,.L50,.L121-.L50
+	.byte	8,18,8,19,8,20,8,21,8,22,8,23
+	.sdecl	'.debug_frame',debug,cluster('myabs_f')
+	.sect	'.debug_frame'
+	.word	24
+	.word	.L401,.L52,.L127-.L52
+	.byte	8,18,8,19,8,20,8,21,8,22,8,23
+	.sdecl	'.debug_frame',debug,cluster('mx_sin')
+	.sect	'.debug_frame'
+	.word	24
+	.word	.L401,.L54,.L157-.L54
+	.byte	8,18,8,19,8,20,8,21,8,22,8,23
+	.sdecl	'.debug_frame',debug,cluster('my_sin')
+	.sect	'.debug_frame'
+	.word	12
+	.word	.L401,.L56,.L130-.L56
+	.sdecl	'.debug_frame',debug,cluster('my_cos')
+	.sect	'.debug_frame'
+	.word	12
+	.word	.L401,.L58,.L134-.L58
+	.sdecl	'.debug_frame',debug,cluster('my_asin')
+	.sect	'.debug_frame'
+	.word	12
+	.word	.L401,.L60,.L160-.L60
+	.sdecl	'.debug_frame',debug,cluster('fast_atan2')
+	.sect	'.debug_frame'
+	.word	12
+	.word	.L401,.L62,.L137-.L62
+	.sdecl	'.debug_frame',debug,cluster('init_arcsin_table')
+	.sect	'.debug_frame'
+	.word	12
+	.word	.L401,.L64,.L147-.L64
+	.sdecl	'.debug_frame',debug,cluster('arcsin_lookup')
+	.sect	'.debug_frame'
+	.word	24
+	.word	.L401,.L66,.L151-.L66
+	.byte	8,18,8,19,8,20,8,21,8,22,8,23
+	; Module end

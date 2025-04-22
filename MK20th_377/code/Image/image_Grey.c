@@ -1,0 +1,1069 @@
+/*
+ * image.c
+ *
+ *  Created on: 2024年11月23日
+ *      Author: Bruce
+ */
+#include "image_Grey.h"
+
+boolean Image_Flag = 0;
+
+int16_t Bias = 0;
+float Bias_Up=0,Bias_Down=0,Exposure=0,Inf_Up=0,Inf_Down=0;
+float Exp_Time = 50 ;
+
+uint8 reference_point;                                                     //白色像素平均参考值
+uint8 every_longest_white_col[38];                                         //最长白列
+uint8 every_longest_white_col_flag[38];
+uint8 longest_white_col[2];                                                //最长白列数组  0位置  1哪一行
+uint8 white_max_point = 0;                                                 //白色像素最大值
+uint8 white_min_point = 0;                                                 //白色像素最小值
+uint8 CBH_Threshold = 40;                                                  //差比和阈值
+uint8 WHITEMAXVALUE = 15;                                                  //白点最大参考值的放大倍数  10为不放大
+uint8 WHITEMINVALUE = 3;                                                   //白点最大参考值的放大倍数  10为不放大
+
+uint8 L_first_point;                                                       //左搜线起始点
+uint8 R_first_point;                                                       //右搜线起始点
+uint8 leftside[SEARCH_IMAGE_H];                                            //左右边界数组
+uint8 rightside[SEARCH_IMAGE_H];
+uint8 centerline[SEARCH_IMAGE_H];                                          //中线数组
+uint8 lost_leftline;//左边界丢失数
+uint8 lost_rightline;//右边界丢失数
+
+uint8 lost_line_flag[SEARCH_IMAGE_H];                                      //丢线标志位数组
+                                                                           //1  左右边线存在
+                                                                           //2  左丢右不丢
+                                                                           //3  右丢左不丢
+                                                                           //4  左右全丢
+
+uint8 search_count;                                                        //搜线次数标志位
+int16 Offset = 0;
+int16 last_offset = 0;
+int16 Sight_point;                                                         //预瞄点
+float offset_point_coefficient = 0.85;
+
+uint8 right_turn_down[2];                                                  //存放四个拐点坐标，[0]存放纵坐标y，[1]存放横坐标x
+uint8 left_turn_down[2];
+uint8 left_turn_up[2];
+uint8 right_turn_up[2];
+
+char rightdown_point_flag;//四个拐点检测，1检测到，0未检测到
+char leftdown_point_flag;
+char rightup_point_flag;
+char leftup_point_flag;
+
+element_type element;//元素枚举
+
+float K_leftside,K_rightside;//补线左右边界斜率
+
+char left_straight_line = 0;
+char right_straight_line = 0;
+
+char left_ring = 0;
+char right_ring = 0;
+
+char crossflag = 0;
+char blockflag = 0;
+
+uint8 count;
+
+void ips200_show(void)
+{
+    if(mt9v03x_finish_flag)
+    {
+        image_process();
+#if ips200_or_wifi
+//        ips200_show_gray_image_and_edge_line(0, 0, mt9v03x_image[0], MT9V03X_W, MT9V03X_H, MT9V03X_W, MT9V03X_H, 0, leftside, rightside, centerline);
+////
+//        ips200_show_int(140, 120, longest_white_col[1], 3);
+//        ips200_show_int(140, 140, rightside[1], 3);
+//        ips200_draw_line(94, 0, 94, 187, RGB565_BLUE);
+//        ips200_draw_line(longest_white_col[0], SEARCH_IMAGE_H - 1, longest_white_col[0], longest_white_col[1], RGB565_BLUE);
+//        ips200_draw_line(L_first_point, SEARCH_IMAGE_H - 1, L_first_point, 0, RGB565_BLUE);
+//        ips200_draw_line(R_first_point-1, SEARCH_IMAGE_H - 1, R_first_point-1, 0, RGB565_YELLOW);
+
+        ips200_show_int(140, 120, IMU_Data.gyro_z, 3);
+        ips200_show_int(140, 160, motor.speed_L, 3);
+        ips200_show_int(140, 180, motor.speed_R, 3);
+
+#else
+                //spi_camera();
+#endif
+//--------------------------------------------------------------------------------------------------------------------------------------------------
+        mt9v03x_finish_flag = 0;
+
+    }
+
+
+}
+
+void get_white_reference_value(void)
+{
+    uint16 temp= 0;
+    uint32 temp1= 0;
+    reference_point  = 0;
+    temp = REFRENCEROW * 127;                      //计算统计点总数量
+    for(int i = SEARCH_IMAGE_H - 1; i > SEARCH_IMAGE_H - REFRENCEROW; i --) {
+        for(int j = 30; j < 157; j ++) {
+            temp1 += mt9v03x_image[i][j];
+//            count++;
+        }
+    }
+    reference_point = (uint8)(temp1 / temp);
+    white_max_point = (uint8)func_limit_ab((int32)reference_point * WHITEMAXVALUE / 10, BLACKPOINT, 255);
+    white_min_point = (uint8)func_limit_ab((int32)reference_point * WHITEMINVALUE / 10, BLACKPOINT, 255);
+//    ips200_show_int(180, 180, motor.desire, 5);
+}
+
+
+uint8 findExtremeValue(uint8 arr[], int size, int mode)
+{
+    uint8 extremeValue;
+
+    // 初始化极端值，对于最大值模式，我们使用数组的第一个元素；
+    // 对于最小值模式，我们也使用数组的第一个元素。
+    // 这种方法假设数组至少有一个元素。
+    extremeValue = arr[0];
+
+    for (uint8 i = 1; i < size; i++) {
+        if (mode) {
+            // 找最大值
+            if (arr[i] > extremeValue) {
+                extremeValue = arr[i];
+            }
+        } else {
+            // 找最小值
+            if (arr[i] < extremeValue) {
+                extremeValue = arr[i];
+            }
+        }
+    }
+
+    return extremeValue;
+}
+
+//120*188图像大小
+//每隔10个像素选取一列寻找最长白列，共是19列
+//0  5  10  15  20  25  30  35  40  45  50  55  60  65  70  75  80  85  90  95  100  105  110  115  120  125  130  135  140  145  150  155  160  165  170  175 180  185
+void find_longest_white_col(void)
+{
+    int16 temp1 = 0, temp2 = 0, temp3 = 0;
+
+    // 初始化数组
+    for (uint8 i = 0; i < 38; i++) {
+        every_longest_white_col[i] = SEARCH_IMAGE_H - 1;
+        every_longest_white_col_flag[i] = 0;
+    }
+
+    // 遍历每一列
+    for (uint8 i = 0; i < 38; i++) {
+//        if (every_longest_white_col_flag[i] == 1) continue; // 如果已经处理过，则跳过
+
+        // 从底部向上遍历
+        for (uint8 j = SEARCH_IMAGE_H - 1; j >= STOPROW; j--) {
+            temp1 = mt9v03x_image[j][i * 5]; //被比较点像素值
+            temp2 = mt9v03x_image[j - CONTRASTOFFSET][i * 5]; // 比较点像素值
+
+            //如果比较点位像素值大于白色最大值，直接进行下一循环
+            if (temp2 > white_max_point) {
+                continue;
+            }
+
+            //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+            if (temp2 < white_min_point) {
+                if(j == SEARCH_IMAGE_H - 1) {
+                    every_longest_white_col[i] = (uint8)j;
+                    every_longest_white_col_flag[i] = 1;
+                    break;
+                }
+                every_longest_white_col[i] = (uint8)(j - 2);
+                every_longest_white_col_flag[i] = 1;
+                break;
+            }
+
+            // 计算对比度
+            temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+            // 如果对比度超过阈值或到达停止行，则记录并退出循环
+            if (temp3 > CBH_Threshold || j == STOPROW) {
+                if(j == SEARCH_IMAGE_H - 1) {
+                    every_longest_white_col[i] = (uint8)j;
+                    every_longest_white_col_flag[i] = 1;
+                    break;
+                }
+                every_longest_white_col[i] = (uint8)(j - 2);
+                every_longest_white_col_flag[i] = 1;
+                break;
+            }
+        }
+    }
+
+    // 找到最长白色区域的列（这里假设是找最小值，即最上面的行）
+    longest_white_col[1] = findExtremeValue(every_longest_white_col, 38, 0); // 找到最长白列的值Y轴
+    for(uint8 i = 0; i < 38; i ++) {                                                          //找到最长白列所在列
+        if(every_longest_white_col[i] == longest_white_col[1]) {
+            longest_white_col[0] = i * 5;//X轴
+            break;
+        }
+    }
+}
+
+
+void find_first_point(void)
+{
+    int16 temp1 = 0, temp2 = 0, temp3 = 0;                //存放比较点和被比较点像素值
+    L_first_point = 0;
+    R_first_point = SEARCH_IMAGE_W - 1;
+
+    for(uint8 i = longest_white_col[0]; i >= CONTRASTOFFSET; i --) {
+        temp1 = mt9v03x_image[SEARCH_IMAGE_H - 1][i];
+        temp2 = mt9v03x_image[SEARCH_IMAGE_H - 1][i - CONTRASTOFFSET];
+        temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);//起始点搜索细致不采取优化
+
+        if (temp3 > CBH_Threshold || i == STOPROW) {
+            L_first_point = i - CONTRASTOFFSET;
+            break;
+        }
+
+    }
+    for(uint8 j = longest_white_col[0]; j <= SEARCH_IMAGE_W - 1 - CONTRASTOFFSET; j ++) {
+        temp1 = mt9v03x_image[SEARCH_IMAGE_H - 1][j];
+        temp2 = mt9v03x_image[SEARCH_IMAGE_H - 1][j + CONTRASTOFFSET];
+        temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);//起始点搜索细致不采取优化
+
+        if (temp3 > CBH_Threshold || j == SEARCH_IMAGE_W - 1 - STOPROW) {
+            R_first_point = j + CONTRASTOFFSET;
+            break;
+        }
+    }
+    leftside[SEARCH_IMAGE_H - 1] = L_first_point;
+    rightside[SEARCH_IMAGE_H - 1] = R_first_point;
+
+}
+
+void search_boundary(void)
+{
+    int16 temp1 = 0,temp2 = 0, temp3 = 0;               //存放比较点和被比较点像素值以及两点差比和值
+    uint8 stop_raw =  longest_white_col[1];//停止行
+    uint8 start_raw =  SEARCH_IMAGE_H - 1;//从第最底行开始
+    uint8 L_start =  L_first_point;//开始列
+    uint8 R_start =  R_first_point;//开始列
+    uint8 L_stop =  STOPROW;//停止行
+    uint8 R_stop =  SEARCH_IMAGE_W - 4;//停止行
+    uint8 search_flag;
+    for(int i = 119; i >= 0; i --)//数据清零
+    {
+        leftside[i] = 0;
+        rightside[i] = MT9V03X_W - 1;
+        lost_line_flag[i] = 0;
+    }
+
+    for(uint8 i = start_raw; i >= stop_raw; i --) {
+        search_flag=2;
+        do {
+            L_start = leftside[i] + SEARCHRANGE;          //从上一行边线开始搜线
+            if(search_flag == 1)
+            {
+                L_start = longest_white_col[0];          //未搜到线从最长白列开始
+             }
+             search_flag --;
+             for(uint8 j = L_start; j >= L_stop; j --) {
+                 temp1 = mt9v03x_image[i][j];
+                 temp2 = mt9v03x_image[i][j - CONTRASTOFFSET];
+
+                 //如果比较点位像素值大于白色最大值，直接进行下一循环
+                 if (temp2 > white_max_point) {
+                     continue;
+                 }
+
+                 //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+                 if (temp2 < white_min_point) {
+                     leftside[i] = j - CONTRASTOFFSET;
+                     break;
+                 }
+                 //差比和
+                 temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+                 // 如果对比度超过阈值或到达停止行，则记录并退出循环
+                 if (temp3 > CBH_Threshold || j == L_stop) {
+                     leftside[i] = j - CONTRASTOFFSET;//
+                     if(leftside[i] != L_stop) {                   //如果未丢线，则不进行第二次搜线
+                         break;
+                     }
+                 }
+             }
+        } while (search_flag);
+
+    }
+
+    for(uint8 i = start_raw; i >= stop_raw; i --) {
+        search_flag=2;
+        do {
+            R_start = rightside[i] - SEARCHRANGE;
+            if(search_flag == 1)
+            {
+                R_start = longest_white_col[0];
+             }
+             search_flag --;
+             for(uint8 j = R_start; j <= R_stop + STOPROW; j ++) {
+                 temp1 = mt9v03x_image[i][j];
+                 temp2 = mt9v03x_image[i][j + CONTRASTOFFSET];
+
+                 //如果比较点位像素值大于白色最大值，直接进行下一循环
+                 if (temp2 > white_max_point) {
+                     continue;
+                 }
+
+                 //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+                 if (temp2 < white_min_point) {
+                     rightside[i] = j + CONTRASTOFFSET;
+                     break;
+                 }
+                 //差比和
+                 temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+                 // 如果对比度超过阈值或到达停止行，则记录并退出循环
+                 if (temp3 > CBH_Threshold || j == R_stop) {
+                     rightside[i] = j + CONTRASTOFFSET;//
+                     if(rightside[i] != R_stop) {                   //如果未丢线，则不进行第二次搜线
+                         break;
+                     }
+                 }
+             }
+        } while (search_flag);
+    }
+    for(int i = SEARCH_IMAGE_H - 1; i >= 0; i --)//拟合中线
+    {
+        leftside[i] = leftside[i] > 0 ? leftside[i] : 0;
+        rightside[i] = rightside[i] > 0 ? rightside[i] : 0;
+        leftside[i] = leftside[i] < SEARCH_IMAGE_W ? leftside[i] : SEARCH_IMAGE_W-1;
+        rightside[i] = rightside[i] < SEARCH_IMAGE_W ? rightside[i] : SEARCH_IMAGE_W-1;          //边界限幅
+
+        centerline[i] = (leftside[i] + rightside[i]) / 2;
+    }
+    for(uint8 i = start_raw; i > 0; i --) {
+        if(leftside[i] > 0 && rightside[i] < 187) lost_line_flag[i] = 1;
+        else if(leftside[i] == 0 && rightside[i] < 187) lost_line_flag[i] = 2;
+        else if(leftside[i] > 0 && rightside[i] == 187) lost_line_flag[i] = 3;
+        else if(leftside[i] == 0 && rightside[i] == 187) lost_line_flag[i] = 4;
+    }
+
+}
+
+void Bias_Stable(uint8_t* Bias_Up, uint8_t* Bias_Down)
+{
+    int8_t Pitch = (int8_t)eulerAngle.pitch;      //获取俯仰角整数
+    int8_t Temp_Up=*Bias_Up,Temp_Down=*Bias_Down,Delta=*Bias_Down - *Bias_Up;
+
+    Temp_Up += Pitch > -30 &&Pitch <30 ? 1.4*Pitch : 0;
+    Temp_Down += Pitch > -30 &&Pitch <30 ? 1.4*Pitch : 0;
+
+    Temp_Up = Temp_Up < Bias_Min ? Bias_Min : Temp_Up;
+    Temp_Down = Temp_Down > Bias_Max ? Bias_Max : Temp_Down;
+    Temp_Up = Temp_Down >= Bias_Max ? Bias_Max - Delta : Temp_Up;
+    Temp_Down = Temp_Up <= Bias_Min ? Bias_Min + Delta : Temp_Down;
+
+    *Bias_Up = Temp_Up;
+    *Bias_Down = Temp_Down;
+
+//    ips200_draw_line(132, *Bias_Up, 319, *Bias_Up, RGB565_PURPLE);
+//    ips200_draw_line(132, *Bias_Down, 319, *Bias_Down, RGB565_YELLOW);
+}
+
+void offset_process(void)
+{
+    int16_t i;
+    int16 Temp = 0;
+    static int16_t Offset_Last = 0;
+    float offset_sum = 0;
+    float weight_sum = 0;
+
+    int16_t offset_si;        //计算偏差值的起始行i值
+    int16_t offset_ei;        //计算偏差值的终止行i值，注意i从大到小为从下到上
+
+    offset_si = Bias_Down;
+    offset_ei = longest_white_col[1] < offset_si ? longest_white_col[1] : offset_si - 1 ;       //最长白列的最上面的点,保证终止行大于
+
+    offset_point_coefficient = offset_point_coefficient > 1 ? 1 : offset_point_coefficient;
+
+    Sight_point=offset_si - (offset_si - longest_white_col[1]) * offset_point_coefficient;      //计算当前预瞄点
+                                                                                                //维持预瞄点稳定
+
+    ips200_draw_line(132, Sight_point, 319, Sight_point, RGB565_PINK);
+
+    for(i = offset_si; i > offset_ei; i -= 1)
+    {
+        offset_sum += (float)(centerline[i] - mid_line) * (1 - abs(i - Sight_point)/(offset_si + 1 - Sight_point));
+        weight_sum += 1;
+    }
+
+    Temp = (int16)(offset_sum/weight_sum);
+
+    Offset = Temp * 0.8 + Offset_Last * 0.2;
+    Offset_Last = Offset;                                               //误差一阶互补滤波
+}
+
+void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
+{
+    static int32_t Temp_Last = 0;
+    int32_t Temp = 0;
+    Bias_Stable(&Bias_Up, &Bias_Down);
+    for(uint8_t i = Bias_Up; i < Bias_Down; i++)
+    {
+        Temp += centerline[i] - mid_line;
+    }
+    Temp = Temp * 0.9 + Temp_Last * 0.1;
+    Temp_Last = Temp;                                               //误差一阶互补滤波
+
+    Bias = Temp / (Bias_Down - Bias_Up + 1);
+
+}
+
+//拐点
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找左上；左下；右上；右下四个拐点
+//  参数：uint8 start_point（扫描起始行）；uint8 end_point（扫描截止行）
+//  返回值：无
+//------------------------
+void find_rightdown_point(int start_point, int end_point)
+{
+    int j;
+    for (j = start_point; j > end_point; j--)
+    {
+        //找右边突变(下拐点)
+        if (abs(rightside[j + 2] - rightside[j + 1]) <= 3 && abs(rightside[j + 1] - rightside[j]) <= 3
+                && (rightside[j - 2] - rightside[j] > 5 ))//此三点找到，[j-1]应该为未扫到线
+        {
+            right_turn_down[0] = (uint8)j ;//用一维数组两个值来记录拐点坐标，为y=j，x=rightline[j]
+            right_turn_down[1] = rightside[j];
+            rightdown_point_flag = 1;
+            break;
+        }
+        else
+        {
+            rightdown_point_flag = 0;
+        }
+    }
+}
+    //找左下拐点函数
+void find_leftdown_point(int start_point, int end_point)
+{
+    int j;
+    //找十字左下拐点
+        for (j = start_point; j >end_point; j--)
+        {
+            //找左边突变(下拐点)
+            if (abs(leftside[j] - leftside[j + 1]) <= 3 && abs(leftside[j + 1] - leftside[j + 2]) <= 3 && abs(leftside[j] - leftside[j - 2] > 5))
+            {
+                left_turn_down[0] = (uint8)j;//同上
+                left_turn_down[1] = leftside[j];
+                leftdown_point_flag = 1;
+                break;
+            }
+
+            else
+            {
+                leftdown_point_flag = 0;
+            }
+        }
+}
+//找左上拐点函数
+void find_leftup_point(int start_point, int end_point)
+{
+    int j;
+        for (j = start_point; j<= end_point; j++)
+        {
+            //左上拐点
+            if ((leftside[j] - leftside[j +1]) > 8 && leftside[j-1] - leftside[j] <= 3 && leftside[j-1] - leftside[j] >= 0 && leftside[j-2] - leftside[j-1] <= 3 && leftside[j-2] - leftside[j-1] >= 0)
+            {
+                left_turn_up[0] = (uint8)j;
+                left_turn_up[1] = leftside[j];
+                leftup_point_flag = 1;
+                break;
+            }
+            else
+            {
+                leftup_point_flag = 0;
+            }
+        }
+}
+//找右上拐点
+void find_rightup_point(int start_point, int end_point)
+{
+    int j;
+        for (j = start_point; j <= end_point; j++)
+        {
+            //右上拐点
+            if (rightside[j+1] - rightside[j] > 8 && rightside[j] - rightside[j - 1] <= 3 && rightside[j] - rightside[j - 1] >= 0 && rightside[j -1] - rightside[j-2] <= 3 && rightside[j -1] - rightside[j-2] >= 0)
+            {
+                right_turn_up[0] = (uint8)j;
+                right_turn_up[1] = rightside[j];
+                rightup_point_flag = 1;
+                break;
+            }
+            else{
+                rightup_point_flag = 0;
+            }
+        }
+}
+
+//拐点函数封装
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找左上；左下；右上；右下四个拐点
+//  参数：uint8 start_point（扫描起始行）；uint8 end_point（扫描截止行）
+//  返回值：无
+//------------------------
+void find_inflection_point(void)
+{
+    find_rightdown_point(110, 60);
+    find_leftdown_point(110, 60);
+    find_leftup_point(10,60);
+    find_rightup_point(10, 60);
+}
+
+//拐点
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：计算左右丢线数
+//  参数：无
+//  返回值：无
+//------------------------
+void lost_line(void)
+{
+    lost_leftline=0;
+    lost_rightline=0;
+    for (uint8 i = 5; i <= SEARCH_IMAGE_H - 1; i ++)
+    {
+        if(lost_line_flag[i] == 2 || lost_line_flag[i] == 4)
+        {
+            lost_leftline ++;
+        }
+        if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4)
+        {
+            lost_rightline ++;
+        }
+    }
+}
+
+//直道判断
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：判断直道
+//  参数：无
+//  返回值：无
+//------------------------
+void decide_straight_line(void)
+{
+    uint8 maxh = longest_white_col[1];
+    uint8 i = 0;
+    uint8 zcount = 0;
+    uint8 ycount = 0;
+    uint8 zdiucount2 = 0;
+    uint8 ydiucount2 = 0;
+    uint8 maxweight = 187;
+    uint8 minweight = 0;
+    right_straight_line = 0;
+    left_straight_line = 0;
+
+//--------------------------------------------------------------------------------------------右直线
+    for(i = 105; i >= maxh; i--)
+    {
+        maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //获得最右点
+        if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4) ydiucount2++;          //右边丢线数
+        if(((rightside[i + 1] - rightside[i]) >= -2) && (rightside[i + 1] - rightside[i]) <= 4) ycount++;
+    }
+
+    if(ycount > (105 - maxh - ydiucount2) * 0.95
+        && maxh < 20
+        && abs(rightside[maxh + 12] - rightside[maxh + 2]) - (rightside[65] - rightside[55]) <= 2      //计算不同段斜率
+        && abs(rightside[maxh + 22] - rightside[maxh + 12]) - (rightside[75] - rightside[65]) <= 2
+//                &&abs(rightside[maxh+32]-rightside[maxh+22])-(rightside[85]-rightside[75])<=2
+//                &&abs(rightside[maxh+42]-rightside[maxh+32])-(rightside[95]-rightside[85])<=2
+//                &&abs(rightside[maxh+52]-rightside[maxh+42])-(rightside[105]-rightside[95])<=2
+//                &&abs(rightside[maxh+62]-rightside[maxh+52])-(rightside[115]-rightside[105])<=2
+        )right_straight_line = 1;
+    if(ydiucount2 > 10) right_straight_line = 0;
+//----------------------------------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------------------------------左直线
+    for(i = 105; i >= maxh; i--)
+    {
+        minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //获得最左点
+        if(lost_line_flag[i] == 2 || lost_line_flag[i] == 4) zdiucount2++;
+        if(((leftside[i + 1] - leftside[i]) >= -2) && (leftside[i + 1] - leftside[i]) <= 2) zcount++;
+    }
+
+    if(zcount > (105 - maxh - zdiucount2) * 0.95
+        && maxh < 20
+        && abs(leftside[maxh + 2] - leftside[maxh + 12]) - (leftside[55] - leftside[65]) <= 2
+        && abs(leftside[maxh + 12] - leftside[maxh + 22]) - (leftside[65] - leftside[75]) <= 2
+//                        &&abs(leftside[maxh+22]-leftside[maxh+32])-(leftside[75]-leftside[85])<=2
+//                        &&abs(leftside[maxh+32]-leftside[maxh+42])-(leftside[85]-leftside[95])<=2
+//                        &&abs(leftside[maxh+42]-leftside[maxh+52])-(leftside[95]-leftside[105])<=2
+//                        &&abs(leftside[maxh+52]-leftside[maxh+62])-(leftside[105]-leftside[115])<=2
+        ) left_straight_line = 1;
+    if(zdiucount2 > 10) left_straight_line = 0;
+
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：十字判断
+//  参数：无
+//  返回值：无
+//------------------------
+void cross_recognize(void)
+{
+    if((left_ring == 0 && right_ring == 0)
+            && rightdown_point_flag == 1
+            && leftdown_point_flag == 1
+            && longest_white_col[1] < 40
+            && lost_leftline >= 20
+            && lost_rightline >= 20)
+    {
+        crossflag = 1;//正十字
+    }
+    else if((left_ring == 0 && right_ring == 0)
+            && leftdown_point_flag == 1
+            && lost_rightline >= 60
+            && longest_white_col[1] < 30)
+    {
+        crossflag = 2;//左斜十
+    }
+    else if((left_ring==0 && right_ring==0) && rightdown_point_flag==1
+            && lost_leftline >= 40
+            && longest_white_col[1] < 30)
+    {
+        crossflag = 3;//右斜十
+    }
+    else
+    {
+        crossflag = 0;
+    }
+
+}
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：圆环判断
+//  参数：无
+//  返回值：无
+//------------------------
+void ring_recognize()
+{
+    static float Now_Yaw = 0;
+    float dt = 0;
+    ips200_show_int(170,120,left_ring,1);
+    ips200_show_int(170,136,right_ring,1);
+
+    ips200_show_int(200,120,lost_leftline,3);
+    ips200_show_int(240,120,lost_rightline,3);
+    ips200_show_float(280,120,Now_Yaw,2,1);
+
+    ips200_show_int(200,136,left_straight_line,1);
+    ips200_show_int(240,136,right_straight_line,1);
+    switch(left_ring)
+    {
+        case 0 :
+            if(!crossflag && !right_ring && !blockflag
+                && right_straight_line && leftdown_point_flag
+                && lost_leftline >= 60
+                && longest_white_col[1] < 10)
+
+                left_ring += 1;                 //不是十字，右边直线，左下找到拐点，左边丢线,判断为识别到圆环
+            break;
+        case 1:
+                                                //右边单边循迹
+            if(leftup_point_flag == 1
+                && (lost_line_flag[left_turn_up[0] + 2] == 2 || lost_line_flag[left_turn_up[0] + 2] == 4)
+                && (lost_line_flag[left_turn_up[0] + 4] == 2 || lost_line_flag[left_turn_up[0] + 4] == 4)
+                && (lost_line_flag[left_turn_up[0] + 6] == 2 || lost_line_flag[left_turn_up[0] + 6] == 4)
+                && (lost_line_flag[left_turn_up[0] + 8] == 2 || lost_line_flag[left_turn_up[0] + 8] == 4)
+
+                && (lost_line_flag[left_turn_up[0] - 2] == 1 || lost_line_flag[left_turn_up[0] - 2] == 3)
+                && (lost_line_flag[left_turn_up[0] - 4] == 1 || lost_line_flag[left_turn_up[0] - 4] == 3)
+                && (lost_line_flag[left_turn_up[0] - 6] == 1 || lost_line_flag[left_turn_up[0] - 6] == 3)
+                && (lost_line_flag[left_turn_up[0] - 8] == 1 || lost_line_flag[left_turn_up[0] - 8] == 3))
+                                                //左上找到拐点，拐点下面丢线上面不丢线，判断为到达入口
+            {
+                Now_Yaw = 0;
+                system_start();                 //为下个状态开始计时
+                left_ring += 1;
+            }
+            break;
+        case 2:
+                                                //补线从右下拉到左上
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw += icm_data.gyro_z * dt;         //偏航角积分获得
+            system_start();
+            if(Now_Yaw >= 20)
+            {
+                system_getval();                //停止计数
+                Now_Yaw = 0;                    //积分清零
+                system_start();                 //为下个状态开始计时
+                left_ring += 1;                 //进入路口并转了30度，停止补线并进入圆环中循迹
+            }
+            else if(Now_Yaw <= -10)
+            {
+                system_getval();                //停止计数
+                Now_Yaw = 0;                    //积分清零
+                left_ring = 0;                  //反着拐弯，退出状态机
+            }
+            break;
+        case 3:
+                                                //在环内，单边循迹
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
+            system_start();
+            if(Now_Yaw > 180 && rightdown_point_flag == 1)
+            {
+                system_getval();                //停止计时
+                Now_Yaw = 0;                    //积分清零
+                system_start();                 //开始计时
+                left_ring += 1;                 //转了180度并且右下出现拐点
+            }
+            break;
+        case 4:
+                                                //到达出口，补线
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
+            system_start();
+            if(leftup_point_flag == 1 && Now_Yaw > 20
+                && (lost_line_flag[left_turn_up[0] + 2] == 2 || lost_line_flag[left_turn_up[0] + 2] == 4)
+                && (lost_line_flag[left_turn_up[0] + 4] == 2 || lost_line_flag[left_turn_up[0] + 4] == 4)
+                && (lost_line_flag[left_turn_up[0] + 6] == 2 || lost_line_flag[left_turn_up[0] + 6] == 4)
+                && (lost_line_flag[left_turn_up[0] + 8] == 2 || lost_line_flag[left_turn_up[0] + 8] == 4)
+
+                && (lost_line_flag[left_turn_up[0] - 2] == 1 || lost_line_flag[left_turn_up[0] - 2] == 3)
+                && (lost_line_flag[left_turn_up[0] - 4] == 1 || lost_line_flag[left_turn_up[0] - 4] == 3)
+                && (lost_line_flag[left_turn_up[0] - 6] == 1 || lost_line_flag[left_turn_up[0] - 6] == 3)
+                && (lost_line_flag[left_turn_up[0] - 8] == 1 || lost_line_flag[left_turn_up[0] - 8] == 3))
+            {
+                system_getval();                //停止计时
+                Now_Yaw = 0;                    //积分清零
+                left_ring += 1;
+            }
+            break;
+        case 5:
+                                                //右侧单边循迹
+            if( leftup_point_flag == 0
+                && lost_leftline < 20
+                && lost_rightline < 20
+            )         //抽样几行不丢线
+                left_ring = 0;
+            break;
+        default:
+            break;
+    }
+
+    switch(right_ring)
+        {
+            case 0 :
+                if(!crossflag && !left_ring && !blockflag
+                    && left_straight_line && rightdown_point_flag && lost_rightline >= 60
+                    && longest_white_col[1] < 10)
+                    right_ring += 1;                 //不是十字，右边直线，左下找到拐点，左边丢线判断为识别到圆环
+                break;
+            case 1:
+                                                    //右边单边循迹
+                if(rightup_point_flag == 1
+                    && (lost_line_flag[right_turn_up[0] + 2] == 3 || lost_line_flag[right_turn_up[0] + 2] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 4] == 3 || lost_line_flag[right_turn_up[0] + 4] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 6] == 3 || lost_line_flag[right_turn_up[0] + 6] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 8] == 3 || lost_line_flag[right_turn_up[0] + 8] == 4)
+
+                    && (lost_line_flag[right_turn_up[0] - 2] == 1 || lost_line_flag[right_turn_up[0] - 2] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 4] == 1 || lost_line_flag[right_turn_up[0] - 4] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 6] == 1 || lost_line_flag[right_turn_up[0] - 6] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 8] == 1 || lost_line_flag[right_turn_up[0] - 8] == 2))
+                                                    //右上找到拐点，判断为到达入口
+                {
+                    Now_Yaw = 0;
+                    system_start();                 //为下个状态开始计时
+                    right_ring += 1;
+                }
+                break;
+            case 2:
+                                                    //补线从右下拉到左上
+                dt = system_getval_ms();            //再次进入的时间
+                Now_Yaw -= icm_data.gyro_z * dt;         //偏航角积分获得
+                system_start();
+                if(Now_Yaw > 20)
+                {
+                    system_getval();                //停止计数
+                    Now_Yaw = 0;                    //积分清零
+                    system_start();                 //为下个状态开始计时
+                    right_ring += 1;                 //进入路口并转了一定角度，停止补线并进入圆环中循迹
+                }
+                else if(Now_Yaw < -10)
+                {
+                    system_getval();                //停止计数
+                    Now_Yaw = 0;                    //积分清零
+                    right_ring = 0;                  //反着拐弯，退出状态机
+                }
+                break;
+            case 3:
+                                                    //在环内，单边循迹
+                dt = system_getval_ms();            //再次进入的时间
+                Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
+                system_start();
+                if(Now_Yaw > 180 && leftdown_point_flag == 1)
+                {
+                    system_getval();                //停止计时
+                    Now_Yaw = 0;                    //积分清零
+                    system_start();                 //开始计时
+                    right_ring += 1;                 //转了180度并且右下出现拐点
+                }
+                break;
+            case 4:
+                                                    //到达出口，补线
+                dt = system_getval_ms();            //再次进入的时间
+                Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
+                system_start();
+                if(rightup_point_flag == 1 && Now_Yaw > 20
+                    && (lost_line_flag[right_turn_up[0] + 2] == 3 || lost_line_flag[right_turn_up[0] + 2] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 4] == 3 || lost_line_flag[right_turn_up[0] + 4] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 6] == 3 || lost_line_flag[right_turn_up[0] + 6] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 8] == 3 || lost_line_flag[right_turn_up[0] + 8] == 4)
+
+                    && (lost_line_flag[right_turn_up[0] - 2] == 1 || lost_line_flag[right_turn_up[0] - 2] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 4] == 1 || lost_line_flag[right_turn_up[0] - 4] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 6] == 1 || lost_line_flag[right_turn_up[0] - 6] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 8] == 1 || lost_line_flag[right_turn_up[0] - 8] == 2))
+                {
+                    system_getval();                //停止计时
+                    Now_Yaw = 0;                    //积分清零
+                    right_ring += 1;
+                }
+                break;
+            case 5:
+                                                    //右侧单边循迹
+                if( rightup_point_flag == 0
+                    && lost_leftline < 20
+                    && lost_rightline < 20
+                )         //抽样几行不丢线
+                    right_ring = 0;
+                break;
+            default:
+                break;
+        }
+}
+
+void block_recognize()
+{
+    ips200_show_int(170,152,blockflag,1);
+    ips200_show_int(200,152,longest_white_col[0],3);
+    ips200_show_int(240,152,longest_white_col[1],3);
+
+    switch (blockflag)
+    {
+        case 0:
+            if( !crossflag && !left_ring && !right_ring
+                && lost_leftline > 80 && lost_rightline > 80
+                && longest_white_col[1] > 80
+                && Offset < 5)
+            blockflag += 1;//最长白列判断不是特别长，偏差值小
+
+        break;
+        case 1:
+            if(Jump_Flag) blockflag += 1;   //已经起跳
+            break;
+        case 2:
+            if(!Jump_Flag)blockflag = 0;    //跳跃结束
+            break;
+        default:
+            break;
+    }
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：补线
+//  参数：char element_type  元素类型
+//  返回值：无
+//------------------------
+void adding_line(char element_type)
+{
+    uint8 z, y;
+    switch(element_type)
+    {
+        case normal_cross:
+            for(uint8 i = 105; i > left_turn_down[0]; i--)
+            {
+                if(leftside[i]==0){
+                    i--;
+                }
+                else if(leftside[i] > 0 || lost_line_flag[i] == 1 || lost_line_flag[i] == 2) {
+                    z = i;
+                    break;
+                }
+            }
+            for(uint8 i = 105; i > right_turn_down[0]; i--)
+            {
+                if(rightside[i]==0){
+                    i--;
+                }
+                else if(rightside[i] < 187 || lost_line_flag[i] == 1 || lost_line_flag[i] == 3) {
+                    y = i;
+                    break;
+                }
+            }
+            K_leftside = (float)-(leftside[z] - left_turn_down[1]) / (z - left_turn_down[0]);//  X/Y
+            K_rightside = (float)-(rightside[y] - right_turn_down[1]) / (y - right_turn_down[0]);
+            for(uint8 i = z; i >= longest_white_col[1]; i--)//补左边界
+            {
+                uint8 a;
+                a = (int)(leftside[z] - K_leftside * (i - z));
+                leftside[i] = a;
+            }
+            for(int i = y; i >= longest_white_col[1]; i--)//补右边界
+            {
+                uint8 b;
+                b = (int)(rightside[y] - K_rightside * (i - y));
+                rightside[i] = b;
+            }
+            break;
+        case left_bias_cross:
+            K_leftside=(float)-(leftside[105] - left_turn_down[1]) / (105 - left_turn_down[0]);//  X/Y
+            for(uint8 i = 105; i >= longest_white_col[1]; i--)//补左边界
+            {
+                uint8 z;
+                z = (int)(leftside[105] - K_leftside * (i - 105));
+                leftside[i] = z;
+            }
+            break;
+        case right_bias_cross:
+            K_rightside = (float)-(rightside[105] - right_turn_down[1]) / (105 - right_turn_down[0]);
+            for(uint8 i = 105; i >= longest_white_col[1]; i--)//补右边界
+            {
+                uint8 y;
+                y = (int)(rightside[105] - K_rightside * (i - 105));
+                rightside[i]=y;
+            }
+            break;
+        default:
+            break;
+    }
+
+    for(int i = SEARCH_IMAGE_H - 1; i > 0; i --)
+    {
+        leftside[i] = leftside[i] > 0 ? leftside[i] : 0;
+        rightside[i] = rightside[i] > 0 ? rightside[i] : 0;
+        leftside[i] = leftside[i] < SEARCH_IMAGE_W ? leftside[i] : SEARCH_IMAGE_W-1;
+        rightside[i] = rightside[i] < SEARCH_IMAGE_W ? rightside[i] : SEARCH_IMAGE_W-1;
+
+        centerline[i] = (leftside[i] + rightside[i]) / 2;                                   //边线限幅，防止超出边界
+        Image_Flag = 1;
+    }
+
+
+
+//    if(element_type==right_in_roundabout)
+//    {
+//        int16 i;
+//        K_leftside=(float)-(leftside[95]-right_turn_up[1])/(95-right_turn_up[0]);//  X/Y
+//        for(int i=95;i>=maxh;i--)//补左边界
+//        {
+//            int z;
+//            z = (int)(leftside[95]-K_leftside*(i-95));
+//            leftside[i]=z;
+//        }
+//        //二次搜线
+//        for(i=95;i>=maxh;i--){
+//            centerline[i] = (leftside[i]+rightside[i])/2;
+//        }
+//        Offset=offset_process();
+//    }
+//    if(element_type==left_in_roundabout)
+//    {
+//        int16 i;
+//        K_rightside=(float)-(rightside[95]-left_turn_up[1])/(95-left_turn_up[0]);
+//        for(int i=95;i>=maxh;i--)//补左边界
+//        {
+//            int y;
+//            y = (int)(rightside[95]-K_rightside*(i-95));
+//            rightside[i]=y;
+//        }
+//        //二次搜线
+//        for(i=95;i>=maxh;i--){
+//            centerline[i] = (leftside[i]+rightside[i])/2;
+//        }
+//        Offset=offset_process();
+//    }
+//    if(element_type==right_out_roundabout)
+//    {
+//        int16 i;
+//        K_leftside=(float)-(80-left_turn_down[1])/(0-left_turn_down[0]);//  X/Y
+//        for(int i=95;i>=maxh;i--)//补左边界
+//        {
+//            int z;
+//            z = (int)(leftside[95]-K_leftside*(i-95));
+//            leftside[i]=z;
+//        }
+//        //二次搜线
+//        for(i=95;i>=maxh;i--){
+//            centerline[i] = (leftside[i]+rightside[i])/2;
+//        }
+//        Offset=offset_process();
+//    }
+//    if(element_type==left_out_roundabout)
+//    {
+//        int16 i;
+//        K_rightside=(float)-(60-right_turn_down[1])/(0-right_turn_down[0]);
+//        for(int i=95;i>=maxh;i--)//补右边界
+//        {
+//            int y;
+//            y = (int)(rightside[95]-K_rightside*(i-95));
+//            rightside[i]=y;
+//        }
+//        //二次搜线
+//        for(i=95;i>=maxh;i--){
+//            centerline[i] = (leftside[i]+rightside[i])/2;
+//        }
+//        Offset=offset_process();
+//    }
+}
+
+void adding_line_process(void)
+{
+    switch(crossflag)
+    {
+        case 1:
+            adding_line(normal_cross);
+            break;
+        case 2:
+            adding_line(left_bias_cross);
+            break;
+        case 3:
+            adding_line(right_bias_cross);
+            break;
+        default:
+            break;
+    }
+}
+
+boolean Change_Exposure(uint16_t Exp_Time)
+{
+    static uint16_t Exp_Last = 0;
+
+    Exp_Time = Exp_Time > 1000 ? 1000 : Exp_Time;           //限制曝光时间
+    if(Exp_Time == Exp_Last)return 0;                       //若没变化直接退出
+
+    mt9v03x_set_exposure_time(Exp_Time);                    //设置曝光时间
+    Exp_Last = Exp_Time;                                    //更新上次曝光值
+    return 1;
+}
+
+void imageGrey_process(void)
+{
+    get_white_reference_value();          //计算白点参考范围
+    find_longest_white_col();             //寻找最长白列
+    find_first_point();                   //搜索左右边界搜线起始点
+    search_boundary();                    //最长白列生长偏移差比和搜线
+    find_inflection_point();              //寻找拐点
+    lost_line();                          //丢线计算
+
+    decide_straight_line();               //直道判断
+//    ring_recognize();                     //圆环判断
+    cross_recognize();                    //十字判断
+//    block_recognize();                    //横断判断
+
+    adding_line_process();                //补线处理
+//    offset_process();                     //预瞄点偏差计算
+    Bias_Calculate(Bias_Down, Bias_Up);   //简单求几行误差
+    Change_Exposure(Exp_Time);            //更改曝光
+}

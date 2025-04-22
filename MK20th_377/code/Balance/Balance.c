@@ -1,0 +1,339 @@
+#include "Balance.h"
+
+uint8_t Jump_Flag=0;
+float K_Up=0,K_Down=0,Area_Up=0,Area_Down=0;
+
+float s_Kp0=0;               //角速度环
+float s_Kp1=0,s_Kd1=0;               //角度环
+float s_Kp2=0,s_Ki2=0,s_Kd2=0;               //速度环
+
+float s_Kp3=0,s_Kd3=0,s_KdG=0;       //方向环
+
+float s_KpS=0,s_KdS=0;              //舵机控制,翻滚
+float s_KpJ=0;                      //跳跃收腿比例系数
+
+float TorqueL=0,TorqueR=0;          //输出力矩
+
+extern uint8_t Limit_Flag;
+
+void LSERVO_SET_ANGLE(float A,float B)
+{
+    A=A>MAX_ANGLE?MAX_ANGLE:A;
+    A=A<MIN_ANGLE?MIN_ANGLE:A;
+    B=B>MAX_ANGLE?MAX_ANGLE:B;
+    B=B<MIN_ANGLE?MIN_ANGLE:B;
+
+    pwm_set_duty(SERVOA,SERVO_DUTY(A));
+    pwm_set_duty(SERVOB,SERVO_DUTY(180-B));
+}
+
+void RSERVO_SET_ANGLE(float C,float D)
+{
+    C=C>MAX_ANGLE?MAX_ANGLE:C;
+    C=C<MIN_ANGLE?MIN_ANGLE:C;
+    D=D>MAX_ANGLE?MAX_ANGLE:D;
+    D=D<MIN_ANGLE?MIN_ANGLE:D;
+
+    pwm_set_duty(SERVOC,SERVO_DUTY(180-C));
+    pwm_set_duty(SERVOD,SERVO_DUTY(D));
+}
+
+void Get_Servo_Turn_Polar(float* Alpha,float* Beta,float Length,float Target_Angle)
+{
+    Target_Angle*=M_PI/180;
+
+    float Temp_Alpha,Temp_Beta;
+    float X=Length*cosf(Target_Angle)+L0/2,Y=Length*sinf(Target_Angle);
+    float a,b,c,d,e,f;
+    a=2*X*L1;
+    b=2*Y*L1;
+    c=X*X+Y*Y+L1*L1-L2*L2;
+
+    d=2*(X-L0)*L1;
+    e=2*Y*L1;
+    f=(X-L0)*(X-L0)+Y*Y+L1*L1-L2*L2;
+
+    Temp_Alpha=2*atan((b+sqrtf(a*a+b*b-c*c))/(a+c))*180/M_PI;
+    if(Temp_Alpha<0)Temp_Alpha+=360;
+
+    Temp_Beta =2*atan((e-sqrtf(d*d+e*e-f*f))/(d+f))*180/M_PI;//与倒立过来的x正方向为夹角
+
+    Temp_Alpha=Temp_Alpha>Alpha_Max?Alpha_Max:Temp_Alpha;
+    Temp_Alpha=Temp_Alpha<Alpha_Min?Alpha_Min:Temp_Alpha;
+    Temp_Beta =Temp_Beta >Beta_Max ?Beta_Max :Temp_Beta ;
+    Temp_Beta =Temp_Beta <Beta_Min ?Beta_Min :Temp_Beta ;//限幅
+
+    *Alpha=Temp_Alpha;
+    *Beta =Temp_Beta ;
+}
+
+void Get_Servo_Turn_Rectangular(float* Alpha,float* Beta,float X,float Y)
+{
+    float Temp_Alpha,Temp_Beta;
+    float a,b,c,d,e,f;
+
+    a=2*X*L1;
+    b=2*Y*L1;
+    c=X*X+Y*Y+L1*L1-L2*L2;
+
+    d=2*(X-L0)*L1;
+    e=2*Y*L1;
+    f=(X-L0)*(X-L0)+Y*Y+L1*L1-L2*L2;
+
+    Temp_Alpha=2*atan((b+sqrtf(a*a+b*b-c*c))/(a+c))*180/M_PI;
+    if(Temp_Alpha<0)Temp_Alpha+=360;
+
+    Temp_Beta =2*atan((e-sqrtf(d*d+e*e-f*f))/(d+f))*180/M_PI;//与倒立过来的x正方向为夹角
+
+    Temp_Alpha=Temp_Alpha>Alpha_Max?Alpha_Max:Temp_Alpha;
+    Temp_Alpha=Temp_Alpha<Alpha_Min?Alpha_Min:Temp_Alpha;
+    Temp_Beta =Temp_Beta >Beta_Max ?Beta_Max :Temp_Beta ;
+    Temp_Beta =Temp_Beta <Beta_Min ?Beta_Min :Temp_Beta ;//限幅
+
+    *Alpha=Temp_Alpha;
+    *Beta =Temp_Beta ;
+}
+
+void Set_SERVO_Polar(float L_Length,float L_Angle,float R_Length,float R_Angle)
+{
+    float Alpha,Beta;
+
+    Get_Servo_Turn_Polar(&Alpha,&Beta,L_Length,L_Angle);
+    LSERVO_SET_ANGLE(Beta+90,270-Alpha);
+
+    Get_Servo_Turn_Polar(&Alpha,&Beta,R_Length,R_Angle);
+    RSERVO_SET_ANGLE(Beta+90,270-Alpha);
+}
+
+void Set_SERVO_Rectangular(float L_X,float L_Y,float R_X,float R_Y)
+{
+    float Alpha,Beta;
+
+    Get_Servo_Turn_Rectangular(&Alpha,&Beta,L_X,L_Y);
+    LSERVO_SET_ANGLE(Beta+90,270-Alpha);
+
+    Get_Servo_Turn_Rectangular(&Alpha,&Beta,R_X,R_Y);
+    RSERVO_SET_ANGLE(Beta+90,270-Alpha);
+}
+
+void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
+{
+    static uint8_t Count = 0;
+    static float Length = 140;
+
+    Count += 1;                     //计数
+    if(Limit_Flag)  Jump_Flag = 0;
+    switch (Jump_Flag)
+    {
+        case 0:                     //保持为0，不跳等待指令
+//            if(Count >= 150)        //自己跳那就从0自己进入喔
+//            {
+//                Count = 0;
+//                if(!Limit_Flag)  Jump_Flag += 1;
+//            }
+            if(blockflag == 1)Jump_Flag += 1;
+            break;
+        case 1:                     //收腿到最低
+            Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
+            if(Count >= 2)          //收腿等一会
+            {
+                Count = 0;
+                Jump_Flag += 1;
+            }
+            break;
+        case 2:                     //伸腿
+            Set_SERVO_Rectangular(X,Length_Jump, X, Length_Jump);
+            Length = Length_Jump;
+            if(Count >= 5)         //伸腿后等一会
+            {
+                Count = 0;
+                Jump_Flag += 1;
+            }
+            break;
+        case 3:                     //收腿
+            Length -= s_KpJ * (Length - Length_End);
+            if((Length - Length_End) < 2 || Length < Length_End)Length = Length_End;
+
+            Set_SERVO_Rectangular(X,Length, X, Length);
+            if(Length == Length_End)
+            {
+                Count = 0;
+                Jump_Flag += 1;
+            }
+            break;
+        case 4:
+            Count = 0;
+            Jump_Flag = 0;
+            break;
+        default:
+            break;
+    }
+}
+
+float Bal_Gyro(float Target_Gyro)
+{
+    float Err = Target_Gyro - icm_data.gyro_x, OutPut = 0;
+
+    OutPut = s_Kp0 * Err;
+
+    OutPut = OutPut > Max_Torque ? Max_Torque : OutPut;
+    OutPut = OutPut <-Max_Torque ?-Max_Torque : OutPut;                  //输出限幅
+
+    return OutPut;
+}
+
+float Bal_Pitch(float Target_Pitch)
+{
+    float Err = Target_Pitch - eulerAngle.pitch, OutPut = 0;
+    static float Last_Err = 0;
+
+    Err /= 1000;
+    OutPut = s_Kp1 * Err + s_Kd1 * (Err - Last_Err);
+    Last_Err = Err;
+
+    OutPut = OutPut > Max_Gyro ? Max_Gyro : OutPut;
+    OutPut = OutPut <-Max_Gyro ?-Max_Gyro : OutPut;
+
+    return OutPut;
+}
+
+float Bal_Vel(float Target_Vel)
+{
+    float Vel = -(Motor_Speed_L + Motor_Speed_R)/2;
+    float Err = -(Target_Vel - Vel), OutPut = 0;
+    static float Last_Err = 0, Err_Sum = 0;
+
+    Err /= 1000;
+    if(fabs(Err) < 2&&fabs(Err_Sum) < 200) Err_Sum += Err;             //积分限幅及分离
+    if(fabs(Err) < 1) Err_Sum = 0;//误差过零清空
+
+
+    OutPut = s_Kp2 * Err + s_Kp2 * Err_Sum / 200 - s_Kd2 * (Err - Last_Err);
+    Last_Err = Err;
+
+    OutPut = OutPut > Max_Pitch ? Max_Pitch : OutPut;
+    OutPut = OutPut <-Max_Pitch ?-Max_Pitch : OutPut;
+
+    OutPut += Balance_Angle - 90;
+
+    return OutPut;
+}
+
+float Bal_VMC_Vel(float Target_Vel)
+{
+    float Vel = -(Motor_Speed_L + Motor_Speed_R)/2;
+    float Err = -(Target_Vel - Vel), OutPut = 0;
+    static float Last_Err = 0, Err_Sum = 0;
+
+    Err /= 1000;
+    if(fabs(Err_Sum) < 200) Err_Sum += Err;             //积分限幅及分离
+
+    OutPut = s_Kp2 * Err + s_Ki2 * Err_Sum / 200 - s_Kd2 * (Err - Last_Err);    //6.4
+    Last_Err = Err;
+
+    OutPut = OutPut > Max_VMC ? Max_VMC : OutPut;
+    OutPut = OutPut <-Max_VMC ?-Max_VMC : OutPut;
+
+    OutPut += L0/2;                 //以两关节中心为原点
+    return OutPut;
+}
+
+float BAL_VMC_Vel_In(float Target_Vel)
+{
+    float Vel = -(Motor_Speed_L + Motor_Speed_R)/2;
+    float Err = -(Target_Vel - Vel);
+    static float OutPut = L0/2;
+    static float Last_Err = 0,Last2_Err = 0;
+
+    Err /= 1000;
+
+    OutPut += s_Kp2 * (Err - Last_Err) + s_Ki2 * Err / 200 - s_Kd2 * (Err - 2 * Last_Err + Last2_Err);
+    Last_Err = Err;
+    Last2_Err = Last_Err;
+
+    OutPut = OutPut > Max_VMC + L0 / 2 ? Max_VMC + L0 / 2: OutPut;
+    OutPut = OutPut <-Max_VMC + L0 / 2 ?-Max_VMC + L0 / 2 : OutPut;
+
+    return OutPut;
+}
+
+float Bal_Turn(float Bias)
+{
+    float OutPut = 0;
+    static float Last_Bias = 0;
+
+    OutPut = - s_Kp3 * Bias / 100 - s_Kd3 * (Bias - Last_Bias) / 100 - s_KdG * icm_data.gyro_z;
+    Last_Bias = Bias;
+
+    OutPut> Max_Delta? Max_Delta:OutPut;
+    OutPut<-Max_Delta?-Max_Delta:OutPut;
+
+    return OutPut;
+}
+
+void Bal_Roll(float* LY, float* RY)
+{
+    float Err = eulerAngle.roll;
+    static float OutPut = 0;                    //Output是两腿高度差递增值
+
+    OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;  //看似是位置式，实际上是增量式
+
+    if(*LY == 40 && *RY == 40)              //正常情况下进入出现误差，看看谁动
+    {
+        if(OutPut > 0)*LY += OutPut;
+        else *RY -= OutPut;
+    }
+    else if(*LY != 40 && *RY == 40)         //左腿已动，那就让他动
+    {
+        *LY += OutPut;
+    }
+    else if(*LY == 40 && *RY != 40)         //右腿已动，那就随他动
+    {
+        *RY -= OutPut;
+    }                                       //俩都不是40，那要不就是在跳要不就是见鬼了，所以不处理
+
+    *LY = *LY > Max_Roll ? Max_Roll : *LY;
+    *LY = *LY < Min_Roll ? Min_Roll : *LY;
+    *RY = *RY > Max_Roll ? Max_Roll : *RY;
+    *RY = *RY < Min_Roll ? Min_Roll : *RY;                        //翻滚姿态控制
+
+}
+
+void MK_Balance(float Target_Vel,float Bias,float Target_Height)
+{
+    static float Target_Gyro = 0, Target_Delta = 0, Target_Torque = 0;
+    static float Target_X = X_Init, LY = Y_Init, RY = Y_Init;
+    static uint16_t Time = 0;    //进入函数次数，分频使用
+
+    if(Time % 5 == 0)                           //五分频，角度5ms周期
+    {
+        if(Time % 10 == 0)                      //十分频，速度10ms周期
+        {
+            if(Time % 20 ==0)
+            {
+                MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
+            }
+            Target_X = Bal_VMC_Vel(Target_Vel);             //纯舵机速度环
+            Target_Delta = Bal_Turn(Bias);                  //转向差速
+            Bal_Roll(&LY,&RY);                              //翻滚角控制
+        }
+        Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
+    }
+    Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期
+
+    TorqueL = Target_Torque - Target_Delta;
+    TorqueR = Target_Torque + Target_Delta;
+
+    Time = Time > 16000 ? 0 : Time + 1;
+
+    if(!Limit_Flag && !Jump_Flag)Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
+}
+
+void SERVO_Init()
+{
+    pwm_init(SERVOA,SERVO_FREQ,SERVO_DUTY(SERVO_MID));
+    pwm_init(SERVOB,SERVO_FREQ,SERVO_DUTY(SERVO_MID));
+    pwm_init(SERVOC,SERVO_FREQ,SERVO_DUTY(SERVO_MID));
+    pwm_init(SERVOD,SERVO_FREQ,SERVO_DUTY(SERVO_MID));
+    Set_SERVO_Rectangular(X_Init,Y_Init,X_Init,Y_Init);                     //初始化到对应腿状态
+}

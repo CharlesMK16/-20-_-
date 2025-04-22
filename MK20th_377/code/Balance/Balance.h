@@ -1,0 +1,44 @@
+#include "MyDevice.h"
+#include "Fliter.h"
+#include "math.h"
+
+#define L1  60      //上臂
+#define L2  90      //下臂
+#define L0  37      //舵盘距离
+
+#define X_Init      L0/2
+#define Y_Init      40
+#define Balance_Angle   92.2
+
+#define Alpha_Max   240
+#define Beta_Max    90
+#define Alpha_Min   90
+#define Beta_Min    -60
+
+#define Max_Delta   Bat_Voltage/6       //转向环输出目标力矩限制
+#define Max_Torque  Bat_Voltage/4       //角速度环输出目标力矩限制
+#define Max_Gyro    0.5                 //角度环输出目标角速度限制
+#define Max_Pitch   30                  //速度环输出目标俯仰角限幅
+#define Max_VMC     20                  //vmc速度环输出x限制
+#define Max_Roll    90
+#define Min_Roll    40                  //翻滚姿态控制限制
+
+#define SERVO_FREQ 300
+#define MAX_ANGLE  170
+#define MIN_ANGLE  30
+#define SERVO_MID  90
+#define SERVO_DUTY(x)         ((float)PWM_DUTY_MAX/(1000.0/(float)SERVO_FREQ)*(0.5+(float)(x)/90.0))
+
+extern uint8_t Jump_Flag;
+extern float K_Up,K_Down,Area_Up,Area_Down;
+extern float Delta_V;
+extern float s_Kp0,s_Kp1,s_Kd1,s_Kp2,s_Ki2,s_Kd2,s_Kp3,s_Kd3,s_KdG,s_KpS,s_KdS,s_KpJ,TorqueL,TorqueR;
+extern float Now_X,Now_Y;
+
+extern float Speed;
+
+void Set_SERVO_Polar(float L_Length,float L_Angle,float R_Length,float R_Angle);
+void Set_SERVO_Rectangular(float L_X,float L_Y,float R_X,float R_Y);
+void MK_Jump(float Angle,float Length_Start,float Length_Jump,float Length_End);
+void MK_Balance(float Target_Vel,float Bias,float Target_Height);
+void SERVO_Init(void);

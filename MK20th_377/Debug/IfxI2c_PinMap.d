@@ -1,0 +1,80 @@
+IfxI2c_PinMap.o :	../libraries/infineon_libraries/iLLD/TC37A/Tricore/_PinMap/IfxI2c_PinMap.c
+../libraries/infineon_libraries/iLLD/TC37A/Tricore/_PinMap/IfxI2c_PinMap.c :
+IfxI2c_PinMap.o :	..\libraries\infineon_libraries\iLLD\TC37A\Tricore\_PinMap\IfxI2c_PinMap.h
+..\libraries\infineon_libraries\iLLD\TC37A\Tricore\_PinMap\IfxI2c_PinMap.h :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxI2c_reg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxI2c_reg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxI2c_regdef.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxI2c_regdef.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\Ifx_TypesReg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\Ifx_TypesReg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxI2c_cfg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxI2c_cfg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Platform\Tricore\Compilers\Compilers.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Platform\Tricore\Compilers\Compilers.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Configurations\Ifx_Cfg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Configurations\Ifx_Cfg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_clock.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_clock.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_typedef.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_typedef.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\math.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\math.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\typeinfo.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\typeinfo.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdio.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdio.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdarg.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdarg.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdint.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdint.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\string.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\string.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdlib.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stdlib.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\\Cpu\\Std\ifx_types.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\\Cpu\\Std\ifx_types.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\\Cpu\\Std\PLATFORM_TYPES.H"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\\Cpu\\Std\PLATFORM_TYPES.H" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Platform\Tricore\Compilers\CompilerTasking.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Platform\Tricore\Compilers\CompilerTasking.h" :
+IfxI2c_PinMap.o :	"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stddef.h"
+"D:\software\AURIX-Studio-1.10.2\tools\Compilers\Tasking_1.1r8\ctc\include\stddef.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Platform_Types.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Platform_Types.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_TypesTasking.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_TypesTasking.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Port\Std\IfxPort.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Port\Std\IfxPort.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxPort_cfg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxPort_cfg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_Intrinsics.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_Intrinsics.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_IntrinsicsTasking.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_IntrinsicsTasking.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\Ifx_Types.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxPort_reg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxPort_reg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxPort_regdef.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxPort_regdef.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Scu\Std\IfxScuWdt.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Scu\Std\IfxScuWdt.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxScu_cfg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\_Impl\IfxScu_cfg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_bf.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_bf.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_reg.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_reg.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_regdef.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Infra\\Sfr\\TC37A\\_Reg\IfxScu_regdef.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Scu\Std\IfxScuWdt.asm.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Scu\Std\IfxScuWdt.asm.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_Intrinsics.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\iLLD\\TC37A\\Tricore\Cpu\Std\IfxCpu_Intrinsics.h" :
+IfxI2c_PinMap.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\_Utilities\Ifx_Assert.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\_Utilities\Ifx_Assert.h" :
