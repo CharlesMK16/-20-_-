@@ -70,7 +70,8 @@ IFX_INTERRUPT(cc60_pit_ch1_isr, CCU6_0_CH1_INT_VECTAB_NUM, CCU6_0_CH1_ISR_PRIORI
     interrupt_global_enable(0);                     // ¿ªÆôÖÐ¶ÏÇ¶Ì×
     pit_clear_flag(CCU60_CH1);
 
-    if(!FOC_Flag)       FOC_Flag  = 1;
+    if(!Limit_Flag)Double_Motor_Torque(-TorqueL,-TorqueR);
+    else Double_Motor_Torque(0,0);
 }
 
 IFX_INTERRUPT(cc61_pit_ch0_isr, CCU6_1_CH0_INT_VECTAB_NUM, CCU6_1_CH0_ISR_PRIORITY)

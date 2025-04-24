@@ -14,8 +14,8 @@
 #define t               0.0001f
 #define t_reciprocal    10000
 
-#define Zero_Angle_L 111.84
-#define Zero_Angle_R 163.74
+#define Zero_Angle_L 162.88
+#define Zero_Angle_R 106.85
 
 extern float Motor_Speed_L,Motor_Speed_R;
 extern float Now_Angle_L, Now_Angle_R;

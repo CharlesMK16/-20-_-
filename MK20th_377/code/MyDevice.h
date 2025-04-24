@@ -1,6 +1,6 @@
 #include "zf_common_headfile.h"
 
-extern uint8_t Wireless_Flag,Start_Flag,IMU_Flag,FOC_Flag;
+extern uint8_t Wireless_Flag,Start_Flag,IMU_Flag,Limit_Flag;
 
 extern float Target,Angle;
 

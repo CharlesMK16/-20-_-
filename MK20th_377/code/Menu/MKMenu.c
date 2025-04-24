@@ -20,7 +20,7 @@ uint8_t Menu_Flag=1;
 
 extern Menu Menu1_1[4];
 extern Menu Menu2_1[6];
-extern Menu Menu2_2[6];
+extern Menu Menu2_2[7];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[6];
 
@@ -41,14 +41,15 @@ Menu Menu2_1[6] =  // 第2级 转向PID菜单
     {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
 
 };
-Menu Menu2_2[6] =  // 第2级 直立三环PID菜单
+Menu Menu2_2[7] =  // 第2级 直立三环PID菜单
 {
-    {6, "Kp_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kp0},
-    {6, "Kp_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kp1},
-    {6, "Kd_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kd1},
-    {6, "Kp_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kp2},
-    {6, "Ki_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Ki2},
-    {6, "Kd_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kd2},
+    {7, "Kp_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kp0},
+    {7, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kd0},
+    {7, "Kp_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kp1},
+    {7, "Kd_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kd1},
+    {7, "Kp_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kp2},
+    {7, "Ki_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Ki2},
+    {7, "Kd_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kd2},
 };
 Menu Menu2_3[5] =  // 第2级 速度决策菜单
 {

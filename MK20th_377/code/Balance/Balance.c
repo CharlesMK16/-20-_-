@@ -3,7 +3,7 @@
 uint8_t Jump_Flag=0;
 float K_Up=0,K_Down=0,Area_Up=0,Area_Down=0;
 
-float s_Kp0=0;               //角速度环
+float s_Kp0=0,s_Kd0=0;               //角速度环
 float s_Kp1=0,s_Kd1=0;               //角度环
 float s_Kp2=0,s_Ki2=0,s_Kd2=0;               //速度环
 
@@ -173,8 +173,10 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 float Bal_Gyro(float Target_Gyro)
 {
     float Err = Target_Gyro - icm_data.gyro_x, OutPut = 0;
+    static float Err_Last = 0;
 
-    OutPut = s_Kp0 * Err;
+    OutPut = s_Kp0 * Err + s_Kd0 * (Err - Err_Last);
+    Err_Last = Err;
 
     OutPut = OutPut > Max_Torque ? Max_Torque : OutPut;
     OutPut = OutPut <-Max_Torque ?-Max_Torque : OutPut;                  //输出限幅

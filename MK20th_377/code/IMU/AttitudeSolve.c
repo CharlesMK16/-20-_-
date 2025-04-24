@@ -11,31 +11,40 @@ euler_param_t eulerAngle; //欧拉角
 icm_param_t icm_data;
 gyro_param_t GyroOffset;
 
-bool GyroOffset_init = 0;
+bool GyroOffset_init = 1;
 
 float param_Kp = 10;   // 加速度计的收敛速率比例增益0.17
 float param_Ki = 0.6;   //陀螺仪收敛速率的积分增益0.004
 
 void gyroOffset_init(void)      /////////陀螺仪零飘初始化
 {
-    GyroOffset.Xdata = 0;
-    GyroOffset.Ydata = 0;
-    GyroOffset.Zdata = 0;
-    for (uint16_t i = 0; i < 200; ++i)
+    if(!GyroOffset_init)
     {
-        Get_Acc_ICM42688();
-        Get_Gyro_ICM42688();
-        GyroOffset.Xdata += icm42688_gyro_x;
-        GyroOffset.Ydata += icm42688_gyro_y;
-        GyroOffset.Zdata += icm42688_gyro_z;
-        system_delay_ms(5);
+        GyroOffset.Xdata = 0;
+        GyroOffset.Ydata = 0;
+        GyroOffset.Zdata = 0;
+        for (uint16_t i = 0; i < 200; ++i)
+        {
+            Get_Acc_ICM42688();
+            Get_Gyro_ICM42688();
+            GyroOffset.Xdata += icm42688_gyro_x;
+            GyroOffset.Ydata += icm42688_gyro_y;
+            GyroOffset.Zdata += icm42688_gyro_z;
+            system_delay_ms(5);
+        }
+
+        GyroOffset.Xdata /= 200;
+        GyroOffset.Ydata /= 200;
+        GyroOffset.Zdata /= 200;
+
+        GyroOffset_init = 1;
     }
-
-    GyroOffset.Xdata /= 200;
-    GyroOffset.Ydata /= 200;
-    GyroOffset.Zdata /= 200;
-
-    GyroOffset_init = 1;
+    else
+    {
+        GyroOffset.Xdata = GyroOff_X;
+        GyroOffset.Ydata = GyroOff_Y;
+        GyroOffset.Zdata = GyroOff_Z;
+    }
     init_arcsin_table();
 }
 

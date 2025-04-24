@@ -2,7 +2,7 @@
 #define MYMENU_H
 #include "MyDevice.h"
 
-#define MENU_MAX_ROW 6
+#define MENU_MAX_ROW 7
 
 #define Menu_Num_Main   4
 #define Menu_Num_0    4

@@ -35,7 +35,7 @@
 #include "zf_common_headfile.h"
 #pragma section all "cpu2_dsram"
 // 将本语句与#pragma section all restore语句之间的全局变量都放在CPU1的RAM中
-uint8_t FOC_Flag=0,Limit_Flag=1;
+uint8_t Limit_Flag=1;
 
 // **************************** 代码区域 ****************************
 void core2_main(void)
@@ -51,23 +51,15 @@ void core2_main(void)
     while (TRUE)
     {
         // 此处编写需要循环执行的代码
-        if(FOC_Flag)
+        if(fabs(eulerAngle.pitch)<30&&fabs(eulerAngle.roll)<30)         //滞回比较器，你也不想小车在边界点来回震荡吧
         {
-
-            if(!Limit_Flag)Double_Motor_Torque(-TorqueL,-TorqueR);
-            else Double_Motor_Torque(0,0);
-
-            if(fabs(eulerAngle.pitch)<30&&fabs(eulerAngle.roll)<30)         //滞回比较器，你也不想小车在边界点来回震荡吧
-            {
-                Limit_Flag = 0;
-            }
-            else if(fabs(eulerAngle.pitch)>40||fabs(eulerAngle.roll)>40)
-            {
-                Limit_Flag = 1;
-            }
-
-            FOC_Flag=0;
+            Limit_Flag = 0;
         }
+        else if(fabs(eulerAngle.pitch)>40||fabs(eulerAngle.roll)>40)
+        {
+            Limit_Flag = 1;
+        }
+
         // 此处编写需要循环执行的代码
     }
 }

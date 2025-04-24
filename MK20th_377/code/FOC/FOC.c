@@ -291,15 +291,15 @@ void Torque_Turn(float Uq,uint8_t Dir)
         if(!Dir)
         {
             EAngle_L = Get_EAngle(Dir);
-            SPWM_DriveMos(Uq,0,EAngle_L,Dir);
             Motor_Speed_L=MT6701_Get_Vel(Now_Angle_L,t_reciprocal,0);
+            SPWM_DriveMos(Uq,0,EAngle_L,Dir);
 
         }
         else
         {
             EAngle_R = Get_EAngle(Dir);
-            SPWM_DriveMos(Uq,0,EAngle_R,Dir);
             Motor_Speed_R=MT6701_Get_Vel(Now_Angle_R,t_reciprocal,1);
+            SPWM_DriveMos(Uq,0,EAngle_R,Dir);
         }
     }
 }
