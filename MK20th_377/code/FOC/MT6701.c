@@ -22,6 +22,22 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
         if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
         else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
     }
+    else
+    {
+        if(!Dir)spi_read_8bit_array(ENCODERA_SPI,back,24);
+        else spi_read_8bit_array(ENCODERB_SPI,back,24);
+        Temp=(back[0]<<16)|(back[1]<<8)|back[2];
+        crc = crc_6[crc ^ (back[0] >> 2)];
+        crc = crc_6[crc ^ (((back[0] & 0x03) << 4) | (back[1] >> 4))];
+        crc = crc_6[crc ^ (((back[1] & 0x0f) << 2) | (back[2] >> 6))];
+
+        if (crc == back[2])
+        {
+            Angle_Temp = (Temp>>10) % 16384;                    //防止奇怪值
+            if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
+            else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
+        }
+    }
 }
 
 void MT6701_Get_ORIGIN_Angle(uint16_t* Angle,uint8_t Dir)
@@ -107,12 +123,10 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         if((Now_Angle - Last_Angle_L) > 180)Velocity = (Now_Angle - Last_Angle_L - 360) * dt_reciprocal;
         else if((Now_Angle - Last_Angle_L) < -180)Velocity = (Now_Angle - Last_Angle_L + 360) * dt_reciprocal;
         else Velocity = (Now_Angle - Last_Angle_L) * dt_reciprocal;  //计算速度
-
-        Temp_Angle = Last_Angle_L;
         Last_Angle_L = Now_Angle;
 
-//        LowPassFliter(10,&Velocity,Last_Velocity_L);            //滤波
-//        Velocity = kalmanFilter(&EncoderL,Velocity);
+        LowPassFliter(30,&Velocity,Last_Velocity_L);            //滤波
+        Velocity = kalmanFilter(&EncoderL,Velocity);
         Last_Velocity_L=Velocity;
 
         return Velocity;
@@ -124,8 +138,8 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else Velocity = (Now_Angle - Last_Angle_R) * dt_reciprocal;  //计算速度
         Last_Angle_R = Now_Angle;
 
-//        LowPassFliter(10,&Velocity,Last_Velocity_R);
-//        Velocity = kalmanFilter(&EncoderR,Velocity);
+        LowPassFliter(30,&Velocity,Last_Velocity_R);
+        Velocity = kalmanFilter(&EncoderR,Velocity);
         Last_Velocity_R=Velocity;
 
         return Velocity;

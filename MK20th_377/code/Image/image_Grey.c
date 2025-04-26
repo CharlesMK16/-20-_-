@@ -65,6 +65,7 @@ char right_ring = 0;
 char crossflag = 0;
 char blockflag = 0;
 
+float Jump_Distance = 60;
 uint8 count;
 
 void ips200_show(void)
@@ -844,19 +845,24 @@ void ring_recognize()
         }
 }
 
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：横断判断
+//  参数：无
+//  返回值：无
+//------------------------
 void block_recognize()
 {
-    ips200_show_int(170,152,blockflag,1);
-    ips200_show_int(200,152,longest_white_col[0],3);
-    ips200_show_int(240,152,longest_white_col[1],3);
+//    ips200_show_int(170,152,blockflag,1);
+//    ips200_show_int(200,152,longest_white_col[0],3);
+//    ips200_show_int(240,152,longest_white_col[1],3);
 
     switch (blockflag)
     {
         case 0:
             if( !crossflag && !left_ring && !right_ring
-                && lost_leftline > 80 && lost_rightline > 80
-                && longest_white_col[1] > 80
-                && Offset < 5)
+                && lost_leftline > 30 && lost_rightline > 30
+                && longest_white_col[1] > Jump_Distance
+                && Offset < 15)
             blockflag += 1;//最长白列判断不是特别长，偏差值小
 
         break;
@@ -1060,7 +1066,7 @@ void imageGrey_process(void)
     decide_straight_line();               //直道判断
 //    ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
-//    block_recognize();                    //横断判断
+    block_recognize();                    //横断判断
 
     adding_line_process();                //补线处理
 //    offset_process();                     //预瞄点偏差计算

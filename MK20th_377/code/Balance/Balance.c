@@ -120,6 +120,7 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 {
     static uint8_t Count = 0;
     static float Length = 140;
+    static uint8_t Jump_Times = 0;
 
     Count += 1;                     //计数
     if(Limit_Flag)  Jump_Flag = 0;
@@ -131,7 +132,11 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 //                Count = 0;
 //                if(!Limit_Flag)  Jump_Flag += 1;
 //            }
-            if(blockflag == 1)Jump_Flag += 1;
+            if(blockflag == 1 && Jump_Times < Max_Jump_Times)
+            {
+                Jump_Times += 1;
+                Jump_Flag += 1;
+            }
             break;
         case 1:                     //收腿到最低
             Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);

@@ -29,7 +29,7 @@
         </__.10>
         <__.11>
          <BookmarkList></BookmarkList>
-         <CaretPos>4220</CaretPos>
+         <CaretPos>4704</CaretPos>
          <Encoding>6</Encoding>
          <FileName>D:\MK\Competition\car\workplace\MK20th_377\code\FOC\MT6701.c</FileName>
          <FileType>1</FileType>
@@ -37,7 +37,7 @@
         </__.11>
         <__.12>
          <BookmarkList></BookmarkList>
-         <CaretPos>5660</CaretPos>
+         <CaretPos>5076</CaretPos>
          <Encoding>6</Encoding>
          <FileName>D:\MK\Competition\car\workplace\MK20th_377\user\isr.c</FileName>
          <FileType>1</FileType>
@@ -165,7 +165,7 @@
         </__.5>
         <__.6>
          <BookmarkList></BookmarkList>
-         <CaretPos>2004</CaretPos>
+         <CaretPos>2653</CaretPos>
          <Encoding>6</Encoding>
          <FileName>D:\MK\Competition\car\workplace\MK20th_377\user\cpu0_main.c</FileName>
          <FileType>1</FileType>
@@ -173,11 +173,11 @@
         </__.6>
         <__.7>
          <BookmarkList></BookmarkList>
-         <CaretPos>4320</CaretPos>
+         <CaretPos>4150</CaretPos>
          <Encoding>6</Encoding>
          <FileName>D:\MK\Competition\car\workplace\MK20th_377\code\Balance\Balance.c</FileName>
          <FileType>1</FileType>
-         <ScrollPos>148</ScrollPos>
+         <ScrollPos>142</ScrollPos>
         </__.7>
         <__.8>
          <BookmarkList></BookmarkList>
@@ -189,11 +189,11 @@
         </__.8>
         <__.9>
          <BookmarkList></BookmarkList>
-         <CaretPos>11580</CaretPos>
+         <CaretPos>5680</CaretPos>
          <Encoding>6</Encoding>
          <FileName>D:\MK\Competition\car\workplace\MK20th_377\code\FOC\FOC.c</FileName>
          <FileType>1</FileType>
-         <ScrollPos>259</ScrollPos>
+         <ScrollPos>158</ScrollPos>
         </__.9>
        </EditorPersist>
       </EditorPersist>
@@ -301,20 +301,20 @@
         <ViewType>Document</ViewType>
        </__.21>
        <__.22>
-        <ViewId>1</ViewId>
-        <ViewType>Output_Progress</ViewType>
-       </__.22>
-       <__.23>
-        <ViewId>0</ViewId>
-        <ViewType>Symbols</ViewType>
-       </__.23>
-       <__.24>
         <ViewId>24</ViewId>
         <ViewType>Document</ViewType>
-       </__.24>
-       <__.25>
+       </__.22>
+       <__.23>
         <ViewId>25</ViewId>
         <ViewType>Document</ViewType>
+       </__.23>
+       <__.24>
+        <ViewId>1</ViewId>
+        <ViewType>Output_Progress</ViewType>
+       </__.24>
+       <__.25>
+        <ViewId>0</ViewId>
+        <ViewType>Symbols</ViewType>
        </__.25>
        <__.2>
         <ViewId>3</ViewId>
@@ -599,7 +599,7 @@
       <PrimaryDocumentPaneId>5</PrimaryDocumentPaneId>
       <Frames>
        <__.0>
-        <FocusedViewId>12</FocusedViewId>
+        <FocusedViewId>11</FocusedViewId>
         <FrameState>3</FrameState>
         <IsPrimary>true</IsPrimary>
         <Bounds>
@@ -655,7 +655,7 @@
                <IsPinned>false</IsPinned>
                <IsTabbed>true</IsTabbed>
                <Orientation>None</Orientation>
-               <TopTabViewId>12</TopTabViewId>
+               <TopTabViewId>11</TopTabViewId>
                <ViewId>-1</ViewId>
                <Children>
                 <__.0>
@@ -945,10 +945,6 @@
       </FindInFilesDialogData>
      </GlobalData>
      <History>
-      <ComboBox>
-       <ComboBoxes>
-       </ComboBoxes>
-      </ComboBox>
      </History>
      <Options>
       <CallstackWindow>

@@ -66,6 +66,8 @@ extern char right_ring;
 extern char crossflag;
 extern char blockflag;
 
+extern float Jump_Distance;           //ÌøÔ¾¾àÀë
+
 typedef enum
 {
     normal = 0,               //ÎŞÔªËØ

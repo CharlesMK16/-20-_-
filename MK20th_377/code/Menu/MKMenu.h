@@ -23,6 +23,7 @@
 #define Balance_Page 1
 #define GearBox_Page 2
 #define Camera_Page 3
+#define Element_Page 4
 
 void MKMenu(void);
 boolean Change_Num(float* Origin_Num);

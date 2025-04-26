@@ -334,8 +334,8 @@ void Get_Zero_Angle(void)
 {
     static float Zero_AngleL=0,Zero_AngleR=0;
 
-    SPWM_DriveMos(0,Bat_Voltage/6,0,0);
-    SPWM_DriveMos(0,Bat_Voltage/6,0,1);
+    SPWM_DriveMos(Bat_Voltage/6, 0, M_PI * 3 / 2, 0);
+    SPWM_DriveMos(Bat_Voltage/6, 0, M_PI * 3 / 2, 1);
 
     system_delay_ms(500);
     MT6701_Get_Absolute_Angle(&Zero_AngleL,0);

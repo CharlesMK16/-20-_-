@@ -10,6 +10,8 @@
 #define Y_Init      40
 #define Balance_Angle   92.2
 
+#define Max_Jump_Times  2
+
 #define Alpha_Max   240
 #define Beta_Max    90
 #define Alpha_Min   90

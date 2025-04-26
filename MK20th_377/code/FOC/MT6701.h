@@ -17,7 +17,6 @@
 #define ENCODERB_MOSI   SPI1_MOSI_P10_1         //不用，但初始化需要有，小心和其他引脚冲突
 #define ENCODERB_MISO   SPI1_MISO_P11_3
 #define ENCODERB_CS     SPI1_CS5_P11_2
-extern float Temp_Angle;
 
 void MT6701_init(void);
 void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir);

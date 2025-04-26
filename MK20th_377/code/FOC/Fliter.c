@@ -2,7 +2,8 @@
 
 void LowPassFliter(uint8 Alpha,float* Data,float Last_Data)
 {
-    if(fabs(*Data-Last_Data)>2*fabs(Last_Data)||fabs(*Data-Last_Data)>1000)Alpha=98;//特别大尖峰
+    if(fabs(*Data-Last_Data)>0.2*fabs(Last_Data)) Alpha = 98;//特别大尖峰
+    else if(fabs(*Data-Last_Data)>0.4*fabs(Last_Data))Alpha = 100;
 
     *Data=(Alpha*Last_Data+(100-Alpha)*(*Data))/100;
 }

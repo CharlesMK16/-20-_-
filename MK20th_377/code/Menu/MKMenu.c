@@ -18,18 +18,20 @@ typedef struct menu
 uint8_t Menu_Flag=1;
 //结构体初始化//菜单定义,在这里将每一个菜单的关联设置好Menu
 
-extern Menu Menu1_1[4];
+extern Menu Menu1_1[5];
 extern Menu Menu2_1[6];
 extern Menu Menu2_2[7];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[6];
+extern Menu Menu2_5[1];
 
-Menu Menu1_1[4] = // 第1级 主菜单
+Menu Menu1_1[5] = // 第1级 主菜单
 {
-	{4, "Turn", TYPE_SUBMENU, Menu2_1, NULL, NULL},
-	{4, "Balance", TYPE_SUBMENU, Menu2_2, NULL, NULL},
-	{4, "GearBox", TYPE_SUBMENU, Menu2_3, NULL, NULL},
-	{4, "Camera", TYPE_SUBMENU, Menu2_4, NULL, NULL},
+	{5, "Turn", TYPE_SUBMENU, Menu2_1, NULL, NULL},
+	{5, "Balance", TYPE_SUBMENU, Menu2_2, NULL, NULL},
+	{5, "GearBox", TYPE_SUBMENU, Menu2_3, NULL, NULL},
+	{5, "Camera", TYPE_SUBMENU, Menu2_4, NULL, NULL},
+    {5, "Elements", TYPE_SUBMENU, Menu2_5, NULL, NULL},
 };
 Menu Menu2_1[6] =  // 第2级 转向PID菜单
 {
@@ -67,6 +69,10 @@ Menu Menu2_4[6] =  // 第2级 摄像头菜单
     {6, "Exposure", TYPE_PARAM, NULL, Menu1_1, &Exp_Time},
     {6, "Inf_Up", TYPE_PARAM, NULL, Menu1_1, &Inf_Up},
     {6, "Inf_Down", TYPE_PARAM, NULL, Menu1_1, &Inf_Down},
+};
+Menu Menu2_5[1] =  // 第2级 摄像头菜单
+{
+    {1, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Distance},
 };
 
 int32_t IntPow(int16_t Num, uint8_t PowTimes)
@@ -232,6 +238,7 @@ uint8_t Get_KeyStatus(Menu** cur_item , int8_t* index)
                     Data_Write(Balance_Page,Menu2_2);
                     Data_Write(GearBox_Page,Menu2_3);
                     Data_Write(Camera_Page,Menu2_4);
+                    Data_Write(Element_Page,Menu2_5);
 
                     ips200_show_string(0,180+16,"Data had been saved");
                 }
@@ -424,6 +431,7 @@ void Menu_Init()
         Data_Read(Balance_Page,Menu2_2);
         Data_Read(GearBox_Page,Menu2_3);
         Data_Read(Camera_Page,Menu2_4);
+        Data_Read(Element_Page,Menu2_5);
         for(uint8_t i = 0; i < Menu_Num_Main; i++)
         {
             for(uint8_t j = 0;j < Menu1_1[i].next->num; j++)
