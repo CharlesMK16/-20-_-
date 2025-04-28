@@ -194,6 +194,117 @@ void DispCrtMenu(Menu* cur_item , int8_t* item_index)//绘制当前菜单项
 }
 
 //-------------------------------------------------------------------------------------------------------------------
+// 函数简介     起跑菜单显示
+// 参数说明     void
+// 返回参数     void
+// 使用示例     StartInfo_Menu();
+// 备注信息
+//-------------------------------------------------------------------------------------------------------------------
+void StartInfo_Menu()
+{
+    static uint8_t Index = 1;
+    int8_t index_temp = 0;
+
+    switch(Start_Flag)                     //进入还没起跑
+    {
+    case 1:
+        ips200_show_string(10, 40, "Save Data Only");
+        ips200_show_string(10, 80, "Start Racing");
+        ips200_show_string(10, 120, "Save & Start");
+
+        ips200_show_char(0, Index * 40, '+');
+
+        if (Key1_Status)//上
+        {
+            Key_ShakeOff(Key_1);
+            Index -= 1;
+            Index = Index < 1 ? 3 : Index;
+            ips200_clear();
+        }
+        else if(Key2_Status)//下
+        {
+            Key_ShakeOff(Key_2);
+            Index += 1;
+            Index = Index > 3 ? 1 : Index;
+            ips200_clear();
+        }
+        else if(Key3_Status)//左
+        {
+            Key_ShakeOff(Key_3);
+            Start_Flag = 0;
+            Menu_Flag = 1;      //退出起跑准备，回到菜单
+            ips200_clear();
+            DispCrtMenu(Menu1_1,&index_temp);
+        }
+        else if(Key4_Status)//右
+        {
+            Key_ShakeOff(Key_4);
+            ips200_clear();
+            switch(Index)
+            {
+                case 1:
+                    if(AdjustableMode)
+                    {
+                        Data_Write(Turn_Page,Menu2_1);
+                        Data_Write(Balance_Page,Menu2_2);
+                        Data_Write(GearBox_Page,Menu2_3);
+                        Data_Write(Camera_Page,Menu2_4);
+                        Data_Write(Element_Page,Menu2_5);
+
+                        ips200_show_string(0,0,"Data had been saved");
+                    }
+                    else
+                    {
+                        ips200_show_string(0,0,"No Flash Mode");
+                    }
+                    break;
+                case 2:
+
+                    Start_Flag = 2;                 //五盏红灯全部熄灭，灯灭起跑！
+                    break;
+                case 3:
+                    if(AdjustableMode)
+                    {
+                        Data_Write(Turn_Page,Menu2_1);
+                        Data_Write(Balance_Page,Menu2_2);
+                        Data_Write(GearBox_Page,Menu2_3);
+                        Data_Write(Camera_Page,Menu2_4);
+                        Data_Write(Element_Page,Menu2_5);
+
+                        ips200_show_string(0,0,"Data had been saved");
+                    }
+                    else
+                    {
+                        ips200_show_string(0,0,"No Flash Mode");
+                    }
+
+                    Start_Flag = 2;
+                    break;
+                default:
+                    break;
+            }
+        }
+        break;
+    case 2:
+        ips200_show_int(0, 0, Bias, 3);         //跑的时候显示的东西，建议别放
+        if(Key3_Status)
+        {
+            Key_ShakeOff(Key_3);
+            ips200_clear();
+            DispCrtMenu(Menu1_1,&index_temp);
+            Start_Flag = 0;
+            Menu_Flag = 1;
+        }
+        break;
+    default:
+        break;
+    }
+
+
+
+
+}
+//-------------------------------------------------------------------------------------------------------------------
 // 函数简介     按键扫描
 // 参数说明     当前子菜单的地址的地址 索引
 // 返回参数     void
@@ -230,24 +341,10 @@ uint8_t Get_KeyStatus(Menu** cur_item , int8_t* index)
                 *cur_item = (*cur_item+*index)->prev;
                 *index=0;
             }
-            else if(!Start_Flag)
-            {
-                if(AdjustableMode)
-                {
-                    Data_Write(Turn_Page,Menu2_1);
-                    Data_Write(Balance_Page,Menu2_2);
-                    Data_Write(GearBox_Page,Menu2_3);
-                    Data_Write(Camera_Page,Menu2_4);
-                    Data_Write(Element_Page,Menu2_5);
-
-                    ips200_show_string(0,180+16,"Data had been saved");
-                }
-                ips200_show_string(0,180,"Are U Sure To Start?");
-                Start_Flag=1;
-            }
             else
             {
-                Start_Flag=0;
+                Start_Flag = 1;
+                Menu_Flag = 0;
             }
             return 1;
         }
@@ -276,17 +373,17 @@ uint8_t Get_KeyStatus(Menu** cur_item , int8_t* index)
             Key_ShakeOff(Key_5);
             ips200_clear();
             if(Start_Flag==1)Start_Flag=2;
-            else
-            {
-                pit_close(CCU60_CH1);
-                pit_ms_init(CCU60_CH1,40);
-                Start_Flag=0;
-            }
             return 1;
         }
         return 0;
     }
-    else Change_Num((*cur_item+*index)->Origin_Num);
+    else if(!Start_Flag)Change_Num((*cur_item+*index)->Origin_Num);     //不在起跑界面就是改值
+    else
+    {
+        *index = 0;
+        StartInfo_Menu();                                              //在起跑界面
+    }
+
     return 1;
 }
 

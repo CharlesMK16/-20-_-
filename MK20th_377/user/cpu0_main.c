@@ -65,7 +65,13 @@ int core0_main(void)
         {
             IMU_Flag=0;
             ICM_getEulerianAngles();
-            MK_Balance(Target*20,Bias,40);
+            if(Start_Flag == 2)MK_Balance(Target*20,Bias,40);
+            else
+            {
+                TorqueL = 0;
+                TorqueR = 0;                        //左右电机补药再转了
+                Set_SERVO_Polar(40, 90, 40, 90);    //电机也回去吧
+            }
         }
         if(Bat_Flag)          //2s一次
         {

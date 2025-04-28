@@ -8,6 +8,8 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
 {
     uint8_t back[3]={0},crc=0;
     uint32_t Temp=0,Angle_Temp=0;
+    static uint8_t Count = 0;
+
     if(!Dir)spi_read_8bit_array(ENCODERA_SPI,back,24);
     else spi_read_8bit_array(ENCODERB_SPI,back,24);
     Temp=(back[0]<<16)|(back[1]<<8)|back[2];
@@ -18,25 +20,16 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
 
     if (crc == back[2])
     {
-        Angle_Temp = (Temp>>10) % 16384;                    //防止奇怪值
+        Count = 0;
+        Angle_Temp = (Temp>>10) % 16383;                    //防止奇怪值
         if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
         else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
     }
     else
     {
-        if(!Dir)spi_read_8bit_array(ENCODERA_SPI,back,24);
-        else spi_read_8bit_array(ENCODERB_SPI,back,24);
-        Temp=(back[0]<<16)|(back[1]<<8)|back[2];
-        crc = crc_6[crc ^ (back[0] >> 2)];
-        crc = crc_6[crc ^ (((back[0] & 0x03) << 4) | (back[1] >> 4))];
-        crc = crc_6[crc ^ (((back[1] & 0x0f) << 2) | (back[2] >> 6))];
-
-        if (crc == back[2])
-        {
-            Angle_Temp = (Temp>>10) % 16384;                    //防止奇怪值
-            if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
-            else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
-        }
+        Count ++;
+        if(Count < 6)MT6701_Get_Absolute_Angle(Angle, Dir);     //递归五次，防止CRC校验出导致的尖峰角度错误
+        else Count = 0;
     }
 }
 
@@ -125,7 +118,6 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else Velocity = (Now_Angle - Last_Angle_L) * dt_reciprocal;  //计算速度
         Last_Angle_L = Now_Angle;
 
-        LowPassFliter(30,&Velocity,Last_Velocity_L);            //滤波
         Velocity = kalmanFilter(&EncoderL,Velocity);
         Last_Velocity_L=Velocity;
 
@@ -138,7 +130,6 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else Velocity = (Now_Angle - Last_Angle_R) * dt_reciprocal;  //计算速度
         Last_Angle_R = Now_Angle;
 
-        LowPassFliter(30,&Velocity,Last_Velocity_R);
         Velocity = kalmanFilter(&EncoderR,Velocity);
         Last_Velocity_R=Velocity;
 

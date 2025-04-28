@@ -61,7 +61,7 @@ void core1_main(void)
             imageGrey_process();
             mt9v03x_finish_flag=0;
         }
-        if(gpio_get_level(P21_5))
+        if(gpio_get_level(P21_5) && !Start_Flag)
         {
             ips200_show_gray_image(132, 0, (const uint8 *)mt9v03x_image, MT9V03X_W, MT9V03X_H, MT9V03X_W, MT9V03X_H, 0);
 
@@ -82,9 +82,9 @@ void core1_main(void)
                 ips200_draw_point(leftside[i]+Show_X, i+Show_Y, RGB565_GREEN);//显示起点 显示左边线
                 ips200_draw_point(rightside[i]+Show_X, i+Show_Y, RGB565_BLUE);//显示起点 显示右边线
             }
-//            vofa_Send_4(0, Motor_Speed_L, Motor_Speed_R, Now_Angle_L, Now_Angle_R);
-            MKMenu();
+//            vofa_Send_4(0, Bias, 0, 0, 0);
         }
+        MKMenu();
          //此处编写需要循环执行的代码
     }
 }
