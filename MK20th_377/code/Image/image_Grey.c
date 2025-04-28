@@ -668,8 +668,8 @@ void ring_recognize()
     {
         case 0 :
             if(!crossflag && !right_ring && !blockflag
-                && right_straight_line && leftdown_point_flag
-                && lost_leftline >= 40
+                && leftdown_point_flag && right_straight_line && !left_straight_line
+                && lost_leftline >= 15
                 && longest_white_col[1] < 10)
 
                 left_ring += 1;                 //不是十字，右边直线，左下找到拐点，左边丢线,判断为识别到圆环
@@ -696,7 +696,7 @@ void ring_recognize()
             dt = system_getval_ms();            //再次进入的时间
             Now_Yaw += icm_data.gyro_z * dt;         //偏航角积分获得
             system_start();
-            if(Now_Yaw >= 90)
+            if(Now_Yaw >= 60)
             {
                 system_getval();                //停止计数
                 Now_Yaw = 0;                    //积分清零
@@ -714,7 +714,7 @@ void ring_recognize()
             dt = system_getval_ms();            //再次进入的时间
             Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
             system_start();
-            if(Now_Yaw > 220 && rightdown_point_flag == 1)
+            if(Now_Yaw > 160 && rightdown_point_flag == 1)
             {
                 system_getval();                //停止计时
                 Now_Yaw = 0;                    //积分清零
@@ -967,6 +967,11 @@ void adding_line(char element_type)
                         if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4)
                             rightside[i] = rightside[i] - K_rightside * (i - MT9V03X_H);
                     }
+                    //二次搜线
+                    for(i=right_turn_down[0] ; i>= longest_white_col[1] ; i--)
+                    {
+                        centerline[i] = (leftside[i]+rightside[i])/2;
+                    }
                     break;
                 case 2:
                     K_leftside=(float)-(leftside[95]-right_turn_up[1])/(95-right_turn_up[0]);//  X/Y
@@ -976,25 +981,46 @@ void adding_line(char element_type)
                         z = (int)(leftside[95]-K_leftside*(i-95));
                         leftside[i]=z;
                     }
+                    //二次搜线
+                    for(i = 95 ; i >= longest_white_col[1] ; i--)
+                    {
+                        if(rightside[i] < leftside[i])rightside[i] = MT9V03X_W;
+                        centerline[i] = (leftside[i]+rightside[i])/2;
+                    }
                     break;
-            }
-            //二次搜线
-            for(i=95;i>=longest_white_col[1];i--){
-                if(rightside[i] < leftside[i])rightside[i] = MT9V03X_W;
-                centerline[i] = (leftside[i]+rightside[i])/2;
             }
             break;
         case left_in_roundabout:
-            K_rightside=(float)-(rightside[95]-left_turn_up[1])/(95-left_turn_up[0]);
-            for(int i=95;i>=longest_white_col[1];i--)//补左边界
+            switch(left_ring)
             {
-                uint8_t y;
-                y = (int)(rightside[95]-K_rightside*(i-95));
-                rightside[i]=y;
-            }
-            //二次搜线
-            for(i=95;i>=longest_white_col[1];i--){
-                centerline[i] = (leftside[i]+rightside[i])/2;
+                case 1:
+                    K_leftside= (float)-(leftside[MT9V03X_H - 1] - left_turn_down[1]) /  (MT9V03X_H - 1 - left_turn_down[0]);
+                    for(uint8_t i = left_turn_down[0] ; i > longest_white_col[1] ; i --)
+                    {
+                        if(lost_line_flag[i] == 2 || lost_line_flag[i] == 4)
+                            leftside[i] = leftside[i] - K_leftside * (i - MT9V03X_H);
+                    }
+                    //二次搜线
+                    for(i=left_turn_down[0] ; i>=longest_white_col[1] ; i--)
+                    {
+                        centerline[i] = (leftside[i]+rightside[i])/2;
+                    }
+                    break;
+                case 2:
+                    K_rightside=(float)-(rightside[95]-left_turn_up[1])/(95-left_turn_up[0]);//  X/Y
+                    for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                    {
+                        uint8_t z;
+                        z = (int)(rightside[95]-K_rightside*(i-95));
+                        rightside[i]=z;
+                    }
+                    //二次搜线
+                    for(i = 95 ; i >= longest_white_col[1] ; i--)
+                    {
+                        if(leftside[i] > rightside[i])leftside[i] = 0;
+                        centerline[i] = (leftside[i]+rightside[i])/2;
+                    }
+                    break;
             }
             break;
         case right_out_roundabout:
@@ -1029,20 +1055,20 @@ void adding_line(char element_type)
             switch(left_ring)
             {
                 case 4:
-                    K_rightside=(float)-(80-right_turn_down[1])/(0-right_turn_down[0]);//  X/Y
-                    for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                    K_rightside=(float)(right_turn_down[1] - rightside[right_turn_down[0] + 5]) / 5;//  X/Y
+                    for(int i = right_turn_down[0];i >= longest_white_col[1];i--)//补左边界
                     {
                         uint8_t z;
-                        z = (int)(rightside[95]-K_rightside*(i-95));
-                        rightside[i]=z;
+                        z = (int)(rightside[right_turn_down[0]]-K_rightside*(i-right_turn_down[0]));
+                        if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4)rightside[i]=z;
                     }
                     break;
                 case 5:
-                    K_leftside=(float)-(20-left_turn_up[1])/(MT9V03X_H-left_turn_up[0]);
-                    for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                    K_leftside=(float)-(0-left_turn_up[1])/(MT9V03X_H-left_turn_up[0]);
+                    for(int i=MT9V03X_H-1;i>=left_turn_up[0];i--)//补左边界
                     {
                         uint8_t z;
-                        z = (int)(leftside[95]-K_leftside*(i-95));
+                        z = (int)(leftside[MT9V03X_H-1]-K_leftside*(i-MT9V03X_H+1));
                         leftside[i]=z;
                     }
                     break;
@@ -1081,6 +1107,7 @@ void adding_line_process(void)
         }
         switch(left_ring)
         {
+            case 1:
             case 2:             //左下找到拐点进入
                 adding_line(left_in_roundabout);
                 break;
