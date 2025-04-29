@@ -5,9 +5,10 @@ float K_Up=0,K_Down=0,Area_Up=0,Area_Down=0;
 
 float s_Kp0=0,s_Kd0=0;               //角速度环
 float s_Kp1=0,s_Kd1=0;               //角度环
-float s_Kp2=0,s_Ki2=0,s_Kd2=0;               //速度环
+float s_Kp2=0,s_Kd2=0;               //加速度环
+float s_Kp3=0,s_Ki3=0,s_Kd3=0;       //速度环
 
-float s_Kp3=0,s_Kd3=0,s_KdG=0;       //方向环
+float s_Kp4=0,s_Kd4=0,s_KdG=0;       //方向环
 
 float s_KpS=0,s_KdS=0;              //舵机控制,翻滚
 float s_KpJ=0;                      //跳跃收腿比例系数
@@ -132,18 +133,29 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 //                Count = 0;
 //                if(!Limit_Flag)  Jump_Flag += 1;
 //            }
-            if(blockflag == 1 && Jump_Times < Max_Jump_Times)
+            if(blockflag == 1)
             {
                 Jump_Times += 1;
                 Jump_Flag += 1;
             }
             break;
         case 1:                     //收腿到最低
-            Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
-            if(Count >= 2)          //收腿等一会
+            if(Jump_Times <= Max_Jump_Times)
             {
-                Count = 0;
-                Jump_Flag += 1;
+                Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
+                if(Count >= 2)          //收腿等一会
+                {
+                    Count = 0;
+                    Jump_Flag += 1;
+                }
+            }
+            else
+            {
+                if(Count >= 2)          //状态保持1等一会图像判断
+                {
+                    Count = 0;
+                    Jump_Flag = 0;
+                }
             }
             break;
         case 2:                     //伸腿
@@ -215,7 +227,7 @@ float Bal_Vel(float Target_Vel)
     if(fabs(Err) < 1) Err_Sum = 0;//误差过零清空
 
 
-    OutPut = s_Kp2 * Err + s_Kp2 * Err_Sum / 200 - s_Kd2 * (Err - Last_Err);
+    OutPut = s_Kp3 * Err + s_Kp3 * Err_Sum / 200 - s_Kd3 * (Err - Last_Err);
     Last_Err = Err;
 
     OutPut = OutPut > Max_Pitch ? Max_Pitch : OutPut;
@@ -223,6 +235,22 @@ float Bal_Vel(float Target_Vel)
 
     OutPut += Balance_Angle - 90;
 
+    return OutPut;
+}
+
+float Bal_ACC(float Target_Acc)
+{
+    static float Vel_Last = 0 , Err_Last = 0;
+    float Vel_Now = -(Motor_Speed_L + Motor_Speed_R)/2, Acc_Now = Vel_Now - Vel_Last;
+    float Err = (Target_Acc - Acc_Now) / 1000, OutPut = 0;
+    Vel_Last = Vel_Now;
+
+    OutPut = - s_Kp2 * Err + s_Kd2 * (Err - Err_Last);
+
+    OutPut = OutPut > Max_VMC ? Max_VMC : OutPut;
+    OutPut = OutPut <-Max_VMC ?-Max_VMC : OutPut;
+
+    OutPut += L0/2;
     return OutPut;
 }
 
@@ -235,32 +263,15 @@ float Bal_VMC_Vel(float Target_Vel)
     Err /= 1000;
     if(fabs(Err_Sum) < 200) Err_Sum += Err;             //积分限幅及分离
 
-    OutPut = s_Kp2 * Err + s_Ki2 * Err_Sum / 200 - s_Kd2 * (Err - Last_Err);    //6.4
+    OutPut = s_Kp3 * Err + s_Ki3 * Err_Sum / 200 - s_Kd3 * (Err - Last_Err);    //6.4
     Last_Err = Err;
 
+//    OutPut = OutPut > Max_ACC ? Max_ACC : OutPut;
+//    OutPut = OutPut <-Max_ACC ?-Max_ACC : OutPut;
     OutPut = OutPut > Max_VMC ? Max_VMC : OutPut;
     OutPut = OutPut <-Max_VMC ?-Max_VMC : OutPut;
 
     OutPut += L0/2;                 //以两关节中心为原点
-    return OutPut;
-}
-
-float BAL_VMC_Vel_In(float Target_Vel)
-{
-    float Vel = -(Motor_Speed_L + Motor_Speed_R)/2;
-    float Err = -(Target_Vel - Vel);
-    static float OutPut = L0/2;
-    static float Last_Err = 0,Last2_Err = 0;
-
-    Err /= 1000;
-
-    OutPut += s_Kp2 * (Err - Last_Err) + s_Ki2 * Err / 200 - s_Kd2 * (Err - 2 * Last_Err + Last2_Err);
-    Last_Err = Err;
-    Last2_Err = Last_Err;
-
-    OutPut = OutPut > Max_VMC + L0 / 2 ? Max_VMC + L0 / 2: OutPut;
-    OutPut = OutPut <-Max_VMC + L0 / 2 ?-Max_VMC + L0 / 2 : OutPut;
-
     return OutPut;
 }
 
@@ -269,7 +280,7 @@ float Bal_Turn(float Bias)
     float OutPut = 0;
     static float Last_Bias = 0;
 
-    OutPut = - s_Kp3 * Bias / 100 - s_Kd3 * (Bias - Last_Bias) / 100 - s_KdG * icm_data.gyro_z;
+    OutPut = - s_Kp4 * Bias / 100 - s_Kd4 * (Bias - Last_Bias) / 100 - s_KdG * icm_data.gyro_z;
     Last_Bias = Bias;
 
     OutPut> Max_Delta? Max_Delta:OutPut;
@@ -320,10 +331,11 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
             {
                 MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             }
-            Target_X = Bal_VMC_Vel(Target_Vel);             //纯舵机速度环
             Target_Delta = Bal_Turn(Bias);                  //转向差速
             Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
+        Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
+//        Target_X = Bal_ACC(Target_Acc);                     //加速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
     }
     Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期

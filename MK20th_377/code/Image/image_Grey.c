@@ -361,13 +361,13 @@ void Bias_Stable(uint8_t* Bias_Up, uint8_t* Bias_Down)
     int8_t Pitch = (int8_t)eulerAngle.pitch;      //获取俯仰角整数
     int8_t Temp_Up=*Bias_Up,Temp_Down=*Bias_Down,Delta=*Bias_Down - *Bias_Up;
 
-    Temp_Up += Pitch > -30 &&Pitch <30 ? 1.4*Pitch : 0;
-    Temp_Down += Pitch > -30 &&Pitch <30 ? 1.4*Pitch : 0;
+    Temp_Up += Pitch > -30 && Pitch <30 ? 1.4*Pitch : 0;
+    Temp_Down += Pitch > -30 && Pitch <30 ? 1.4*Pitch : 0;
 
-    Temp_Up = Temp_Up < Bias_Min ? Bias_Min : Temp_Up;
+    Temp_Up = Temp_Up < longest_white_col[1] ? longest_white_col[1] : Temp_Up;
     Temp_Down = Temp_Down > Bias_Max ? Bias_Max : Temp_Down;
     Temp_Up = Temp_Down >= Bias_Max ? Bias_Max - Delta : Temp_Up;
-    Temp_Down = Temp_Up <= Bias_Min ? Bias_Min + Delta : Temp_Down;
+    Temp_Down = Temp_Up <= longest_white_col[1] ? longest_white_col[1] + Delta : Temp_Down;
 
     *Bias_Up = Temp_Up;
     *Bias_Down = Temp_Down;
@@ -412,7 +412,14 @@ void offset_process(void)
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 {
     static int32_t Temp_Last = 0;
+    static uint8_t Bias_Dis = 0;
     int32_t Temp = 0;
+
+    Bias_Dis = Bias_Down - Bias_Up;
+
+    Bias_Up = Bias_Up < longest_white_col[1] ? longest_white_col[1] : Bias_Up;
+    Bias_Down = Bias_Up + Bias_Dis;
+
     Bias_Stable(&Bias_Up, &Bias_Down);
     for(uint8_t i = Bias_Up; i < Bias_Down; i++)
     {
@@ -655,15 +662,15 @@ void ring_recognize()
 {
     static float Now_Yaw = 0;
     float dt = 0;
-    ips200_show_int(170,120,left_ring,1);
-    ips200_show_int(170,136,right_ring,1);
-
-    ips200_show_int(200,120,lost_leftline,3);
-    ips200_show_int(240,120,lost_rightline,3);
-    ips200_show_float(280,120,Now_Yaw,2,1);
-
-    ips200_show_int(200,136,left_straight_line,1);
-    ips200_show_int(240,136,right_straight_line,1);
+//    ips200_show_int(170,120,left_ring,1);
+//    ips200_show_int(170,136,right_ring,1);
+//
+//    ips200_show_int(200,120,lost_leftline,3);
+//    ips200_show_int(240,120,lost_rightline,3);
+//    ips200_show_float(280,120,Now_Yaw,2,1);
+//
+//    ips200_show_int(200,136,left_straight_line,1);
+//    ips200_show_int(240,136,right_straight_line,1);
     switch(left_ring)
     {
         case 0 :
@@ -850,17 +857,18 @@ void ring_recognize()
 void block_recognize()
 {
 //    ips200_show_int(170,152,blockflag,1);
-//    ips200_show_int(200,152,longest_white_col[0],3);
-//    ips200_show_int(240,152,longest_white_col[1],3);
+//    ips200_show_int(200,152,lost_leftline,3);
+//    ips200_show_int(230,152,lost_rightline,3);
+//    ips200_show_int(270,152,longest_white_col[1],3);
 
     switch (blockflag)
     {
         case 0:
-            if( !crossflag && !left_ring && !right_ring
-                && lost_leftline > 30 && lost_rightline > 30
-                && longest_white_col[1] > Jump_Distance
-                && Bias < 15)
-            blockflag += 1;//最长白列判断不是特别长，偏差值小
+            if( !crossflag && !left_ring && !right_ring && Start_Flag == 2
+                && lost_leftline + lost_rightline > 30
+                && lost_leftline + lost_rightline < 180
+                && longest_white_col[1] > Jump_Distance)
+            blockflag += 1;//最长白列判断不是特别长
 
         break;
         case 1:

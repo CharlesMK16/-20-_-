@@ -51,11 +51,11 @@ void core2_main(void)
     while (TRUE)
     {
         // 此处编写需要循环执行的代码
-        if(fabs(eulerAngle.pitch)<30&&fabs(eulerAngle.roll)<30)         //滞回比较器，你也不想小车在边界点来回震荡吧
+        if(fabs(eulerAngle.pitch)<35&&fabs(eulerAngle.roll)<35)         //滞回比较器，你也不想小车在边界点来回震荡吧
         {
             Limit_Flag = 0;
         }
-        else if(fabs(eulerAngle.pitch)>40||fabs(eulerAngle.roll)>40)
+        else if(fabs(eulerAngle.pitch)>45||fabs(eulerAngle.roll)>45)
         {
             Limit_Flag = 1;
         }

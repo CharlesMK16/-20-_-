@@ -18,42 +18,49 @@ typedef struct menu
 uint8_t Menu_Flag=1;
 //结构体初始化//菜单定义,在这里将每一个菜单的关联设置好Menu
 
-extern Menu Menu1_1[5];
+extern Menu Menu1_1[6];
 extern Menu Menu2_1[6];
-extern Menu Menu2_2[7];
+extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
-extern Menu Menu2_4[6];
-extern Menu Menu2_5[1];
+extern Menu Menu2_4[5];
+extern Menu Menu2_5[6];
+extern Menu Menu2_6[1];
 
-Menu Menu1_1[5] = // 第1级 主菜单
+Menu Menu1_1[6] = // 第1级 主菜单
 {
-	{5, "Turn", TYPE_SUBMENU, Menu2_1, NULL, NULL},
-	{5, "Balance", TYPE_SUBMENU, Menu2_2, NULL, NULL},
-	{5, "GearBox", TYPE_SUBMENU, Menu2_3, NULL, NULL},
-	{5, "Camera", TYPE_SUBMENU, Menu2_4, NULL, NULL},
-    {5, "Elements", TYPE_SUBMENU, Menu2_5, NULL, NULL},
+	{6, "Turn", TYPE_SUBMENU, Menu2_1, NULL, NULL},
+	{6, "Balance", TYPE_SUBMENU, Menu2_2, NULL, NULL},
+    {6, "Velocity", TYPE_SUBMENU, Menu2_3, NULL, NULL},
+	{6, "GearBox", TYPE_SUBMENU, Menu2_4, NULL, NULL},
+	{6, "Camera", TYPE_SUBMENU, Menu2_5, NULL, NULL},
+    {6, "Elements", TYPE_SUBMENU, Menu2_6, NULL, NULL},
 };
 Menu Menu2_1[6] =  // 第2级 转向PID菜单
 {
-    {6, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp3},
-    {6, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd3},
+    {6, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
+    {6, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
     {6, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
     {6, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
     {6, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
     {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
 
 };
-Menu Menu2_2[7] =  // 第2级 直立三环PID菜单
+Menu Menu2_2[4] =  // 第2级 直立环PID菜单
 {
-    {7, "Kp_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kp0},
-    {7, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kd0},
-    {7, "Kp_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kp1},
-    {7, "Kd_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kd1},
-    {7, "Kp_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kp2},
-    {7, "Ki_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Ki2},
-    {7, "Kd_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kd2},
+    {4, "Kp_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kp0},
+    {4, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_Kd0},
+    {4, "Kp_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kp1},
+    {4, "Kd_Pitch", TYPE_PARAM, NULL, Menu1_1, &s_Kd1},
 };
-Menu Menu2_3[5] =  // 第2级 速度决策菜单
+Menu Menu2_3[5] =  // 第2级 速度环PID菜单
+{
+    {5, "Kp_Acc", TYPE_PARAM, NULL, Menu1_1, &s_Kp2},
+    {5, "Kd_Acc", TYPE_PARAM, NULL, Menu1_1, &s_Kd2},
+    {5, "Kp_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kp3},
+    {5, "Ki_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Ki3},
+    {5, "Kd_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kd3},
+};
+Menu Menu2_4[5] =  // 第2级 速度决策菜单
 {
     {5, "Speed", TYPE_PARAM, NULL, Menu1_1, &Target},
     {5, "K_Up", TYPE_PARAM, NULL, Menu1_1, &K_Up},
@@ -61,7 +68,7 @@ Menu Menu2_3[5] =  // 第2级 速度决策菜单
     {5, "Offset_Up", TYPE_PARAM, NULL, Menu1_1, &Area_Up},
     {5, "Offset_Down", TYPE_PARAM, NULL, Menu1_1, &Area_Down},
 };
-Menu Menu2_4[6] =  // 第2级 摄像头菜单
+Menu Menu2_5[6] =  // 第2级 摄像头菜单
 {
     {6, "K_Sight", TYPE_PARAM, NULL, Menu1_1, &offset_point_coefficient},
     {6, "Bias_Up", TYPE_PARAM, NULL, Menu1_1, &Bias_Up},
@@ -70,7 +77,7 @@ Menu Menu2_4[6] =  // 第2级 摄像头菜单
     {6, "Inf_Up", TYPE_PARAM, NULL, Menu1_1, &Inf_Up},
     {6, "Inf_Down", TYPE_PARAM, NULL, Menu1_1, &Inf_Down},
 };
-Menu Menu2_5[1] =  // 第2级 摄像头菜单
+Menu Menu2_6[1] =  // 第2级 特殊元素菜单
 {
     {1, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Distance},
 };
@@ -247,9 +254,10 @@ void StartInfo_Menu()
                     {
                         Data_Write(Turn_Page,Menu2_1);
                         Data_Write(Balance_Page,Menu2_2);
-                        Data_Write(GearBox_Page,Menu2_3);
-                        Data_Write(Camera_Page,Menu2_4);
-                        Data_Write(Element_Page,Menu2_5);
+                        Data_Write(Velocity_Page,Menu2_3);
+                        Data_Write(GearBox_Page,Menu2_4);
+                        Data_Write(Camera_Page,Menu2_5);
+                        Data_Write(Element_Page,Menu2_6);
 
                         ips200_show_string(0,0,"Data had been saved");
                     }
@@ -267,9 +275,10 @@ void StartInfo_Menu()
                     {
                         Data_Write(Turn_Page,Menu2_1);
                         Data_Write(Balance_Page,Menu2_2);
-                        Data_Write(GearBox_Page,Menu2_3);
-                        Data_Write(Camera_Page,Menu2_4);
-                        Data_Write(Element_Page,Menu2_5);
+                        Data_Write(Velocity_Page,Menu2_3);
+                        Data_Write(GearBox_Page,Menu2_4);
+                        Data_Write(Camera_Page,Menu2_5);
+                        Data_Write(Element_Page,Menu2_6);
 
                         ips200_show_string(0,0,"Data had been saved");
                     }
@@ -526,10 +535,11 @@ void Menu_Init()
     {
         Data_Read(Turn_Page,Menu2_1);
         Data_Read(Balance_Page,Menu2_2);
-        Data_Read(GearBox_Page,Menu2_3);
-        Data_Read(Camera_Page,Menu2_4);
-        Data_Read(Element_Page,Menu2_5);
-        for(uint8_t i = 0; i < Menu_Num_Main; i++)
+        Data_Read(Velocity_Page,Menu2_3);
+        Data_Read(GearBox_Page,Menu2_4);
+        Data_Read(Camera_Page,Menu2_5);
+        Data_Read(Element_Page,Menu2_6);
+        for(uint8_t i = 0; i < Menu1_1[0].num; i++)
         {
             for(uint8_t j = 0;j < Menu1_1[i].next->num; j++)
             {
