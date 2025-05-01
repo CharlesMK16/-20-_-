@@ -68,7 +68,7 @@ char blockflag = 0;
 /*元素标志位*/
 
 /*特殊元素参数*/
-float Jump_Distance = 60;
+float Jump_Dis = 60;
 /*特殊元素参数*/
 
 uint8 count;
@@ -514,7 +514,8 @@ void find_rightup_point(int start_point, int end_point)
                 rightup_point_flag = 1;
                 break;
             }
-            else{
+            else
+            {
                 rightup_point_flag = 0;
             }
         }
@@ -534,7 +535,25 @@ void find_inflection_point(void)
     find_rightup_point(10, 60);
 }
 
-//拐点
+//跳变点函数
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找跳变点
+//  参数：uint8 start_point（扫描起始行）；uint8 end_point（扫描截止行）
+//  返回值：跳变点数量
+//------------------------
+uint8_t find_jump_point(uint8_t start_point,uint8_t end_point)
+{
+    uint8_t Left_Jump_Cnt = 0, Right_Jump_Cnt = 0;
+
+    for(uint8_t i = start_point; i > end_point; i--)
+    {
+        if(abs(leftside[i] - leftside[i-1]) > 5)Left_Jump_Cnt ++;
+        else if(abs(rightside[i] - rightside[i - 1]) > 5) Right_Jump_Cnt ++;            //统计左右跳变点
+    }
+
+    return Left_Jump_Cnt + Right_Jump_Cnt;
+}
+
 //-------------------------------------------------------------------------------------------------------------------
 //  函数功能：计算左右丢线数
 //  参数：无
@@ -856,20 +875,37 @@ void ring_recognize()
 //------------------------
 void block_recognize()
 {
-//    ips200_show_int(170,152,blockflag,1);
-//    ips200_show_int(200,152,lost_leftline,3);
-//    ips200_show_int(230,152,lost_rightline,3);
+    uint8_t Search_Y = longest_white_col[1] + 10, Start_X = 0, End_X = 0;
+    uint8_t Count_All = 0,Count_Satis = 0;
+    float K = 0;               //左右最长白列斜率
+    uint8_t Path_Width = 0;     //赛道宽度
+
+    ips200_show_int(170,152,blockflag,1);
+//    ips200_show_int(200,152,lost_leftline + lost_rightline,3);
 //    ips200_show_int(270,152,longest_white_col[1],3);
 
     switch (blockflag)
     {
         case 0:
-            if( !crossflag && !left_ring && !right_ring && Start_Flag == 2
-                && lost_leftline + lost_rightline > 30
+            if( !crossflag && !left_ring && !right_ring
+                && lost_leftline + lost_rightline > 40
                 && lost_leftline + lost_rightline < 180
-                && longest_white_col[1] > Jump_Distance)
-            blockflag += 1;//最长白列判断不是特别长
+                && longest_white_col[1] > 10)                       //基础条件，判断丢线数在一个区间，最长白列不是一望无际
+            {
+                Start_X = (leftside[Search_Y] + 5) / 5;
+                End_X   = (rightside[Search_Y] - 5) / 5 > Start_X ? (rightside[Search_Y] - 5) / 5 : Start_X + 1;    //最长白列判断范围
 
+                for(uint8_t i = Start_X; i < End_X; i ++)
+                {
+                    if(every_longest_white_col[i] > Jump_Dis)Count_Satis ++;
+                    Count_All ++;
+                }
+
+                K = (every_longest_white_col[End_X] - every_longest_white_col[Start_X]) / (Count_All * 1.0);
+                Path_Width = rightside[Search_Y] - leftside[Search_Y];
+
+                if( Count_Satis > 0.8 * Count_All && fabs(K) < 1.5 && Path_Width > 80)blockflag += 1;          //满足起跳距离的最长白列超过总数量的0.8
+            }
         break;
         case 1:
             if(Jump_Flag) blockflag += 1;   //已经起跳
@@ -880,6 +916,10 @@ void block_recognize()
         default:
             break;
     }
+
+//    ips200_show_int(170,170,Count_Satis,2);
+//    ips200_show_int(200,170,Count_All,2);
+    ips200_show_int(270,170,Path_Width,3);
 }
 
 //-------------------------------------------------------------------------------------------------------------------

@@ -66,7 +66,7 @@ extern char right_ring;
 extern char crossflag;
 extern char blockflag;
 
-extern float Jump_Distance;           //ÌøÔ¾¾àÀë
+extern float Jump_Dis;           //ÌøÔ¾¿í¶È
 
 typedef enum
 {

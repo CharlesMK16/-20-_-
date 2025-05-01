@@ -28,9 +28,9 @@ typedef struct {
 
 
 typedef struct {
-    float pitch;    //¸©Ñö½Ç
-    float roll;     //Æ«º½½Ç
-    float yaw;       //·­¹ö½Ç
+    float pitch;    //
+    float roll;     //Æ«
+    float yaw;       //
 } euler_param_t;
 
 
@@ -43,8 +43,6 @@ typedef struct {
 extern euler_param_t eulerAngle;
 
 void gyroOffset_init(void);
-
-float fast_sqrt(float x);
 
 void ICM_AHRSupdate(float gx, float gy, float gz, float ax, float ay, float az);
 

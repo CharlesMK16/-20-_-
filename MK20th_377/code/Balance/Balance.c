@@ -8,7 +8,7 @@ float s_Kp1=0,s_Kd1=0;               //角度环
 float s_Kp2=0,s_Kd2=0;               //加速度环
 float s_Kp3=0,s_Ki3=0,s_Kd3=0;       //速度环
 
-float s_Kp4=0,s_Kd4=0,s_KdG=0;       //方向环
+float s_Kp4=0,s_Kpp4=0,s_Kd4=0,s_KdG=0;       //方向环
 
 float s_KpS=0,s_KdS=0;              //舵机控制,翻滚
 float s_KpJ=0;                      //跳跃收腿比例系数
@@ -135,15 +135,15 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 //            }
             if(blockflag == 1)
             {
-                Jump_Times += 1;
                 Jump_Flag += 1;
             }
             break;
         case 1:                     //收腿到最低
-            if(Jump_Times <= Max_Jump_Times)
+            if(Jump_Times < Max_Jump_Times)
             {
+                Jump_Times += 1;
                 Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
-                if(Count >= 2)          //收腿等一会
+                if(Count >= 1)          //收腿等一会
                 {
                     Count = 0;
                     Jump_Flag += 1;
@@ -277,11 +277,11 @@ float Bal_VMC_Vel(float Target_Vel)
 
 float Bal_Turn(float Bias)
 {
-    float OutPut = 0;
-    static float Last_Bias = 0;
+    float OutPut = 0, Err = Bias / 100;
+    static float Last_Err = 0;
 
-    OutPut = - s_Kp4 * Bias / 100 - s_Kd4 * (Bias - Last_Bias) / 100 - s_KdG * icm_data.gyro_z;
-    Last_Bias = Bias;
+    OutPut = - s_Kp4 * Err - s_Kpp4 * fabs(Err) * Err - s_Kd4 * (Err - Last_Err) - s_KdG * icm_data.gyro_z;
+    Last_Err = Err;
 
     OutPut> Max_Delta? Max_Delta:OutPut;
     OutPut<-Max_Delta?-Max_Delta:OutPut;

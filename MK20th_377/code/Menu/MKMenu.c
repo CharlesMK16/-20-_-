@@ -19,12 +19,12 @@ uint8_t Menu_Flag=1;
 //结构体初始化//菜单定义,在这里将每一个菜单的关联设置好Menu
 
 extern Menu Menu1_1[6];
-extern Menu Menu2_1[6];
+extern Menu Menu2_1[4];
 extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[5];
 extern Menu Menu2_5[6];
-extern Menu Menu2_6[1];
+extern Menu Menu2_6[4];
 
 Menu Menu1_1[6] = // 第1级 主菜单
 {
@@ -35,14 +35,12 @@ Menu Menu1_1[6] = // 第1级 主菜单
 	{6, "Camera", TYPE_SUBMENU, Menu2_5, NULL, NULL},
     {6, "Elements", TYPE_SUBMENU, Menu2_6, NULL, NULL},
 };
-Menu Menu2_1[6] =  // 第2级 转向PID菜单
+Menu Menu2_1[4] =  // 第2级 转向PID菜单
 {
-    {6, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
-    {6, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
-    {6, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
-    {6, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
-    {6, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
-    {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
+    {4, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
+    {4, "Kp2_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kpp4},
+    {4, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
+    {4, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
 
 };
 Menu Menu2_2[4] =  // 第2级 直立环PID菜单
@@ -77,9 +75,12 @@ Menu Menu2_5[6] =  // 第2级 摄像头菜单
     {6, "Inf_Up", TYPE_PARAM, NULL, Menu1_1, &Inf_Up},
     {6, "Inf_Down", TYPE_PARAM, NULL, Menu1_1, &Inf_Down},
 };
-Menu Menu2_6[1] =  // 第2级 特殊元素菜单
+Menu Menu2_6[4] =  // 第2级 特殊元素菜单
 {
-    {1, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Distance},
+    {4, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Dis},
+    {4, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
+    {4, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
+    {4, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
 };
 
 int32_t IntPow(int16_t Num, uint8_t PowTimes)

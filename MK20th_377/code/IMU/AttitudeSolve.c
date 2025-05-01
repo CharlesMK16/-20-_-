@@ -11,7 +11,7 @@ euler_param_t eulerAngle; //欧拉角
 icm_param_t icm_data;
 gyro_param_t GyroOffset;
 
-bool GyroOffset_init = 1;
+bool GyroOffset_init = 0;
 
 float param_Kp = 10;   // 加速度计的收敛速率比例增益0.17
 float param_Ki = 0.6;   //陀螺仪收敛速率的积分增益0.004
