@@ -65,6 +65,7 @@ extern char right_ring;
 
 extern char crossflag;
 extern char blockflag;
+extern char singleflag;
 
 extern float Jump_Dis;           //跳跃宽度
 
@@ -80,7 +81,8 @@ typedef enum
     right_bias_cross,         //右斜十
     Long_straight,            //长直道
     continuous_curve,         //连续弯道
-    curve                     //弯道
+    curve,                     //弯道
+    singlebridge              //单边桥
 } element_type;
 extern element_type element;
 

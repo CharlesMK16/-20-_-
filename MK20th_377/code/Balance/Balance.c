@@ -332,9 +332,10 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
                 MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             }
             Target_Delta = Bal_Turn(Bias);                  //转向差速
-            Bal_Roll(&LY,&RY);                              //翻滚角控制
+            if(singleflag)Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
-        Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
+        if(!singleflag)Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
+        else Target_X = Bal_VMC_Vel(0);
 //        Target_X = Bal_ACC(Target_Acc);                     //加速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
     }
