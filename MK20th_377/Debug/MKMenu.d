@@ -270,56 +270,20 @@ MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_devic
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\dmx_icm42688.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant.h"
@@ -338,10 +302,6 @@ MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 MKMenu.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"

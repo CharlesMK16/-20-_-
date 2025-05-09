@@ -19,23 +19,29 @@ extern uint8_t Limit_Flag;
 
 void LSERVO_SET_ANGLE(float A,float B)
 {
+    A += A_Bias;
+    B += B_Bias;
+
     A=A>MAX_ANGLE?MAX_ANGLE:A;
     A=A<MIN_ANGLE?MIN_ANGLE:A;
     B=B>MAX_ANGLE?MAX_ANGLE:B;
     B=B<MIN_ANGLE?MIN_ANGLE:B;
 
     pwm_set_duty(SERVOA,SERVO_DUTY(A));
-    pwm_set_duty(SERVOB,SERVO_DUTY(180-B));
+    pwm_set_duty(SERVOB,SERVO_DUTY(180 - B));
 }
 
 void RSERVO_SET_ANGLE(float C,float D)
 {
+    C += C_Bias;
+    D += D_Bias;
+
     C=C>MAX_ANGLE?MAX_ANGLE:C;
     C=C<MIN_ANGLE?MIN_ANGLE:C;
     D=D>MAX_ANGLE?MAX_ANGLE:D;
     D=D<MIN_ANGLE?MIN_ANGLE:D;
 
-    pwm_set_duty(SERVOC,SERVO_DUTY(180-C));
+    pwm_set_duty(SERVOC,SERVO_DUTY(180 - C));
     pwm_set_duty(SERVOD,SERVO_DUTY(D));
 }
 
@@ -143,7 +149,7 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
             {
                 Jump_Times += 1;
                 Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
-                if(Count >= 1)          //收腿等一会
+                if(Count >= 2)          //收腿等一会
                 {
                     Count = 0;
                     Jump_Flag += 1;
@@ -151,7 +157,7 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
             }
             else
             {
-                if(Count >= 2)          //状态保持1等一会图像判断
+                if(Count >= 4)          //状态保持1等一会图像判断
                 {
                     Count = 0;
                     Jump_Flag = 0;
@@ -161,7 +167,7 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
         case 2:                     //伸腿
             Set_SERVO_Rectangular(X,Length_Jump, X, Length_Jump);
             Length = Length_Jump;
-            if(Count >= 5)         //伸腿后等一会
+            if(Count >= 10)         //伸腿后等一会
             {
                 Count = 0;
                 Jump_Flag += 1;
@@ -327,15 +333,11 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
     {
         if(Time % 10 == 0)                      //十分频，速度10ms周期
         {
-            if(Time % 20 ==0)
-            {
-                MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
-            }
+            MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             Target_Delta = Bal_Turn(Bias);                  //转向差速
             if(singleflag)Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
-        if(!singleflag)Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
-        else Target_X = Bal_VMC_Vel(0);
+        Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
 //        Target_X = Bal_ACC(Target_Acc);                     //加速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
     }

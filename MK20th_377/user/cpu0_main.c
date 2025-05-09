@@ -85,7 +85,7 @@ int core0_main(void)
 //            Purple_Control();
 //            Wireless_Flag=0;
 //        }
-        // 此处编写需要循环执行的代码
+ //        此处编写需要循环执行的代码
     }
 }
 

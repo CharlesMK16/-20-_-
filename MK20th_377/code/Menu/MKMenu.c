@@ -101,9 +101,9 @@ int32_t IntPow(int16_t Num, uint8_t PowTimes)
 //-------------------------------------------------------------------------------------------------------------------
 void Key_ShakeOff(gpio_pin_enum Key_Num)
 {
-    system_delay_ms(20);
+    system_delay_ms(5);
     while (!gpio_get_level(Key_Num));
-    system_delay_ms(40);
+    system_delay_ms(5);
 }
 
 //-------------------------------------------------------------------------------------------------------------------
@@ -210,98 +210,162 @@ void DispCrtMenu(Menu* cur_item , int8_t* item_index)//绘制当前菜单项
 //-------------------------------------------------------------------------------------------------------------------
 void StartInfo_Menu()
 {
-    static uint8_t Index = 1;
+    static uint8_t Index = 1,StartMenuFlag = 0,NumChangeFlag = 0;
+    static uint8_t Last_Flag[6] = {0};
     int8_t index_temp = 0;
 
-    switch(Start_Flag)                     //进入还没起跑
+    switch(StartMenuFlag)                     //进入还没起跑
     {
-    case 1:
-        ips200_show_string(10, 40, "Save Data Only");
-        ips200_show_string(10, 80, "Start Racing");
-        ips200_show_string(10, 120, "Save & Start");
+        case 0:
+            if(Start_Flag == 1)StartMenuFlag += 1;
+            break;
+        case 1:
+            ips200_show_string(10, 40, "Save Data Only");
+            ips200_show_string(10, 80, "Start Racing");
+            ips200_show_string(10, 120, "Save & Start");
 
-        ips200_show_char(0, Index * 40, '+');
+            ips200_show_char(0, Index * 40, '+');
 
-        if (Key1_Status)//上
-        {
-            Key_ShakeOff(Key_1);
-            Index -= 1;
-            Index = Index < 1 ? 3 : Index;
-            ips200_clear();
-        }
-        else if(Key2_Status)//下
-        {
-            Key_ShakeOff(Key_2);
-            Index += 1;
-            Index = Index > 3 ? 1 : Index;
-            ips200_clear();
-        }
-        else if(Key3_Status)//左
-        {
-            Key_ShakeOff(Key_3);
-            Start_Flag = 0;
-            Menu_Flag = 1;      //退出起跑准备，回到菜单
-            ips200_clear();
-            DispCrtMenu(Menu1_1,&index_temp);
-        }
-        else if(Key4_Status)//右
-        {
-            Key_ShakeOff(Key_4);
-            ips200_clear();
-            switch(Index)
+            if (Key1_Status)//上
             {
-                case 1:
-                    if(AdjustableMode)
-                    {
-                        Data_Write(Turn_Page,Menu2_1);
-                        Data_Write(Balance_Page,Menu2_2);
-                        Data_Write(Velocity_Page,Menu2_3);
-                        Data_Write(GearBox_Page,Menu2_4);
-                        Data_Write(Camera_Page,Menu2_5);
-                        Data_Write(Element_Page,Menu2_6);
-
-                        ips200_show_string(0,0,"Data had been saved");
-                    }
-                    else
-                    {
-                        ips200_show_string(0,0,"No Flash Mode");
-                    }
-                    break;
-                case 2:
-
-                    Start_Flag = 2;                 //五盏红灯全部熄灭，灯灭起跑！
-                    break;
-                case 3:
-                    if(AdjustableMode)
-                    {
-                        Data_Write(Turn_Page,Menu2_1);
-                        Data_Write(Balance_Page,Menu2_2);
-                        Data_Write(Velocity_Page,Menu2_3);
-                        Data_Write(GearBox_Page,Menu2_4);
-                        Data_Write(Camera_Page,Menu2_5);
-                        Data_Write(Element_Page,Menu2_6);
-
-                        ips200_show_string(0,0,"Data had been saved");
-                    }
-                    else
-                    {
-                        ips200_show_string(0,0,"No Flash Mode");
-                    }
-
-                    Start_Flag = 2;
-                    break;
-                default:
-                    break;
+                Key_ShakeOff(Key_1);
+                Index -= 1;
+                Index = Index < 1 ? 3 : Index;
+                ips200_clear();
             }
-        }
+            else if(Key2_Status)//下
+            {
+                Key_ShakeOff(Key_2);
+                Index += 1;
+                Index = Index > 3 ? 1 : Index;
+                ips200_clear();
+            }
+            else if(Key3_Status)//左
+            {
+                Key_ShakeOff(Key_3);
+                StartMenuFlag = 0;
+                Start_Flag = 0;
+                Menu_Flag = 1;      //退出起跑准备，回到菜单
+                ips200_clear();
+                DispCrtMenu(Menu1_1,&index_temp);
+            }
+            else if(Key4_Status)//右
+            {
+                Key_ShakeOff(Key_4);
+                ips200_clear();
+                switch(Index)
+                {
+                    case 1:
+                        if(AdjustableMode)
+                        {
+                            Data_Write(Turn_Page,Menu2_1);
+                            Data_Write(Balance_Page,Menu2_2);
+                            Data_Write(Velocity_Page,Menu2_3);
+                            Data_Write(GearBox_Page,Menu2_4);
+                            Data_Write(Camera_Page,Menu2_5);
+                            Data_Write(Element_Page,Menu2_6);
+
+                            ips200_show_string(0,0,"Data had been saved");
+                        }
+                        else
+                        {
+                            ips200_show_string(0,0,"No Flash Mode");
+                        }
+                        break;
+                    case 2:
+
+                        StartMenuFlag += 1;                 //五盏红灯全部熄灭，灯灭起跑！
+                        break;
+                    case 3:
+                        if(AdjustableMode)
+                        {
+                            Data_Write(Turn_Page,Menu2_1);
+                            Data_Write(Balance_Page,Menu2_2);
+                            Data_Write(Velocity_Page,Menu2_3);
+                            Data_Write(GearBox_Page,Menu2_4);
+                            Data_Write(Camera_Page,Menu2_5);
+                            Data_Write(Element_Page,Menu2_6);
+
+                            ips200_show_string(0,0,"Data had been saved");
+                        }
+                        else
+                        {
+                            ips200_show_string(0,0,"No Flash Mode");
+                        }
+
+                        StartMenuFlag += 1;
+                        break;
+                    default:
+                        break;
+                }
+            }
         break;
     case 2:
-        ips200_show_int(0, 0, Bias, 3);         //跑的时候显示的东西，建议别放
+        ips200_show_string(0, 20, "RingLeft:");
+        ips200_show_string(0, 40, "RingRight:");
+        ips200_show_string(0, 60, "Cross:");
+        ips200_show_string(0, 80, "Ramp:");
+        ips200_show_string(0, 100, "Block:");
+        ips200_show_string(0, 120, "SingleBridge:");
+
+        ips200_show_uint(240, 20, left_ring, 2);
+        ips200_show_uint(240, 40, right_ring, 2);
+        ips200_show_uint(240, 60, crossflag, 2);
+        ips200_show_uint(240, 80, ramp_flag, 2);
+        ips200_show_uint(240, 100, blockflag, 2);
+        ips200_show_uint(240, 120, singleflag, 2);
+
+        Last_Flag[0] = left_ring;
+        Last_Flag[1] = right_ring;
+        Last_Flag[2] = crossflag;
+        Last_Flag[3] = ramp_flag;
+        Last_Flag[4] = blockflag;
+        Last_Flag[5] = singleflag;
+
+        StartMenuFlag += 1;
+        break;
+    case 3:
+        system_delay_ms(800);                                  //哈哈，想不到吧，我也用了delay，delay太香了
+        StartMenuFlag += 1;
+
+        left_ring = 0;                                          //标志位置零，你也不想起步就跳吧
+        right_ring = 0;
+        crossflag = 0;
+        ramp_flag = 0;
+        blockflag = 0;
+        singleflag = 0;
+
+        Start_Flag = 2;
+        break;
+    case 4:
+        if(Last_Flag[0] != left_ring || Last_Flag[1] != right_ring || Last_Flag[2] != crossflag
+                || Last_Flag[3] != ramp_flag || Last_Flag[4] != blockflag || Last_Flag[5] != singleflag)
+            NumChangeFlag = 1;                                  //判断数据是否改变
+
+        if(NumChangeFlag)                                       //如果改变则再次显示一次
+        {
+            NumChangeFlag = 0;
+            ips200_show_uint(240, 20, left_ring, 2);
+            ips200_show_uint(240, 40, right_ring, 2);
+            ips200_show_uint(240, 60, crossflag, 2);
+            ips200_show_uint(240, 80, ramp_flag, 2);
+            ips200_show_uint(240, 100, blockflag, 2);
+            ips200_show_uint(240, 120, singleflag, 2);
+        }
+
+        Last_Flag[0] = left_ring;                              //更新数据
+        Last_Flag[1] = right_ring;
+        Last_Flag[2] = crossflag;
+        Last_Flag[3] = ramp_flag;
+        Last_Flag[4] = blockflag;
+        Last_Flag[5] = singleflag;
+
         if(Key3_Status)
         {
             Key_ShakeOff(Key_3);
             ips200_clear();
             DispCrtMenu(Menu1_1,&index_temp);
+            StartMenuFlag = 0;
             Start_Flag = 0;
             Menu_Flag = 1;
         }
@@ -391,7 +455,6 @@ uint8_t Get_KeyStatus(Menu** cur_item , int8_t* index)
     else
     {
         *index = 0;
-        StartInfo_Menu();                                              //在起跑界面
     }
 
     return 1;
@@ -507,6 +570,7 @@ void MKMenu(void)
     static Menu* NowMenu = Menu1_1;
     uint8_t KeyFlag = 0;
     KeyFlag=Get_KeyStatus(&NowMenu,&index);
+    StartInfo_Menu();                                              //起跑界面
     if(!Start_Flag&&KeyFlag)DispCrtMenu(NowMenu,&index);
 }
 

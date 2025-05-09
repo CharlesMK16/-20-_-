@@ -70,7 +70,7 @@ IFX_INTERRUPT(cc60_pit_ch1_isr, CCU6_0_CH1_INT_VECTAB_NUM, CCU6_0_CH1_ISR_PRIORI
     interrupt_global_enable(0);                     // 开启中断嵌套
     pit_clear_flag(CCU60_CH1);
 
-//        if(!Limit_Flag)Double_Motor_Torque(-Bat_Voltage/12,-Bat_Voltage/12);
+//       if(!Limit_Flag)Double_Motor_Torque(-Bat_Voltage/12,-Bat_Voltage/12);
     if(!Limit_Flag)Double_Motor_Torque(-TorqueL,-TorqueR);
     else Double_Motor_Torque(0,0);
 }
@@ -243,7 +243,7 @@ IFX_INTERRUPT(uart3_tx_isr, UART3_INT_VECTAB_NUM, UART3_TX_INT_PRIO)
 IFX_INTERRUPT(uart3_rx_isr, UART3_INT_VECTAB_NUM, UART3_RX_INT_PRIO)
 {
     interrupt_global_enable(0);                     // 开启中断嵌套
-    gnss_uart_callback();                           // GNSS串口回调函数
+//    gnss_uart_callback();                           // GNSS串口回调函数
 
 
 

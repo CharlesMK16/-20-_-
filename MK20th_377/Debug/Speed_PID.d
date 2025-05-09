@@ -270,56 +270,20 @@ Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_de
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\dmx_icm42688.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant.h"
@@ -338,10 +302,6 @@ Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 Speed_PID.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"

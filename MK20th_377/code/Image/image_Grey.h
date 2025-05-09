@@ -65,6 +65,7 @@ extern char right_ring;
 
 extern char crossflag;
 extern char blockflag;
+extern char ramp_flag;
 extern char singleflag;
 
 extern float Jump_Dis;           //ÌøÔ¾¿í¶È

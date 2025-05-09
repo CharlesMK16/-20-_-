@@ -8,9 +8,9 @@
 
 #define X_Init      L0/2
 #define Y_Init      40
-#define Balance_Angle   92.2
+#define Balance_Angle   89.5
 
-#define Max_Jump_Times  0
+#define Max_Jump_Times  5
 
 #define Alpha_Max   240
 #define Beta_Max    90
@@ -31,6 +31,10 @@
 #define MAX_ANGLE  170
 #define MIN_ANGLE  30
 #define SERVO_MID  90
+#define A_Bias      0                   //舵机偏差（安装误差导致的）
+#define B_Bias      0
+#define C_Bias      -4
+#define D_Bias      -4
 #define SERVO_DUTY(x)         ((float)PWM_DUTY_MAX/(1000.0/(float)SERVO_FREQ)*(0.5+(float)(x)/90.0))
 
 extern uint8_t Jump_Flag;

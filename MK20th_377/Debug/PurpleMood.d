@@ -270,56 +270,20 @@ PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_d
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\dmx_icm42688.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_absolute_encoder.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_bluetooth_ch9141.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_gnss.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_camera.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_driver\zf_driver_uart.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_type.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1a.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_dl1b.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_icm20602.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu660ra.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_imu963ra.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips114.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ips200.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_key.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mpu6050.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_mt9v03x.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_oled.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_ov7725.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_scc8660.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tft180.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_tsl1401.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_uart_receiver.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_virtual_oscilloscope.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_uart.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wifi_spi.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_device\zf_device_wireless_uart.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant.h"
@@ -338,10 +302,6 @@ PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"

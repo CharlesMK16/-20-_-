@@ -84,7 +84,7 @@ void core1_main(void)
                 ips200_draw_point(leftside[i]+Show_X, i+Show_Y, RGB565_GREEN);//显示起点 显示左边线
                 ips200_draw_point(rightside[i]+Show_X, i+Show_Y, RGB565_BLUE);//显示起点 显示右边线
             }
-//            vofa_Send_4(0, eulerAngle.pitch, icm_data.acc_z, icm_data.gyro_x, 0);
+//            vofa_Send_4(0,Motor_Speed_L , Motor_Speed_R, 0, 0);
         }
         MKMenu();
          //此处编写需要循环执行的代码
