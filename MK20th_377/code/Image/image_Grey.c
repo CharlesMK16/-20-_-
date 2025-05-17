@@ -524,6 +524,10 @@ void find_rightdown_point(int start_point, int end_point)
             right_turn_down[0] = (uint8)j ;//用一维数组两个值来记录拐点坐标，为y=j，x=rightline[j]
             right_turn_down[1] = rightside[j];
             rightdown_point_flag = 1;
+//            ips200_show_int(200,140,abs(rightside[j + 2] - rightside[j + 1]),2);
+//            ips200_show_int(220,140, abs(rightside[j + 1] - rightside[j]),2);
+//            ips200_show_int(240,140,abs(rightside[j - 2] - rightside[j]),2);
+//            ips200_show_int(260,140,abs(rightside[j + 2] - rightside[j]),2);
             break;
         }
         else
@@ -681,7 +685,11 @@ void lost_line(void)
 //    for(i = 105; i >= maxh; i--)
 //    {
 //        maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //获得最右点
+<<<<<<< HEAD
 //        if(rightside[i] == MT9V03X_W - 1) ydiucount2++;          //右边丢线数
+=======
+//        if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4) ydiucount2++;          //右边丢线数
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
 //        if(((rightside[i + 1] - rightside[i]) >= -2) && (rightside[i + 1] - rightside[i]) <= 4) ycount++;
 //    }
 //
@@ -701,7 +709,11 @@ void lost_line(void)
 //    for(i = 105; i >= maxh; i--)
 //    {
 //        minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //获得最左点
+<<<<<<< HEAD
 //        if(leftside[i] == 0) zdiucount2++;
+=======
+//        if(lost_line_flag[i] == 2 || lost_line_flag[i] == 4) zdiucount2++;
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
 //        if(((leftside[i + 1] - leftside[i]) >= -2) && (leftside[i + 1] - leftside[i]) <= 2) zcount++;
 //    }
 //
@@ -717,7 +729,10 @@ void lost_line(void)
 //    if(zdiucount2 > 10) left_straight_line = 0;
 //
 //}
+<<<<<<< HEAD
 
+=======
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
 //左1 右2
 char decide_straight_line(uint8_t row,char dir)
 {
@@ -740,7 +755,11 @@ char decide_straight_line(uint8_t row,char dir)
         for(i = row; i >= maxh; i--)
         {
             maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //获得最右点
+<<<<<<< HEAD
             if(rightside[i] == MT9V03X_W - 1) ydiucount2++;          //右边丢线数
+=======
+            if(lost_line_flag[i] == 3 || lost_line_flag[i] == 4) ydiucount2++;          //右边丢线数
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
             if(((rightside[i + 1] - rightside[i]) >= -2) && (rightside[i + 1] - rightside[i]) <= 4) ycount++;
         }
 
@@ -764,7 +783,11 @@ char decide_straight_line(uint8_t row,char dir)
         for(i = row; i >= maxh; i--)
         {
             minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //获得最左点
+<<<<<<< HEAD
             if(leftside[i] == 0) zdiucount2++;
+=======
+            if(lost_line_flag[i] == 2 || lost_line_flag[i] == 4) zdiucount2++;
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
             if(((leftside[i + 1] - leftside[i]) >= -2) && (leftside[i + 1] - leftside[i]) <= 2) zcount++;
         }
 
@@ -831,13 +854,13 @@ void ring_recognize()
     float dt = 0;
 //    ips200_show_int(170,120,left_ring,1);
 //    ips200_show_int(170,136,right_ring,1);
-//
+//////
 //    ips200_show_int(200,120,lost_leftline,3);
 //    ips200_show_int(240,120,lost_rightline,3);
-//    ips200_show_float(280,120,Now_Yaw,2,1);
+////    ips200_show_float(280,120,Now_Yaw,2,1);
 //
-//    ips200_show_int(200,136,leftdown_point_flag,1);
-//    ips200_show_int(240,136,rightdown_point_flag,1);
+//    ips200_show_int(200,136,left_turn_down[0],3);
+//    ips200_show_int(240,136,left_turn_down[1],3);
     switch(left_ring)
     {
         case 0 :
@@ -933,6 +956,7 @@ void ring_recognize()
 
     switch(right_ring)
         {
+<<<<<<< HEAD
             case 0 :
                 if(!crossflag && !left_ring && !blockflag && !singleflag
                         && rightdown_point_flag && !decide_straight_line(105,2)
@@ -955,11 +979,36 @@ void ring_recognize()
                     && (rightside[right_turn_up[0] - 2] != MT9V03X_W - 1)
                     && (rightside[right_turn_up[0] - 2] != MT9V03X_W - 1))
                                                     //右上找到拐点，判断为到达入口
+=======
+        case 0:
+            if(!crossflag && !left_ring && !blockflag && !singleflag
+                    && rightdown_point_flag && !decide_straight_line(105,2)
+                    && lost_rightline > 32  && !leftdown_point_flag
+                    && longest_white_col[1] <= 8)
+            {
+                if((decide_straight_line(left_turn_down[0],1)&& lost_leftline < 45 &&lost_leftline > 25)||(decide_straight_line(105,1) &&  lost_leftline < 15))
+                    right_ring += 1;                 //不是十字，右边直线，左下找到拐点，左边丢线判断为识别到圆环
+            }
+            break;
+        case 1:
+            if(rightup_point_flag == 1
+                    && (lost_line_flag[right_turn_up[0] + 2] == 3 || lost_line_flag[right_turn_up[0] + 2] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 4] == 3 || lost_line_flag[right_turn_up[0] + 4] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 6] == 3 || lost_line_flag[right_turn_up[0] + 6] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 8] == 3 || lost_line_flag[right_turn_up[0] + 8] == 4)
+
+                    && (lost_line_flag[right_turn_up[0] - 2] == 1 || lost_line_flag[right_turn_up[0] - 2] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 4] == 1 || lost_line_flag[right_turn_up[0] - 4] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 6] == 1 || lost_line_flag[right_turn_up[0] - 6] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 8] == 1 || lost_line_flag[right_turn_up[0] - 8] == 2))
+                //右上找到拐点，判断为到达入口
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
                 {
-                    Now_Yaw = 0;
-                    system_start();                 //为下个状态开始计时
-                    right_ring += 1;
+                Now_Yaw = 0;
+                system_start();                 //为下个状态开始计时
+                right_ring += 1;
                 }
+<<<<<<< HEAD
                 break;
             case 2:
                 dt = system_getval_ms();            //再次进入的时间
@@ -1021,6 +1070,68 @@ void ring_recognize()
             default:
                 right_ring = 0;
                 break;
+=======
+            break;
+        case 2:
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw -= icm_data.gyro_z * dt;         //偏航角积分获得
+            system_start();
+            if(Now_Yaw > 55 && Bias > 0)
+            {
+                system_getval();                //停止计数
+                Now_Yaw = 0;                    //积分清零
+                system_start();                 //为下个状态开始计时
+                right_ring += 1;                 //进入路口并转了一定角度，停止补线并进入圆环中循迹
+            }
+            else if(Now_Yaw < -20)
+            {
+                system_getval();                //停止计数
+                Now_Yaw = 0;                    //积分清零
+                right_ring = 0;                  //反着拐弯，退出状态机
+            }
+            break;
+        case 3:
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
+            system_start();
+            if(Now_Yaw > 150 && leftdown_point_flag == 1)
+            {
+                system_getval();                //停止计时
+                Now_Yaw = 0;                    //积分清零
+                system_start();                 //开始计时
+                right_ring += 1;                 //转了180度并且右下出现拐点
+            }
+            break;
+        case 4:
+            dt = system_getval_ms();            //再次进入的时间
+            Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
+            system_start();
+            if(rightup_point_flag == 1 && Now_Yaw > 20
+                    && (lost_line_flag[right_turn_up[0] + 2] == 3 || lost_line_flag[right_turn_up[0] + 2] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 4] == 3 || lost_line_flag[right_turn_up[0] + 4] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 6] == 3 || lost_line_flag[right_turn_up[0] + 6] == 4)
+                    && (lost_line_flag[right_turn_up[0] + 8] == 3 || lost_line_flag[right_turn_up[0] + 8] == 4)
+
+                    && (lost_line_flag[right_turn_up[0] - 2] == 1 || lost_line_flag[right_turn_up[0] - 2] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 4] == 1 || lost_line_flag[right_turn_up[0] - 4] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 6] == 1 || lost_line_flag[right_turn_up[0] - 6] == 2)
+                    && (lost_line_flag[right_turn_up[0] - 8] == 1 || lost_line_flag[right_turn_up[0] - 8] == 2))
+            {
+                system_getval();                //停止计时
+                Now_Yaw = 0;                    //积分清零
+                right_ring += 1;
+            }
+            break;
+        case 5:
+            if( rightup_point_flag == 0
+                    && lost_leftline < 20
+                    && lost_rightline < 20
+            )         //抽样几行不丢线
+                right_ring = 0;
+            break;
+        default:
+            break;
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
         }
 }
 //-------------------------------------------------------------------------------------------------------------------
@@ -1520,7 +1631,11 @@ void imageGrey_process(void)
     lost_line();                          //丢线计算
 
 //    decide_straight_line();               //直道判断
+<<<<<<< HEAD
     zebra_line_recognize(60, 55, 20);          //斑马线判断
+=======
+//    zebra_line_recognize(80,60);          //斑马线判断
+>>>>>>> f206bbc2a8c27399f4cdc582540b285b03bd6a14
     block_recognize();                    //横断判断
     ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
