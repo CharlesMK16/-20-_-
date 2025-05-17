@@ -48,7 +48,8 @@ void core1_main(void)
     interrupt_global_enable(0);             // 打开全局中断
     // 此处编写用户代码 例如外设初始化代码等
     ips200_init(IPS200_TYPE_SPI);
-    mt9v03x_init();
+    while(mt9v03x_init());
+    image_init();
     Menu_Init();
 
     // 此处编写用户代码 例如外设初始化代码等

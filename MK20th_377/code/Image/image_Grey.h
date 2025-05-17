@@ -16,9 +16,17 @@
 #define SEARCH_IMAGE_W               MT9V03X_W              //搜线宽度
 #define SEARCH_IMAGE_H               MT9V03X_H              //搜线高度
 #define BLACKPOINT                   50                     //黑点值
+#define CBH_Threshold                40                     //差比和阈值
+#define WHITEMAXVALUE                15                     //白点最大参考值的放大倍数  10为不放大
+#define WHITEMINVALUE                3                      //白点最大参考值的放大倍数  10为不放大
 
-#define Bias_Max                    110
-#define Bias_Min                    10                      //误差边界范围
+#define Min_Width                    25                     //最窄边界（图像最上面）
+#define Max_Width                    180                    //最宽边界（图像最下面）
+#define K_Pitch                      0.007f                 //斜率变化率
+#define K_Zero                       1.33f                  //斜率截距
+
+#define Bias_Max                     110
+#define Bias_Min                     10                      //误差边界范围
 
 #define REFRENCEROW                  10                     //参考点选取范围
 #define SEARCHRANGE                  15                     //搜线半径
@@ -35,16 +43,12 @@ extern uint8 every_longest_white_col[38];
 extern uint8 longest_white_col[2];
 extern uint8 white_max_point;
 extern uint8 white_min_point;
-extern uint8 CBH_Threshold;                                      //参考对比度
-extern uint8 WHITEMAXVALUE;                                                  //白点最大参考值的放大倍数  10为不放大
-extern uint8 WHITEMINVALUE;                                                   //白点最大参考值的放大倍数  10为不放大
 extern uint8 reference_col_line[SEARCH_IMAGE_H];                            //参考列绘制
 extern uint8 leftside[SEARCH_IMAGE_H];                                      //左右边界数组
 extern uint8 rightside[SEARCH_IMAGE_H];
 extern uint8 centerline[SEARCH_IMAGE_H];
 extern uint8 lost_leftline;//左边界丢失数
 extern uint8 lost_rightline;//右边界丢失数
-extern uint8 lost_line_flag[SEARCH_IMAGE_H];
 extern uint32 if_count;
 extern int16 Offset;
 extern int16_t Bias;
@@ -67,6 +71,7 @@ extern char crossflag;
 extern char blockflag;
 extern char ramp_flag;
 extern char singleflag;
+extern char zebra_flag;
 
 extern float Jump_Dis;           //跳跃宽度
 
@@ -88,8 +93,6 @@ typedef enum
 extern element_type element;
 
 void imageGrey_process(void);
-
-void ImageGrey_Run(void);
-void ImageGreyShow_Run(void);
+void image_init(void);
 
 #endif /* CODE_IMAGE_H_ */

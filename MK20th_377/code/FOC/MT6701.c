@@ -25,12 +25,12 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
         if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
         else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
     }
-//    else
-//    {
-//        Count ++;
-//        if(Count < 2)MT6701_Get_Absolute_Angle(Angle, Dir);     //递归五次，防止CRC校验出导致的尖峰角度错误
-//        else Count = 0;
-//    }
+    else
+    {
+        Count ++;
+        if(Count < 2)MT6701_Get_Absolute_Angle(Angle, Dir);     //递归五次，防止CRC校验出导致的尖峰角度错误
+        else Count = 0;
+    }
 }
 
 void MT6701_Get_ORIGIN_Angle(uint16_t* Angle,uint8_t Dir)

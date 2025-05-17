@@ -211,7 +211,7 @@ void DispCrtMenu(Menu* cur_item , int8_t* item_index)//绘制当前菜单项
 void StartInfo_Menu()
 {
     static uint8_t Index = 1,StartMenuFlag = 0,NumChangeFlag = 0;
-    static uint8_t Last_Flag[6] = {0};
+    static uint8_t Last_Flag[7] = {0};
     int8_t index_temp = 0;
 
     switch(StartMenuFlag)                     //进入还没起跑
@@ -307,6 +307,7 @@ void StartInfo_Menu()
         ips200_show_string(0, 80, "Ramp:");
         ips200_show_string(0, 100, "Block:");
         ips200_show_string(0, 120, "SingleBridge:");
+        ips200_show_string(0, 140, "Zebra:");
 
         ips200_show_uint(240, 20, left_ring, 2);
         ips200_show_uint(240, 40, right_ring, 2);
@@ -314,6 +315,7 @@ void StartInfo_Menu()
         ips200_show_uint(240, 80, ramp_flag, 2);
         ips200_show_uint(240, 100, blockflag, 2);
         ips200_show_uint(240, 120, singleflag, 2);
+        ips200_show_uint(240, 140, zebra_flag, 2);
 
         Last_Flag[0] = left_ring;
         Last_Flag[1] = right_ring;
@@ -321,6 +323,7 @@ void StartInfo_Menu()
         Last_Flag[3] = ramp_flag;
         Last_Flag[4] = blockflag;
         Last_Flag[5] = singleflag;
+        Last_Flag[6] = zebra_flag;
 
         StartMenuFlag += 1;
         break;
@@ -334,12 +337,14 @@ void StartInfo_Menu()
         ramp_flag = 0;
         blockflag = 0;
         singleflag = 0;
+        zebra_flag = 0;
 
         Start_Flag = 2;
         break;
     case 4:
         if(Last_Flag[0] != left_ring || Last_Flag[1] != right_ring || Last_Flag[2] != crossflag
-                || Last_Flag[3] != ramp_flag || Last_Flag[4] != blockflag || Last_Flag[5] != singleflag)
+                || Last_Flag[3] != ramp_flag || Last_Flag[4] != blockflag
+                || Last_Flag[5] != singleflag || Last_Flag[6] != zebra_flag)
             NumChangeFlag = 1;                                  //判断数据是否改变
 
         if(NumChangeFlag)                                       //如果改变则再次显示一次
@@ -351,6 +356,7 @@ void StartInfo_Menu()
             ips200_show_uint(240, 80, ramp_flag, 2);
             ips200_show_uint(240, 100, blockflag, 2);
             ips200_show_uint(240, 120, singleflag, 2);
+            ips200_show_uint(240, 140, zebra_flag, 2);
         }
 
         Last_Flag[0] = left_ring;                              //更新数据
@@ -359,6 +365,7 @@ void StartInfo_Menu()
         Last_Flag[3] = ramp_flag;
         Last_Flag[4] = blockflag;
         Last_Flag[5] = singleflag;
+        Last_Flag[6] = zebra_flag;
 
         if(Key3_Status)
         {
