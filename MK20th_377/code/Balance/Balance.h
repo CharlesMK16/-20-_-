@@ -8,7 +8,7 @@
 
 #define X_Init      L0/2
 #define Y_Init      40
-#define Balance_Angle   91.4
+#define Balance_Angle   90
 
 #define Max_Jump_Times  5
 #define Round_Times     2
@@ -20,11 +20,11 @@
 
 #define Max_Delta   Bat_Voltage/6       //转向环输出目标力矩限制
 #define Max_Torque  Bat_Voltage/4       //角速度环输出目标力矩限制
-#define Max_Gyro    0.5                   //角度环输出目标角速度限制
+#define Max_Gyro    30                   //角度环输出目标角速度限制
 #define Max_Pitch   30                  //速度环输出目标俯仰角限幅
 
-#define Max_VMC     20                  //vmc加速度环输出x限制
-#define Max_ACC     400                //速度环输出最大加速度
+#define Max_VMC     30                  //vmc加速度环输出x限制
+#define Max_ACC     400                //加速度环输出最大加速度
 #define Max_Roll    90
 #define Min_Roll    40                  //翻滚姿态控制限制
 

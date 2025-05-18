@@ -302,10 +302,18 @@ Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
 Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h" :
+Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h" :
 Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
+Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h" :
+Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h" :
+Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h" :
+Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h" :
 Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h" :
 Vofa.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

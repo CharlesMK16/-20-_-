@@ -15,6 +15,7 @@ typedef struct
 
 void HighPassFliter(uint8 Alpha, float* Data, float Last_Raw);
 void LowPassFliter(uint8 Alpha,float* Data,float Last_Data);
+float DualLowPassFliter(uint8_t Alpha, float Data);
 float kalmanFilter(KFP *kfp,float input);
 
 #endif

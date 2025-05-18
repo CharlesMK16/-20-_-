@@ -304,10 +304,18 @@ PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Flite
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h" :
+PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
+PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h" :
+PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h" :
+PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h" :
+PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h" :
 PurpleMood.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

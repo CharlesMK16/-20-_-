@@ -2,12 +2,25 @@
 
 void LowPassFliter(uint8 Alpha,float* Data,float Last_Data)
 {
-    if(fabs(*Data-Last_Data)>0.2*fabs(Last_Data)) Alpha = 98;//特别大尖峰
-    else if(fabs(*Data-Last_Data)>0.4*fabs(Last_Data))Alpha = 100;
+//    if(fabs(*Data-Last_Data)>0.2*fabs(Last_Data)) Alpha = 98;//特别大尖峰
+//    else if(fabs(*Data-Last_Data)>0.4*fabs(Last_Data))Alpha = 100;
 
     *Data=(Alpha*Last_Data+(100-Alpha)*(*Data))/100;
 }
 
+float DualLowPassFliter(uint8_t Alpha, float Data)
+{
+    static float Last_Data = 0, Next_Data = 0, Now_Data = 0;
+
+    Next_Data = Data;
+
+    Data = ((50 - Alpha / 2) * Last_Data + Alpha * Data + (50 - Alpha / 2) * Next_Data ) / 100;
+
+    Last_Data = Now_Data;
+    Now_Data = Next_Data;
+
+    return Data;
+}
 /*----------------------------------------------------------
  * 函数名称：HighPassFliter
  * 功能说明：带动态阈值调整的一阶高通滤波器

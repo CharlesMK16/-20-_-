@@ -1,0 +1,70 @@
+#ifndef __IMAGE_BASIC_H
+#define __IMAGE_BASIC_H
+
+#include "Image_Main.h"
+
+#define SEARCH_IMAGE_W               MT9V03X_W              //搜线宽度
+#define SEARCH_IMAGE_H               MT9V03X_H              //搜线高度
+#define BLACKPOINT                   50                     //黑点值
+#define CBH_Threshold                40                     //差比和阈值
+#define WHITEMAXVALUE                15                     //白点最大参考值的放大倍数  10为不放大
+#define WHITEMINVALUE                3                      //白点最大参考值的放大倍数  10为不放大
+
+#define Min_Width                    25                     //最窄边界（图像最上面）
+#define Max_Width                    180                    //最宽边界（图像最下面）
+#define K_Pitch                      0.007f                 //斜率变化率
+#define K_Zero                       1.33f                  //斜率截距
+
+#define Bias_Max                     110
+#define Bias_Min                     10                      //误差边界范围
+
+#define REFRENCEROW                  10                     //参考点选取范围
+#define SEARCHRANGE                  15                     //搜线半径
+#define STOPROW                      3                      //搜线停止行
+#define CONTRASTOFFSET               3                      //搜线对比距离
+#define longset_white_interval       10                     //长白列间隔距离
+#define mid_line                     94                     //理想中线
+
+#define Show_X                      132             //图像显示X偏移量
+#define Show_Y                      0               //图像显示Y偏移量
+
+extern uint8_t reference_point;
+extern uint8_t every_longest_white_col[38];
+extern uint8_t longest_white_col[2];
+extern uint8_t white_max_point;
+extern uint8_t white_min_point;
+extern uint8_t Standard_Width[MT9V03X_H];                                    //标准赛道宽度
+extern uint8_t reference_col_line[SEARCH_IMAGE_H];                            //参考列绘制
+extern uint8_t leftside[SEARCH_IMAGE_H];                                      //左右边界数组
+extern uint8_t rightside[SEARCH_IMAGE_H];
+extern uint8_t centerline[SEARCH_IMAGE_H];
+extern uint8_t lost_leftline;//左边界丢失数
+extern uint8_t lost_rightline;//右边界丢失数
+extern uint32_t if_count;
+extern int16_t Offset;
+extern int16_t Bias;
+extern float Bias_Up,Bias_Down,Exposure,Inf_Up,Inf_Down;
+extern float offset_point_coefficient;
+extern float Exp_Time;
+
+extern uint8_t rightdown_point_flag;//四个拐点检测，1检测到，0未检测到
+extern uint8_t leftdown_point_flag;
+extern uint8_t rightup_point_flag;
+extern uint8_t leftup_point_flag;
+
+extern uint8_t right_turn_down[2];                                                  //存放四个拐点坐标，[0]存放纵坐标y，[1]存放横坐标x
+extern uint8_t left_turn_down[2];
+extern uint8_t left_turn_up[2];
+extern uint8_t right_turn_up[2];
+
+void get_white_reference_value(void);                       //找白色参考值
+void find_longest_white_col(void);                          //找最长白列
+void find_first_point(void);                                //找第一行起始点
+void search_boundary(void);                                 //搜线函数
+void CenterLine_Calculate(void);                            //中线计算函数
+void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up);     //误差计算
+void find_inflection_point(void);                           //找拐点函数
+void lost_line(void);                                       //计算丢线数
+boolean Change_Exposure(uint16_t Exp_Time);                 //改变曝光时间
+
+#endif

@@ -1,0 +1,638 @@
+#include "Image_Basic.h"
+
+boolean Image_Flag = 0;
+
+int16_t Bias = 0;
+float Bias_Up=0,Bias_Down=0,Exposure=0,Inf_Up=0,Inf_Down=0;
+float Exp_Time = 50 ;
+
+uint8_t Standard_Width[MT9V03X_H] = {0};                                    //标准赛道宽度
+
+uint8_t reference_point;                                                     //白色像素平均参考值
+uint8_t every_longest_white_col[38];                                         //最长白列
+uint8_t every_longest_white_col_flag[38];
+uint8_t longest_white_col[2];                                                //最长白列数组  0位置  1哪一行
+uint8_t white_max_point = 0;                                                 //白色像素最大值
+uint8_t white_min_point = 0;                                                 //白色像素最小值
+
+uint8_t L_first_point;                                                       //左搜线起始点
+uint8_t R_first_point;                                                       //右搜线起始点
+uint8_t leftside[SEARCH_IMAGE_H];                                            //左右边界数组
+uint8_t rightside[SEARCH_IMAGE_H];
+uint8_t centerline[SEARCH_IMAGE_H];                                          //中线数组
+uint8_t lost_leftline;//左边界丢失数
+uint8_t lost_rightline;//右边界丢失数
+
+uint8_t search_count;                                                        //搜线次数标志位
+int16 Offset = 0;
+int16 last_offset = 0;
+int16 Sight_point;                                                         //预瞄点
+float offset_point_coefficient = 0.85;
+
+uint8_t right_turn_down[2];                                                  //存放四个拐点坐标，[0]存放纵坐标y，[1]存放横坐标x
+uint8_t left_turn_down[2];
+uint8_t left_turn_up[2];
+uint8_t right_turn_up[2];
+
+uint8_t rightdown_point_flag;//四个拐点检测，1检测到，0未检测到
+uint8_t leftdown_point_flag;
+uint8_t rightup_point_flag;
+uint8_t leftup_point_flag;
+
+void get_white_reference_value(void)
+{
+    uint16 temp= 0;
+    uint32 temp1= 0;
+    reference_point  = 0;
+    temp = REFRENCEROW * 127;                      //计算统计点总数量
+    for(int i = SEARCH_IMAGE_H - 1; i > SEARCH_IMAGE_H - REFRENCEROW; i --) {
+        for(int j = 30; j < 157; j ++) {
+            temp1 += mt9v03x_image[i][j];
+//            count++;
+        }
+    }
+    reference_point = (uint8_t)(temp1 / temp);
+    white_max_point = (uint8_t)func_limit_ab((int32)reference_point * WHITEMAXVALUE / 10, BLACKPOINT, 255);
+    white_min_point = (uint8_t)func_limit_ab((int32)reference_point * WHITEMINVALUE / 10, BLACKPOINT, 255);
+//    ips200_show_int(180, 180, motor.desire, 5);
+}
+
+
+uint8_t findExtremeValue(uint8_t arr[], int size, int mode)
+{
+    uint8_t extremeValue;
+
+    // 初始化极端值，对于最大值模式，我们使用数组的第一个元素；
+    // 对于最小值模式，我们也使用数组的第一个元素。
+    // 这种方法假设数组至少有一个元素。
+    extremeValue = arr[0];
+
+    for (uint8_t i = 1; i < size; i++) {
+        if (mode) {
+            // 找最大值
+            if (arr[i] > extremeValue) {
+                extremeValue = arr[i];
+            }
+        } else {
+            // 找最小值
+            if (arr[i] < extremeValue) {
+                extremeValue = arr[i];
+            }
+        }
+    }
+
+    return extremeValue;
+}
+
+//120*188图像大小
+//每隔10个像素选取一列寻找最长白列，共是19列
+//0  5  10  15  20  25  30  35  40  45  50  55  60  65  70  75  80  85  90  95  100  105  110  115  120  125  130  135  140  145  150  155  160  165  170  175 180  185
+void find_longest_white_col(void)
+{
+    int16 temp1 = 0, temp2 = 0, temp3 = 0;
+
+    // 初始化数组
+    for (uint8_t i = 0; i < 38; i++)
+    {
+        every_longest_white_col[i] = SEARCH_IMAGE_H - 1;
+        every_longest_white_col_flag[i] = 0;
+    }
+
+    // 遍历每一列
+    for (uint8_t i = 0; i < 38; i++)
+    {
+        if (every_longest_white_col_flag[i] == 1) continue; // 如果已经处理过，则跳过
+
+        // 从底部向上遍历
+        for (uint8_t j = SEARCH_IMAGE_H - 1; j >= STOPROW; j--) {
+            temp1 = mt9v03x_image[j][i * 5]; //被比较点像素值
+            temp2 = mt9v03x_image[j - CONTRASTOFFSET][i * 5]; // 比较点像素值
+
+            //如果比较点位像素值大于白色最大值，直接进行下一循环
+            if (temp2 > white_max_point) {
+                continue;
+            }
+
+            //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+            if (temp2 < white_min_point) {
+                if(j == SEARCH_IMAGE_H - 1) {
+                    every_longest_white_col[i] = (uint8_t)j;
+                    every_longest_white_col_flag[i] = 1;
+                    break;
+                }
+                every_longest_white_col[i] = (uint8_t)(j - 2);
+                every_longest_white_col_flag[i] = 1;
+                break;
+            }
+
+            // 计算对比度
+            temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+            // 如果对比度超过阈值或到达停止行，则记录并退出循环
+            if (temp3 > CBH_Threshold || j == STOPROW) {
+                if(j == SEARCH_IMAGE_H - 1) {
+                    every_longest_white_col[i] = (uint8_t)j;
+                    every_longest_white_col_flag[i] = 1;
+                    break;
+                }
+                every_longest_white_col[i] = (uint8_t)(j - 2);
+                every_longest_white_col_flag[i] = 1;
+                break;
+            }
+        }
+    }
+
+    // 找到最长白色区域的列（这里假设是找最小值，即最上面的行）
+    longest_white_col[1] = findExtremeValue(every_longest_white_col, 38, 0); // 找到最长白列的值Y轴
+    for(uint8_t i = 0; i < 38; i ++) {                                                          //找到最长白列所在列
+        if(every_longest_white_col[i] == longest_white_col[1]) {
+            longest_white_col[0] = i * 5;//X轴
+            break;
+        }
+    }
+}
+
+
+void find_first_point(void)
+{
+    int16 temp1 = 0, temp2 = 0, temp3 = 0;                //存放比较点和被比较点像素值
+    L_first_point = 0;
+    R_first_point = SEARCH_IMAGE_W - 1;
+
+    for(uint8_t i = longest_white_col[0]; i >= CONTRASTOFFSET; i --)
+    {
+        temp1 = mt9v03x_image[SEARCH_IMAGE_H - 1][i];
+        temp2 = mt9v03x_image[SEARCH_IMAGE_H - 1][i - CONTRASTOFFSET];
+        temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);//起始点搜索细致不采取优化
+
+        if (temp3 > CBH_Threshold || i == STOPROW)
+        {
+            L_first_point = i - CONTRASTOFFSET;
+            break;
+        }
+
+    }
+    for(uint8_t j = longest_white_col[0]; j <= SEARCH_IMAGE_W - 1 - CONTRASTOFFSET; j ++)
+    {
+        temp1 = mt9v03x_image[SEARCH_IMAGE_H - 1][j];
+        temp2 = mt9v03x_image[SEARCH_IMAGE_H - 1][j + CONTRASTOFFSET];
+        temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);//起始点搜索细致不采取优化
+
+        if (temp3 > CBH_Threshold || j == SEARCH_IMAGE_W - 1 - STOPROW)
+        {
+            R_first_point = j + CONTRASTOFFSET;
+            break;
+        }
+    }
+    leftside[SEARCH_IMAGE_H - 1] = L_first_point;
+    rightside[SEARCH_IMAGE_H - 1] = R_first_point;
+
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：边界限制
+//  参数：void
+//  返回值：无
+//------------------------
+void Boundary_Limit()
+{
+    for(int i = SEARCH_IMAGE_H - 1; i > 0; i --)
+    {
+        leftside[i] = leftside[i] > 0 ? leftside[i] : 0;
+        rightside[i] = rightside[i] < MT9V03X_W ? rightside[i] : MT9V03X_W-1;
+
+        if(leftside[i] > rightside[i])
+        {
+            leftside[i] = 0;
+            rightside[i] = MT9V03X_W - 1;                                               //防止左边界大于右边界
+        }
+
+        Image_Flag = 1;
+    }
+}
+
+void search_boundary(void)
+{
+    int16 temp1 = 0,temp2 = 0, temp3 = 0;               //存放比较点和被比较点像素值以及两点差比和值
+    uint8_t stop_raw =  longest_white_col[1];//停止行
+    uint8_t start_raw =  SEARCH_IMAGE_H - 1;//从第最底行开始
+    uint8_t L_start =  L_first_point;//开始列
+    uint8_t R_start =  R_first_point;//开始列
+    uint8_t L_stop =  STOPROW;//停止行
+    uint8_t R_stop =  SEARCH_IMAGE_W - STOPROW - 1;//停止行
+    uint8_t search_flag;
+
+    for(uint8_t i = 119; i > 0; i --)//数据清零
+    {
+        leftside[i] = 0;
+        rightside[i] = MT9V03X_W - 1;
+    }
+
+    for(uint8_t i = start_raw; i > stop_raw; i --)
+    {
+        search_flag=2;
+        do
+        {
+            L_start = leftside[i] + SEARCHRANGE;          //从上一行边线开始搜线
+            if(search_flag == 1)
+            {
+                L_start = longest_white_col[0];          //未搜到线从最长白列开始
+            }
+             search_flag --;
+             for(uint8_t j = L_start; j >= L_stop; j --)
+             {
+                 temp1 = mt9v03x_image[i][j];
+                 temp2 = mt9v03x_image[i][j - CONTRASTOFFSET];
+
+                 //如果比较点位像素值大于白色最大值，直接进行下一循环
+                 if (temp2 > white_max_point)
+                 {
+                     continue;
+                 }
+
+                 //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+                 if (temp2 < white_min_point)
+                 {
+                     leftside[i] = j - CONTRASTOFFSET;
+                     break;
+                 }
+                 //差比和
+                 temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+                 // 如果对比度超过阈值或到达停止行，则记录并退出循环
+                 if (temp3 > CBH_Threshold || j == L_stop)
+                 {
+                     leftside[i] = j - CONTRASTOFFSET;//
+                     if(leftside[i] != L_stop)
+                     {                   //如果未丢线，则不进行第二次搜线
+                         break;
+                     }
+                 }
+             }
+        } while (search_flag);
+
+    }
+
+    for(uint8_t i = start_raw; i > stop_raw; i --)
+    {
+        search_flag=2;
+        do {
+            R_start = rightside[i] - SEARCHRANGE;
+            if(search_flag == 1)
+            {
+                R_start = longest_white_col[0];
+             }
+             search_flag --;
+             for(uint8_t j = R_start; j <= R_stop + STOPROW; j ++)
+             {
+                 temp1 = mt9v03x_image[i][j];
+                 temp2 = mt9v03x_image[i][j + CONTRASTOFFSET];
+
+                 //如果比较点位像素值大于白色最大值，直接进行下一循环
+                 if (temp2 > white_max_point)
+                 {
+                     continue;
+                 }
+
+                 //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
+                 if (temp2 < white_min_point)
+                 {
+                     rightside[i] = j + CONTRASTOFFSET;
+                     break;
+                 }
+                 //差比和
+                 temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
+
+                 // 如果对比度超过阈值或到达停止行，则记录并退出循环
+                 if (temp3 > CBH_Threshold || j == R_stop)
+                 {
+                     rightside[i] = j + CONTRASTOFFSET;//
+                     if(rightside[i] != R_stop)
+                     {                   //如果未丢线，则不进行第二次搜线
+                         break;
+                     }
+                 }
+             }
+        } while (search_flag);
+    }
+}
+
+void Width_Identify()
+{
+    uint8_t shortest_white = 0, longest_white = longest_white_col[1] + 5, i = 0;          //从最长白列往下搜索
+    uint8_t Min = 0,Max = 0;
+    double K = 0;
+    for(i = longest_white ; i < MT9V03X_H - 1; i ++)
+    {
+        if(leftside[i] == 0 || rightside[i] == MT9V03X_W - 1)break;     //搜索到左右有一边丢线则停止
+    }
+    shortest_white = i - 1 == longest_white - 1 ? MT9V03X_H : i - 1;                                         //获取最靠下的不丢线
+
+    Min = rightside[longest_white] - leftside[longest_white];
+    Max = rightside[shortest_white] - leftside[shortest_white];
+
+    K = (Max - Min) / ((shortest_white - longest_white + 1) * 1.0);
+    if(fabs((int8_t)(eulerAngle.pitch * 10) % 10) < 1 && fabs(eulerAngle.pitch) < 40)
+    {
+        ips200_show_uint(170, 120, Min, 3);                     //最上宽度
+        ips200_show_uint(170, 136, Max, 3);                    //最下宽度
+        ips200_show_uint(200, 120, longest_white, 3);
+        ips200_show_uint(200, 136, shortest_white, 3);                                                          //最上最下y轴
+
+        ips200_show_uint(230, 120, Max - Min, 3);
+        ips200_show_uint(230, 136, shortest_white - longest_white, 3);                                   //长宽差
+
+        ips200_show_float(230, 152, K, 2, 6);
+        ips200_show_float(170, 152, eulerAngle.pitch, 3, 2);                                                    //当前俯仰角
+    }
+
+}
+
+void CenterLine_Calculate()
+{
+//    static uint8_t Last_Center = 0,Last2_Center = 0;
+//    uint8_t Width = 0;
+    Boundary_Limit();
+    for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1]; i --)
+    {
+//        Width = (Standard_Width[i] - Min_Width) * (K_Pitch * eulerAngle.pitch + K_Zero) + Min_Width;  //俯仰角拟合
+//
+//        if(leftside[i] == 0 && rightside[i] != MT9V03X_W - 1)      //左丢线，右边不丢线，从右边线进行单边循迹
+//        {
+//            centerline[i] = (rightside[i] - Standard_Width[i] / 2) * 0.5 + Last_Center * 0.3 + Last2_Center * 0.2;
+//        }
+//        else
+//            if(leftside[i] != 0 && rightside[i] == MT9V03X_W - 1)      //右丢线，左不丢线
+//        {
+//            centerline[i] = (leftside[i] + Standard_Width[i] / 2) * 0.5 + Last_Center * 0.3 + Last2_Center * 0.2;
+//        }
+//        else //都不丢线就正常计算，都丢线就听天由命
+//        {
+            centerline[i] = (leftside[i] + rightside[i]) / 2;
+//        }
+//
+//Last2_Center = Last_Center;
+//        Last_Center = centerline[i];
+    }
+    for(uint8_t i = longest_white_col[1] - 1; i > 0; i --)
+    {
+        centerline[i] = mid_line;
+    }
+}
+
+void Bias_Stable(uint8_t* Bias_Up, uint8_t* Bias_Down)
+{
+    int8_t Pitch = (int8_t)eulerAngle.pitch;      //获取俯仰角整数
+    int8_t Temp_Up=*Bias_Up,Temp_Down=*Bias_Down,Delta=*Bias_Down - *Bias_Up;
+
+    Temp_Up += Pitch > -50 && Pitch <50 ? 1.4*Pitch : 0;
+    Temp_Down += Pitch > -50 && Pitch <50 ? 1.4*Pitch : 0;
+
+    Temp_Up = Temp_Up < longest_white_col[1] ? longest_white_col[1] : Temp_Up;
+    Temp_Down = Temp_Down > Bias_Max ? Bias_Max : Temp_Down;
+    Temp_Up = Temp_Down >= Bias_Max ? Bias_Max - Delta : Temp_Up;
+    Temp_Down = Temp_Up <= longest_white_col[1] ? longest_white_col[1] + Delta : Temp_Down;
+
+    *Bias_Up = Temp_Up;
+    *Bias_Down = Temp_Down;
+
+//    ips200_draw_line(132, *Bias_Up, 319, *Bias_Up, RGB565_PURPLE);
+//    ips200_draw_line(132, *Bias_Down, 319, *Bias_Down, RGB565_YELLOW);
+}
+
+void offset_process(void)
+{
+    int16_t i;
+    int16 Temp = 0;
+    static int16_t Offset_Last = 0;
+    float offset_sum = 0;
+    float weight_sum = 0;
+
+    int16_t offset_si;        //计算偏差值的起始行i值
+    int16_t offset_ei;        //计算偏差值的终止行i值，注意i从大到小为从下到上
+
+    offset_si = Bias_Down;
+    offset_ei = longest_white_col[1] < offset_si ? longest_white_col[1] : offset_si - 1 ;       //最长白列的最上面的点,保证终止行大于
+
+    offset_point_coefficient = offset_point_coefficient > 1 ? 1 : offset_point_coefficient;
+
+    Sight_point=offset_si - (offset_si - longest_white_col[1]) * offset_point_coefficient;      //计算当前预瞄点
+                                                                                                //维持预瞄点稳定
+
+//    ips200_draw_line(132, Sight_point, 319, Sight_point, RGB565_PINK);
+
+    for(i = offset_si; i > offset_ei; i -= 1)
+    {
+        offset_sum += (float)(centerline[i] - mid_line) * (1 - abs(i - Sight_point)/(offset_si + 1 - Sight_point));
+        weight_sum += 1;
+    }
+
+    Temp = (int16)(offset_sum/weight_sum);
+
+    Offset = Temp * 0.8 + Offset_Last * 0.2;
+    Offset_Last = Offset;                                               //误差一阶互补滤波
+}
+
+void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
+{
+    static int32_t Temp_Last = 0;
+    uint8_t Bias_Dis = 0;
+    int32_t Temp = 0;
+
+    Bias_Dis = Bias_Down - Bias_Up;
+
+    for(uint8_t i = MT9V03X_H / 2; i > 5; i --)
+    {
+        if(i < longest_white_col[1])break;                  //超过最长白列，直接退出
+        if(abs(centerline[i - 5] - centerline[i]) > 10
+                && abs(centerline[i - 3] - centerline[i + 2]) > 10
+                && abs(centerline[i - 1] - centerline[i + 4]) > 10)
+        {
+//            ips200_draw_line(132, i, 319, i, RGB565_PINK);
+            Bias_Up = Bias_Up > i ? Bias_Up : i;
+            Bias_Down = Bias_Up + Bias_Dis;                 //中线跳变，更改前瞻距离
+            break;
+        }
+    }
+
+    Bias_Up = Bias_Up < longest_white_col[1] ? longest_white_col[1] : Bias_Up;
+    Bias_Down = Bias_Up + Bias_Dis > MT9V03X_H - 1 ? MT9V03X_H - 1 : Bias_Up + Bias_Dis;    //限制不超过最长白列和赛道最下面
+
+    Bias_Stable(&Bias_Up, &Bias_Down);
+    for(uint8_t i = Bias_Up; i < Bias_Down; i++)
+    {
+        Temp += centerline[i] - mid_line;
+    }
+    Temp = Temp * 0.8 + Temp_Last * 0.2;
+    Temp_Last = Temp;                                               //误差一阶互补滤波
+
+    Bias = Temp / (Bias_Down - Bias_Up + 1);
+
+}
+
+//拐点
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找左上；左下；右上；右下四个拐点
+//  参数：uint8_t start_point（扫描起始行）；uint8_t end_point（扫描截止行）
+//  返回值：无
+//------------------------
+void find_rightdown_point(int start_point, int end_point)
+{
+    int j;
+    for (j = start_point; j > end_point; j--)
+    {
+        //找右边突变(下拐点)
+        if (rightside[j + 2] - rightside[j + 1] <= 1.5 * (rightside[j + 1] - rightside[j])
+                && (rightside[j - 2] - rightside[j]) >= 6 * ((rightside[j + 2] - rightside[j]))
+                && (rightside[j + 2] - rightside[j + 1]) < 3
+                && (rightside[j + 1] - rightside[j + 1]) < 3
+                && (rightside[j - 2] - rightside[j]) >= 6)//此三点找到，[j-1]应该为未扫到线
+        {
+            right_turn_down[0] = (uint8_t)j ;//用一维数组两个值来记录拐点坐标，为y=j，x=rightline[j]
+            right_turn_down[1] = rightside[j];
+            rightdown_point_flag = 1;
+            break;
+        }
+        else
+        {
+            rightdown_point_flag = 0;
+        }
+    }
+}
+    //找左下拐点函数
+void find_leftdown_point(int start_point, int end_point)
+{
+    int j;
+    //找十字左下拐点
+        for (j = start_point; j >end_point; j--)
+        {
+            //找左边突变(下拐点)
+            if (leftside[j + 1] - leftside[j + 2] <=  1.5 * abs(leftside[j ] - leftside[j + 1])
+                    && leftside[j] - leftside[j - 2] >= 6 * (leftside[j] - leftside[j + 2])
+                    && (leftside[j + 1] - leftside[j + 2]) < 3
+                    && (leftside[j] - leftside[j + 1]) < 3
+                    && (leftside[j] - leftside[j - 2]) >= 6)
+            {
+                left_turn_down[0] = (uint8_t)j;//同上
+                left_turn_down[1] = leftside[j];
+                leftdown_point_flag = 1;
+                break;
+            }
+            else
+            {
+                leftdown_point_flag = 0;
+            }
+        }
+}
+//找左上拐点函数
+void find_leftup_point(int start_point, int end_point)
+{
+    int j;
+        for (j = start_point; j<= end_point; j++)
+        {
+            //左上拐点
+            if ((leftside[j] - leftside[j +1]) > 6 && leftside[j-1] - leftside[j] <= 3
+                    && leftside[j-1] - leftside[j] >= 0 && leftside[j-2] - leftside[j-1] <= 3
+                    && leftside[j-2] - leftside[j-1] >= 0)
+            {
+                left_turn_up[0] = (uint8_t)j;
+                left_turn_up[1] = leftside[j];
+                leftup_point_flag = 1;
+                break;
+            }
+            else
+            {
+                leftup_point_flag = 0;
+            }
+        }
+}
+//找右上拐点
+void find_rightup_point(int start_point, int end_point)
+{
+    int j;
+        for (j = start_point; j <= end_point; j++)
+        {
+            //右上拐点
+            if (rightside[j+1] - rightside[j] > 6 && rightside[j] - rightside[j - 1] <= 3
+                    && rightside[j] - rightside[j - 1] >= 0 && rightside[j -1] - rightside[j-2] <= 3
+                    && rightside[j -1] - rightside[j-2] >= 0)
+            {
+                right_turn_up[0] = (uint8_t)j;
+                right_turn_up[1] = rightside[j];
+                rightup_point_flag = 1;
+                break;
+            }
+            else
+            {
+                rightup_point_flag = 0;
+            }
+        }
+}
+
+
+//拐点函数封装
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找左上；左下；右上；右下四个拐点
+//  参数：uint8_t start_point（扫描起始行）；uint8_t end_point（扫描截止行）
+//  返回值：无
+//------------------------
+void find_inflection_point(void)
+{
+    find_rightdown_point(110, 40);
+    find_leftdown_point(110, 40);
+    find_leftup_point(10,60);
+    find_rightup_point(10, 60);
+}
+
+//跳变点函数
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：寻找跳变点
+//  参数：uint8_t start_point（扫描起始行）；uint8_t end_point（扫描截止行）
+//  返回值：跳变点数量
+//------------------------
+uint8_t find_jump_point(uint8_t start_point,uint8_t end_point)
+{
+    uint8_t Left_Jump_Cnt = 0, Right_Jump_Cnt = 0;
+
+    for(uint8_t i = start_point; i > end_point; i--)
+    {
+        if(abs(leftside[i] - leftside[i-1]) > 5)Left_Jump_Cnt ++;
+        else if(abs(rightside[i] - rightside[i - 1]) > 5) Right_Jump_Cnt ++;            //统计左右跳变点
+    }
+
+    return Left_Jump_Cnt + Right_Jump_Cnt;
+}
+
+//-------------------------------------------------------------------------------------------------------------------
+//  函数功能：计算左右丢线数
+//  参数：无
+//  返回值：无
+//------------------------
+void lost_line(void)
+{
+    lost_leftline=0;
+    lost_rightline=0;
+    for (uint8_t i = 5; i <= SEARCH_IMAGE_H - 1; i ++)
+    {
+        if(leftside[i] == 0)
+        {
+            lost_leftline ++;
+        }
+        if(rightside[i] == MT9V03X_W - 1)
+        {
+            lost_rightline ++;
+        }
+    }
+}
+
+boolean Change_Exposure(uint16_t Exp_Time)
+{
+    static uint16_t Exp_Last = 0;
+
+    Exp_Time = Exp_Time > 1000 ? 1000 : Exp_Time;           //限制曝光时间
+    if(Exp_Time == Exp_Last)return 0;                       //若没变化直接退出
+
+    mt9v03x_set_exposure_time(Exp_Time);                    //设置曝光时间
+    Exp_Last = Exp_Time;                                    //更新上次曝光值
+    return 1;
+}

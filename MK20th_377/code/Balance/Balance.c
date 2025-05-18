@@ -212,7 +212,7 @@ float Bal_Pitch(float Target_Pitch)
     float Err = Target_Pitch - eulerAngle.pitch, OutPut = 0;
     static float Last_Err = 0;
 
-    Err /= 1000;
+    Err /= 10;
     OutPut = s_Kp1 * Err + s_Kd1 * (Err - Last_Err);
     Last_Err = Err;
 
@@ -333,7 +333,7 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
     {
         if(Time % 10 == 0)                      //十分频，速度10ms周期
         {
-            MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
+//            MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             Target_Delta = Bal_Turn(Bias);                  //转向差速
             if(singleflag)Bal_Roll(&LY,&RY);                              //翻滚角控制
         }

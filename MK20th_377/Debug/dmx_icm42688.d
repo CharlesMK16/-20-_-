@@ -302,10 +302,18 @@ dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fli
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

@@ -304,10 +304,18 @@ Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\FOC\Fliter.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Grey.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\image_Main.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Basic.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Main.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Elements.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Image\Image_Adding.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Menu\MKMenu.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

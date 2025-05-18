@@ -12,7 +12,7 @@
 #define Pole_Pairs      7
 #define Sqrt3           1.73205
 #define t               0.0001f
-#define t_reciprocal    10000
+#define t_reciprocal    1000
 
 #define Zero_Angle_L 303.96
 #define Zero_Angle_R 160.54

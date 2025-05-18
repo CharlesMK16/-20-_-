@@ -78,14 +78,14 @@ float MT6701_Get_Velocity(uint16 dt_reciprocal,uint8_t Dir)//¾ÉµÄ£¬±ð¼¸°ÑÔÚÕâÀï¸
     static float Last_SAngle_L=0,Last_SAngle_R=0,Now_SAngle_L=0,Now_SAngle_R=0;
     static float Last_Velocity_L=0,Last_Velocity_R=0;
     float Velocity=0;
-    static KFP EncoderL={0,0,0,0,0.001,0.04},EncoderR={0,0,0,0,0.001,0.04};
+//    static KFP EncoderL={0,0,0,0,0.001,0.04},EncoderR={0,0,0,0,0.001,0.04};
     if(!Dir)
     {
         MT6701_Get_Sum_Angle(&Now_SAngle_L,Dir);
         Velocity=(Now_SAngle_L-Last_SAngle_L)*dt_reciprocal;
         Last_SAngle_L=Now_SAngle_L;
-        //LowPassFliter(20,&Velocity,Last_Velocity_L);
-        Velocity = kalmanFilter(&EncoderL,Velocity);
+//        LowPassFliter(20,&Velocity,Last_Velocity_L);
+//        Velocity = kalmanFilter(&EncoderL,Velocity);
         Last_Velocity_L=Velocity;
     }
     else
@@ -93,8 +93,8 @@ float MT6701_Get_Velocity(uint16 dt_reciprocal,uint8_t Dir)//¾ÉµÄ£¬±ð¼¸°ÑÔÚÕâÀï¸
         MT6701_Get_Sum_Angle(&Now_SAngle_R,Dir);
         Velocity=(Now_SAngle_R-Last_SAngle_R)*dt_reciprocal;
         Last_SAngle_R=Now_SAngle_R;
-//        LowPassFliter(0,&Velocity,Last_Velocity_R);
-        Velocity = kalmanFilter(&EncoderR,Velocity);
+//        LowPassFliter(20,&Velocity,Last_Velocity_R);
+//        Velocity = kalmanFilter(&EncoderR,Velocity);
         Last_Velocity_R=Velocity;
     }
 
@@ -106,7 +106,7 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
     static float Last_Velocity_L=0,Last_Velocity_R=0;
     static float Last_Angle_L = 0, Last_Angle_R = 0;
     float Velocity = 0;
-    static KFP EncoderL={0,0,0,0,0.001,0.12},EncoderR={0,0,0,0,0.001,0.12};
+//    static KFP EncoderL={0,0,0,0,0.001,0.12},EncoderR={0,0,0,0,0.001,0.12};
 
     while(Now_Angle >= 360)Now_Angle -= 360;
     while(Now_Angle < 0)Now_Angle += 360;
@@ -117,8 +117,8 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else if((Now_Angle - Last_Angle_L) < -180)Velocity = (Now_Angle - Last_Angle_L + 360) * dt_reciprocal;
         else Velocity = (Now_Angle - Last_Angle_L) * dt_reciprocal;  //¼ÆËãËÙ¶È
         Last_Angle_L = Now_Angle;
-
-        Velocity = kalmanFilter(&EncoderL,Velocity);
+        LowPassFliter(99,&Velocity,Last_Velocity_L);
+//        Velocity = kalmanFilter(&EncoderL,Velocity);
         Last_Velocity_L=Velocity;
 
         return Velocity;
@@ -129,8 +129,8 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else if((Now_Angle - Last_Angle_R) < -180)Velocity = (Now_Angle - Last_Angle_R + 360) * dt_reciprocal;
         else Velocity = (Now_Angle - Last_Angle_R) * dt_reciprocal;  //¼ÆËãËÙ¶È
         Last_Angle_R = Now_Angle;
-
-        Velocity = kalmanFilter(&EncoderR,Velocity);
+        LowPassFliter(99,&Velocity,Last_Velocity_R);
+//        Velocity = kalmanFilter(&EncoderR,Velocity);
         Last_Velocity_R=Velocity;
 
         return Velocity;

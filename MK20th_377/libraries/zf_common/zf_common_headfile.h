@@ -116,7 +116,7 @@
 //=====================================================”√ªß≤„======================================================
 #include "AttitudeSolve.h"
 #include "Balance.h"
-#include "image_Grey.h"
+#include "image_Main.h"
 #include "MKMenu.h"
 #include "PurpleMood.h"
 #include "Vofa.h"
