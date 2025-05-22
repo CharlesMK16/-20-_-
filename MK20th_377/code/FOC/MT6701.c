@@ -23,7 +23,7 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
         Count = 0;
         Angle_Temp = (Temp>>10) % 16383;                    //防止奇怪值
         if(!Dir)*Angle = 360 - Angle_Temp * 360 / 16383.0;//14bit;
-        else *Angle = (Temp>>10)*360/16383.0;               //转一下就卡住就看这个，编码器的增长方向
+        else *Angle = Angle_Temp * 360 / 16383.0;               //转一下就卡住就看这个，编码器的增长方向
     }
     else
     {
@@ -106,7 +106,7 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
     static float Last_Velocity_L=0,Last_Velocity_R=0;
     static float Last_Angle_L = 0, Last_Angle_R = 0;
     float Velocity = 0;
-//    static KFP EncoderL={0,0,0,0,0.001,0.12},EncoderR={0,0,0,0,0.001,0.12};
+    static KFP EncoderL={0,0,0,0,0.001,0.12},EncoderR={0,0,0,0,0.001,0.12};
 
     while(Now_Angle >= 360)Now_Angle -= 360;
     while(Now_Angle < 0)Now_Angle += 360;
@@ -117,8 +117,8 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else if((Now_Angle - Last_Angle_L) < -180)Velocity = (Now_Angle - Last_Angle_L + 360) * dt_reciprocal;
         else Velocity = (Now_Angle - Last_Angle_L) * dt_reciprocal;  //计算速度
         Last_Angle_L = Now_Angle;
-        LowPassFliter(99,&Velocity,Last_Velocity_L);
-//        Velocity = kalmanFilter(&EncoderL,Velocity);
+
+        Velocity = kalmanFilter(&EncoderL,Velocity);
         Last_Velocity_L=Velocity;
 
         return Velocity;
@@ -129,8 +129,8 @@ float MT6701_Get_Vel(float Now_Angle,uint16_t dt_reciprocal,uint8_t Dir)
         else if((Now_Angle - Last_Angle_R) < -180)Velocity = (Now_Angle - Last_Angle_R + 360) * dt_reciprocal;
         else Velocity = (Now_Angle - Last_Angle_R) * dt_reciprocal;  //计算速度
         Last_Angle_R = Now_Angle;
-        LowPassFliter(99,&Velocity,Last_Velocity_R);
-//        Velocity = kalmanFilter(&EncoderR,Velocity);
+
+        Velocity = kalmanFilter(&EncoderR,Velocity);
         Last_Velocity_R=Velocity;
 
         return Velocity;

@@ -1,11 +1,10 @@
 #include "Fliter.h"
 
-void LowPassFliter(uint8 Alpha,float* Data,float Last_Data)
+void LowPassFliter(uint16_t Alpha,float* Data,float Last_Data)
 {
-//    if(fabs(*Data-Last_Data)>0.2*fabs(Last_Data)) Alpha = 98;//特别大尖峰
-//    else if(fabs(*Data-Last_Data)>0.4*fabs(Last_Data))Alpha = 100;
+    float Now_Data = *Data;
 
-    *Data=(Alpha*Last_Data+(100-Alpha)*(*Data))/100;
+    *Data=((10000 - Alpha) * Last_Data + Alpha * Now_Data)/10000;
 }
 
 float DualLowPassFliter(uint8_t Alpha, float Data)
@@ -20,6 +19,83 @@ float DualLowPassFliter(uint8_t Alpha, float Data)
     Now_Data = Next_Data;
 
     return Data;
+}
+
+//移动含权重平均滤波器
+float CenterWeightedAvgFilter(float Data, uint8_t Dir, uint8_t window_size)
+{
+    #define MAX_WINDOW_SIZE 25
+
+    static float buffer_L[MAX_WINDOW_SIZE] = {0};
+    static float buffer_R[MAX_WINDOW_SIZE] = {0};
+    static uint8_t index_L = 0, index_R = 0;
+    static uint8_t initialized_L = 0;
+    static uint8_t initialized_R = 0;
+
+    float sum = 0.0f;
+    float weight_sum = 0.0f;
+    float* buffer = Dir ? buffer_R : buffer_L;
+    uint8_t* index = Dir ? &index_R : &index_L;
+    uint8_t* initialized = Dir ? &initialized_R : &initialized_L;
+
+    if(window_size % 2 == 0) window_size++;
+    if(window_size > MAX_WINDOW_SIZE) window_size = MAX_WINDOW_SIZE;
+    if(window_size < 3) window_size = 3;
+
+    if(*initialized == 0)
+    {
+        for(uint8_t i = 0; i < window_size; i++) {
+            buffer[i] = Data;
+        }
+        *initialized = 1;
+        *index = 0;
+    }
+
+    buffer[*index] = Data;
+    *index = (*index + 1) % window_size;
+
+    uint8_t latest = (*index + window_size - 1) % window_size;  // 最新数据索引
+
+    for(uint8_t i = 0; i < window_size; i++)
+    {
+        // 计算距离最新数据位置的时间差
+        uint8_t diff = (latest + window_size - i) % window_size;
+        float weight = (float)(window_size - diff); // 距离越近权重越大，越远越小
+
+        sum += buffer[i] * weight;
+        weight_sum += weight;
+    }
+
+    return sum / weight_sum;
+}
+
+void IIR2_Init(IIR2_Filter_t* filter)
+{
+    // 这里示例系数是 Fs=1kHz，Fc=50Hz 的设计结果
+    filter->a1 = -1.5610180758007182f;
+    filter->a2 = 0.6413515380575631f;
+    filter->b0 = 0.020083365564211235f;
+    filter->b1 = 0.04016673112842247f;
+    filter->b2 = 0.020083365564211235f;
+
+    filter->x1 = 0.0f;
+    filter->x2 = 0.0f;
+    filter->y1 = 0.0f;
+    filter->y2 = 0.0f;
+}
+
+float IIR2_Filter_Calc(IIR2_Filter_t* filter, float input)
+{
+    float output = filter->b0 * input + filter->b1 * filter->x1 + filter->b2 * filter->x2
+                   - filter->a1 * filter->y1 - filter->a2 * filter->y2;
+
+    filter->x2 = filter->x1;
+    filter->x1 = input;
+
+    filter->y2 = filter->y1;
+    filter->y1 = output;
+
+    return output;
 }
 /*----------------------------------------------------------
  * 函数名称：HighPassFliter
@@ -80,3 +156,36 @@ float kalmanFilter(KFP *kfp,float input)
      kfp->LastP = (1-kfp->Kg) * kfp->Now_P;
      return kfp->out;
  }
+
+
+// 高斯权重，中心最大，和为1。可根据需求调整
+static const float gaussian_weights[GAUSSIAN_WINDOW_SIZE] = {
+    0.06136f,
+    0.24477f,
+    0.38774f,
+    0.24477f,
+    0.06136f
+};
+/**
+ * @brief 高斯滤波
+ * @param input 新输入数据
+ * @param buffer 用来缓存历史数据的数组，必须长度为GAUSSIAN_WINDOW_SIZE
+ * @param index  当前buffer的索引指针，调用时传地址，函数更新该索引
+ * @return 滤波后的数据
+ */
+float GaussianFilter(float input, float buffer[], uint8_t* index)
+{
+    buffer[*index] = input;
+    (*index)++;
+    if (*index >= GAUSSIAN_WINDOW_SIZE) *index = 0;
+
+    float output = 0.0f;
+    for (uint8_t i = 0; i < GAUSSIAN_WINDOW_SIZE; i++)
+    {
+        int idx = *index + i;
+        if (idx >= GAUSSIAN_WINDOW_SIZE) idx -= GAUSSIAN_WINDOW_SIZE;
+        output += buffer[idx] * gaussian_weights[i];
+    }
+
+    return output;
+}

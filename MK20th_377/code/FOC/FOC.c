@@ -293,11 +293,13 @@ void Torque_Turn(float Uq,uint8_t Dir)
         if(!Dir)
         {
             EAngle_L = Get_EAngle(Dir);
+//            ips200_show_float(0,223,EAngle_L,3,2);
             SPWM_DriveMos(Uq,0,EAngle_L,Dir);
         }
         else
         {
             EAngle_R = Get_EAngle(Dir);
+//            ips200_show_float(80,223,EAngle_R,3,2);
             SPWM_DriveMos(Uq,0,EAngle_R,Dir);
         }
 

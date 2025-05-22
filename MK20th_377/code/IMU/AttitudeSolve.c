@@ -13,9 +13,8 @@ gyro_param_t GyroOffset;
 
 bool GyroOffset_init = 0;
 
-#define omega  5.2  // 初始截止频率
-float param_Kp = 1.414 * omega;   // 加速度计的收敛速率比例增益0.17  20
-float param_Ki = omega * omega;   //陀螺仪收敛速率的积分增益0.004  0.04
+float param_Kp = 10;   // 加速度计的收敛速率比例增益0.17
+float param_Ki = 0.6;   //陀螺仪收敛速率的积分增益0.004
 
 void gyroOffset_init(void)      /////////陀螺仪零飘初始化
 {
@@ -50,21 +49,23 @@ void gyroOffset_init(void)      /////////陀螺仪零飘初始化
 }
 
 
-#define alpha           0.4
+#define alpha           0.4f
+
 //转化为实际物理值
 void ICM_getValues()
 {
     //一阶低通滤波，单位g/s
-    icm_data.acc_x = (((float) icm42688_acc_x) * alpha) / 1000 + icm_data.acc_x * (1 - alpha);
-    icm_data.acc_y = (((float) icm42688_acc_y) * alpha) / 1000 + icm_data.acc_y * (1 - alpha);
-    icm_data.acc_z = (((float) icm42688_acc_z) * alpha) / 1000 + icm_data.acc_z * (1 - alpha);
+    icm_data.acc_x = (((float) icm42688_acc_x) * alpha) * 8 / 4096 + icm_data.acc_x * (1 - alpha);
+    icm_data.acc_y = (((float) icm42688_acc_y) * alpha) * 8 / 4096 + icm_data.acc_y * (1 - alpha);
+    icm_data.acc_z = (((float) icm42688_acc_z) * alpha) * 8 / 4096 + icm_data.acc_z * (1 - alpha);
 
 
     //陀螺仪角度转弧度
-    icm_data.gyro_x = ((float) icm42688_gyro_x - GyroOffset.Xdata) * M_PI / 180;
-    icm_data.gyro_y = ((float) icm42688_gyro_y - GyroOffset.Ydata) * M_PI / 180;
-    icm_data.gyro_z = ((float) icm42688_gyro_z - GyroOffset.Zdata) * M_PI / 180;
+    icm_data.gyro_x = ((float) icm42688_gyro_x - GyroOffset.Xdata) * M_PI / 180 / 16.4f;
+    icm_data.gyro_y = ((float) icm42688_gyro_y - GyroOffset.Ydata) * M_PI / 180 / 16.4f;
+    icm_data.gyro_z = ((float) icm42688_gyro_z - GyroOffset.Zdata) * M_PI / 180 / 16.4f;
 }
+
 
 //互补滤波
 void ICM_AHRSupdate(float gx, float gy, float gz, float ax, float ay, float az)
@@ -150,15 +151,15 @@ void ICM_getEulerianAngles(void)
     Get_Gyro_ICM42688();
 
     ICM_getValues();
-    ICM_AHRSupdate(icm_data.gyro_x, icm_data.gyro_y, icm_data.gyro_z, icm_data.acc_x, icm_data.acc_y, icm_data.acc_z);
+    ICM_AHRSupdate(icm_data.gyro_y, icm_data.gyro_x, icm_data.gyro_z, icm_data.acc_y, icm_data.acc_x, icm_data.acc_z);
     float q0 = Q_info.q0;
     float q1 = Q_info.q1;
     float q2 = Q_info.q2;
     float q3 = Q_info.q3;
 
     //四元数计算欧拉角
-    eulerAngle.roll = -arcsin_lookup(-2 * q1 * q3 + 2 * q0 * q2) * 180 / M_PI; // pitch
-    eulerAngle.pitch = fast_atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2 * q2 + 1) * 180 / M_PI; // roll
+    eulerAngle.pitch = -arcsin_lookup(-2 * q1 * q3 + 2 * q0 * q2) * 180 / M_PI; // pitch
+    eulerAngle.roll = fast_atan2(2 * q2 * q3 + 2 * q0 * q1, -2 * q1 * q1 - 2 * q2 * q2 + 1) * 180 / M_PI; // roll
     eulerAngle.yaw = fast_atan2(2 * q1 * q2 + 2 * q0 * q3, -2 * q2 * q2 - 2 * q3 * q3 + 1) * 180 / M_PI; // yaw
 
     /*姿态限制*/
@@ -168,6 +169,7 @@ void ICM_getEulerianAngles(void)
         if (eulerAngle.pitch < 0) eulerAngle.pitch = -(180 + eulerAngle.pitch);
     }
 
+    eulerAngle.yaw*=18;     //未解之谜
     while (eulerAngle.yaw > 360) eulerAngle.yaw -= 360;
     while (eulerAngle.yaw < 0) eulerAngle.yaw += 360;
 }

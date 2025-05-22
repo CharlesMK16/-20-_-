@@ -70,9 +70,8 @@ void core1_main(void)
             ips200_show_float(0,232,eulerAngle.pitch,3,5);
             ips200_show_float(80,232,eulerAngle.yaw,3,5);
             ips200_show_float(160,232,eulerAngle.roll,3,5);
-//           ips200_show_float(0,232,icm_data.gyro_x,4,2);
-//            ips200_show_float(80,232,icm_data.gyro_y,4,2);
-//            ips200_show_float(160,232,icm_data.gyro_z,4,2);
+//           ips200_show_float(0,232,Motor_Speed_L,4,2);
+//            ips200_show_float(80,232,Motor_Speed_R,4,2);
             ips200_set_font(IPS200_8X16_FONT);
 
             ips200_show_int(132,120,Bias, 3);
@@ -85,7 +84,8 @@ void core1_main(void)
                 ips200_draw_point(leftside[i]+Show_X, i+Show_Y, RGB565_GREEN);//显示起点 显示左边线
                 ips200_draw_point(rightside[i]+Show_X, i+Show_Y, RGB565_BLUE);//显示起点 显示右边线
             }
-            vofa_Send_4(0,Motor_Speed_L , Motor_Speed_R, Bat_Voltage, 0);
+//            vofa_Send_4(0,Now_Angle_L , Now_Angle_R, Motor_Speed_L, Motor_Speed_R);
+//            vofa_Send_4(0, eulerAngle.pitch, eulerAngle.roll, eulerAngle.yaw, 0);
         }
         MKMenu();
 //         //此处编写需要循环执行的代码

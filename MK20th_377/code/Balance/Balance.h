@@ -8,7 +8,7 @@
 
 #define X_Init      L0/2
 #define Y_Init      40
-#define Balance_Angle   90
+#define Balance_Angle   91.4
 
 #define Max_Jump_Times  5
 #define Round_Times     2

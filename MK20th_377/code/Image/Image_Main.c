@@ -11,7 +11,7 @@ uint8_t crossflag = 0;
 uint8_t blockflag = 0;
 uint8_t ramp_flag = 0;
 uint8_t zebra_flag = 0;
-uint8_t Lsingleflag = 0,Rsingleflag = 0,singleflag = 0;
+uint8_t singleflag = 0;
 
 float Jump_Dis = 0;
 
@@ -25,10 +25,10 @@ void imageGrey_process(void)
     lost_line();                          //丢线计算
 
 //    decide_straight_line();               //直道判断
-    zebra_line_recognize(60, 55, 20);          //斑马线判断
-    block_recognize();                    //横断判断
+//    zebra_line_recognize(60, 55, 20);          //斑马线判断
+//    block_recognize();                    //横断判断
     ring_recognize();                     //圆环判断
-    cross_recognize();                    //十字判断
+//    cross_recognize();                    //十字判断
 //    single_bridge_recognize();            //单边桥判断
 
     adding_line_process();                //补线处理

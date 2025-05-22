@@ -26,6 +26,7 @@ void adding_line(uint8_t element_type)
 {
     uint16_t z, y;
     uint16_t i = 0;
+    uint8_t Stop_Point = 0;
     switch(element_type)
     {
         case normal_cross:
@@ -91,20 +92,49 @@ void adding_line(uint8_t element_type)
             switch(right_ring)
             {
                 case 1:
-                    K_rightside= (float)-(rightside[MT9V03X_H - 1] - right_turn_down[1]) /  (MT9V03X_H - 1 - right_turn_down[0]);
-                    for(uint8_t i = right_turn_down[0] ; i > longest_white_col[1] ; i --)
+                    if(rightdown_point_flag)             //左下有拐点就是拐点和下方斜率补线
                     {
-                        if(rightside[i] == MT9V03X_W - 1)
-                            rightside[i] = rightside[i] - K_rightside * (i - MT9V03X_H);
+                        for(uint8_t i = right_turn_down[0] - 5; i > longest_white_col[1] && i > 5; i -= 5)
+                        {
+                            Stop_Point = (rightside[i] <= rightside[Stop_Point] || !Stop_Point) ? i : Stop_Point;  //计算补线截止点
+                        }
+                        if(rightside[right_turn_down[0] + 10] != MT9V03X_W - 1)           //拐点下面十个点且不丢线
+                            K_rightside = (float) - (rightside[right_turn_down[0] + 10] - right_turn_down[1]) / 10;
+                        else                                                //拐点下十个点有丢线，说明非常靠边，直接算角落到拐点的斜率
+                            K_rightside = (float) - (rightside[MT9V03X_H - 1] - right_turn_down[1]) / (MT9V03X_H - 1 - right_turn_down[0]);
+
+                        if(Stop_Point == 0)Stop_Point = longest_white_col[1];                       //没有找到截至点就补到最长白列
+                        for(uint8_t i = right_turn_down[0] ; i > Stop_Point ; i --)
+                        {
+                            rightside[i] = right_turn_down[1] - K_rightside * (i - right_turn_down[0]); //补线
+                        }
                     }
+                    else                                //右下无拐点就是右下边界和圆环外切点补线
+                    {
+                        for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1] && i > 5; i -= 5)
+                        {
+                            Stop_Point = (rightside[i] <= rightside[Stop_Point] || !Stop_Point) ? i : Stop_Point;  //计算补线截止点
+                        }
+                        K_rightside = (float) - (rightside[MT9V03X_H - 1] - rightside[Stop_Point]) / (MT9V03X_H - 1 - Stop_Point);
+
+                        for(uint8_t i = MT9V03X_H - 1; i > Stop_Point ; i --)
+                        {
+                            rightside[i] = rightside[MT9V03X_H - 1] - K_rightside * (i - MT9V03X_H + 1);//补线
+                        }
+                    }
+//                    ips200_draw_line(132, Stop_Point, 239, Stop_Point, RGB565_PINK);
                     break;
                 case 2:
-                    K_leftside=(float)-(leftside[95]-right_turn_up[1])/(95-right_turn_up[0]);//  X/Y
-                    for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                    K_leftside=(float)-(leftside[MT9V03X_H - 1] - right_turn_up[1])/(MT9V03X_H - 1 - right_turn_up[0]);//  X/Y
+                    for(int i = MT9V03X_H - 1; i>=longest_white_col[1]; i--)//补左边界
                     {
                         uint8_t z;
-                        z = (int)(leftside[95]-K_leftside*(i-95));
-                        leftside[i]=z;
+                        if(rightup_point_flag)
+                        {
+                            z = (int)(leftside[MT9V03X_H - 1]-K_leftside*(i- MT9V03X_H + 1));
+                            leftside[i]=z;
+                        }
+                        else leftside[i] = rightside[i] - Standard_Width[i];
                     }
                     break;
             }
@@ -113,20 +143,49 @@ void adding_line(uint8_t element_type)
             switch(left_ring)
             {
                 case 1:
-                    K_leftside= (float)-(leftside[MT9V03X_H - 1] - left_turn_down[1]) /  (MT9V03X_H - 1 - left_turn_down[0]);
-                    for(uint8_t i = left_turn_down[0] ; i > longest_white_col[1] ; i --)
+                    if(leftdown_point_flag)             //左下有拐点就是拐点和下方斜率补线
                     {
-                        if(leftside[i] == 0)
-                            leftside[i] = leftside[i] - K_leftside * (i - MT9V03X_H);
+                        for(uint8_t i = left_turn_down[0] - 5; i > longest_white_col[1] && i > 5; i -= 5)
+                        {
+                            Stop_Point = (leftside[i] >= leftside[Stop_Point] || !Stop_Point) ? i : Stop_Point;  //计算补线截止点
+                        }
+                        if(leftside[left_turn_down[0] + 10] != 0)           //拐点下面十个点且不丢线
+                            K_leftside = (float) - (leftside[left_turn_down[0] + 10] - left_turn_down[1]) / 10;
+                        else                                                //拐点下十个点有丢线，说明非常靠边，直接算角落到拐点的斜率
+                            K_leftside = (float) - (leftside[MT9V03X_H - 1] - left_turn_down[1]) / (MT9V03X_H - 1 - left_turn_down[0]);
+
+                        if(Stop_Point == 0)Stop_Point = longest_white_col[1];                       //没有找到截至点就补到最长白列
+                        for(uint8_t i = left_turn_down[0] ; i > Stop_Point ; i --)
+                        {
+                            leftside[i] = left_turn_down[1] - K_leftside * (i - left_turn_down[0]); //补线
+                        }
                     }
+                    else                                //左下无拐点就是左下边界和圆环外切点补线
+                    {
+                        for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1] && i > 5; i -= 5)
+                        {
+                            Stop_Point = (leftside[i] >= leftside[Stop_Point] || !Stop_Point) ? i : Stop_Point;  //计算补线截止点
+                        }
+                        K_leftside = (float) - (leftside[MT9V03X_H - 1] - leftside[Stop_Point]) / (MT9V03X_H - 1 - Stop_Point);
+
+                        for(uint8_t i = MT9V03X_H - 1; i > Stop_Point ; i --)
+                        {
+                            leftside[i] = leftside[MT9V03X_H - 1] - K_leftside * (i - MT9V03X_H + 1);//补线
+                        }
+                    }
+//                    ips200_draw_line(132, Stop_Point, 239, Stop_Point, RGB565_PINK);
                     break;
                 case 2:
-                    K_rightside=(float)-(rightside[95]-left_turn_up[1])/(95-left_turn_up[0]);//  X/Y
-                    for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                    K_rightside=(float)-(rightside[MT9V03X_H - 1]-left_turn_up[1])/(MT9V03X_H - 1 - left_turn_up[0]);//  X/Y
+                    for(int i = MT9V03X_H - 1; i >= longest_white_col[1]; i--)//补左边界
                     {
                         uint8_t z;
-                        z = (int)(rightside[95]-K_rightside*(i-95));
-                        rightside[i]=z;
+                        if(leftup_point_flag)
+                        {
+                            z = (int)(rightside[MT9V03X_H - 1]-K_rightside*(i - MT9V03X_H + 1));
+                            rightside[i]=z;
+                        }
+                        else rightside[i] = leftside[i] + Standard_Width[i];
                     }
                     break;
             }
@@ -139,17 +198,29 @@ void adding_line(uint8_t element_type)
                     for(int i = left_turn_down[0];i >= longest_white_col[1];i--)//补左边界
                     {
                         uint8_t z;
-                        z = (int)(leftside[left_turn_down[0]]-K_leftside*(i - left_turn_down[0]));
+                        z = (int)(left_turn_down[1] - K_leftside*(i - left_turn_down[0]));
                         if(leftside[i] == 0)leftside[i]=z;
                     }
                     break;
                 case 5:
-                    K_rightside=(float)(rightside[right_turn_up[0] - 5]-right_turn_up[1]) / 5;
-                    for(int i = right_turn_up[0]; rightside[i - 1] < MT9V03X_W; i ++)//补右边界
+                    if(rightup_point_flag)
                     {
-                        uint8_t z;
-                        z = (int)(rightside[right_turn_up[0]] - K_rightside*(i - right_turn_up[0]));
-                        if(rightside[i] == MT9V03X_W - 1)rightside[i]=z;
+                        K_rightside = (float)-(rightside[MT9V03X_H - 1] - right_turn_up[1]) / (MT9V03X_H - 1 - right_turn_up[0]);
+                        for(int i = right_turn_up[0]; i < MT9V03X_H - 1; i ++)//补右边界
+                        {
+                            uint8_t z;
+                            z = (int)(rightside[MT9V03X_H - 1] - K_rightside*(i - MT9V03X_H + 1));
+                            rightside[i] = z;
+                        }
+                    }
+                    else
+                    {
+                        for(int i = right_turn_up[0]; i < MT9V03X_H - 1; i ++)//补右边界
+                        {
+                            if(leftside[i] != 0)
+                                rightside[i] = leftside[i] + Standard_Width[i];
+                            else rightside[i] = 0;
+                        }
                     }
                     break;
             }
@@ -162,62 +233,32 @@ void adding_line(uint8_t element_type)
                     for(int i = right_turn_down[0];i >= longest_white_col[1];i--)//补右边界
                     {
                         uint8_t z;
-                        z = (int)(rightside[right_turn_down[0]]-K_rightside*(i-right_turn_down[0]));
+                        z = (int)(right_turn_down[1] - K_rightside*(i-right_turn_down[0]));
                         if(rightside[i] == MT9V03X_W - 1)rightside[i]=z;
                     }
                     break;
                 case 5:
-                    K_leftside=(float)(leftside[left_turn_up[0] - 5]-left_turn_up[1]) / 5;
-                    for(int i = left_turn_up[0]; leftside[i - 1] > 0; i ++)//补左边界
+                    if(leftup_point_flag)
                     {
-                        uint8_t z;
-                        z = (int)(leftside[left_turn_up[0]] - K_leftside*(i - left_turn_up[0]));
-                        if(leftside[i] == 0)leftside[i]=z;
+                        K_leftside = (float)-(leftside[MT9V03X_H - 1] - left_turn_up[1]) / (MT9V03X_H - 1 - left_turn_up[0]);
+                        for(int i = left_turn_up[0]; i < MT9V03X_H - 1; i ++)//补左边界
+                        {
+                            uint8_t z;
+                            z = (int)(leftside[MT9V03X_H - 1] - K_leftside*(i - MT9V03X_H + 1));
+                            leftside[i] = z;
+                        }
+                    }
+                    else
+                    {
+                        for(int i = left_turn_up[0]; i < MT9V03X_H - 1; i ++)//补左边界
+                        {
+                            if(rightside[i] != MT9V03X_W - 1)
+                                leftside[i] = rightside[i] - Standard_Width[i];
+                            else leftside[i] = 0;
+                        }
                     }
                     break;
             }
-            break;
-        case singlebridge:
-//            if(Lsingleflag == 1)
-//            {
-//                K_leftside=(float)-(leftside[Left_Jump[0]] - leftside[Left_Jump[1]]) / (Left_Jump[0] - Left_Jump[1]);//  X/Y
-//                for(int i = Left_Jump[0];i >= longest_white_col[1];i--)//补左边界
-//                {
-//                    uint8_t z;
-//                    z = (int)(leftside[Left_Jump[0]] - K_leftside*(i - Left_Jump[0]));
-//                    leftside[i]=z;
-//                }
-//            }
-//            else if(Lsingleflag == 2)
-//            {
-//                K_leftside=(float)-(leftside[Left_Jump[0]] - leftside[Left_Jump[0] - 5]) / 5;//  X/Y
-//                for(int i = Left_Jump[0]; i < MT9V03X_H - 1; i++)//补右边界
-//                {
-//                    uint8_t z;
-//                    z = (int)(leftside[Left_Jump[0]] - K_leftside*(i - Left_Jump[0]));
-//                    leftside[i]=z;
-//                }
-//            }
-//            if(Rsingleflag == 1)
-//            {
-//                K_rightside=(float)-(rightside[Right_Jump[0]] - rightside[Right_Jump[1]]) / (Right_Jump[0] - Right_Jump[1]);//  X/Y
-//                for(int i = Right_Jump[0];i >= longest_white_col[1];i--)//补右边界
-//                {
-//                    uint8_t z;
-//                    z = (int)(rightside[Right_Jump[0]] - K_rightside*(i - Right_Jump[0]));
-//                    rightside[i]=z;
-//                }
-//            }
-//            else if(Rsingleflag == 2)
-//            {
-//                K_rightside=(float)-(rightside[Right_Jump[0]] - rightside[Right_Jump[0] - 5]) / 5;//  X/Y
-//                for(int i = Right_Jump[0]; i < MT9V03X_H - 1; i++)//补右边界
-//                {
-//                    uint8_t z;
-//                    z = (int)(rightside[Right_Jump[0]] - K_rightside*(i - Right_Jump[0]));
-//                    rightside[i]=z;
-//                }
-//            }
             break;
         default:
             break;
@@ -266,5 +307,4 @@ void adding_line_process(void)
         default:
             break;
     }
-    if(singlebridge)adding_line(singlebridge);
 }

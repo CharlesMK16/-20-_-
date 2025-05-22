@@ -444,6 +444,7 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
     for(uint8_t i = MT9V03X_H / 2; i > 5; i --)
     {
         if(i < longest_white_col[1])break;                  //超过最长白列，直接退出
+
         if(abs(centerline[i - 5] - centerline[i]) > 10
                 && abs(centerline[i - 3] - centerline[i + 2]) > 10
                 && abs(centerline[i - 1] - centerline[i + 4]) > 10)
@@ -482,14 +483,17 @@ void find_rightdown_point(int start_point, int end_point)
     for (j = start_point; j > end_point; j--)
     {
         //找右边突变(下拐点)
-        if (rightside[j + 2] - rightside[j + 1] <= 1.5 * (rightside[j + 1] - rightside[j])
-                && (rightside[j - 2] - rightside[j]) >= 6 * ((rightside[j + 2] - rightside[j]))
-                && (rightside[j + 2] - rightside[j + 1]) < 3
-                && (rightside[j + 1] - rightside[j + 1]) < 3
-                && (rightside[j - 2] - rightside[j]) >= 6)//此三点找到，[j-1]应该为未扫到线
+        if (
+//                rightside[j + 2] - rightside[j + 1] <= 1.5 * (rightside[j + 1] - rightside[j])
+//                && rightside[j - 2] - rightside[j] >= 2 * ((rightside[j + 2] - rightside[j]))
+                 rightside[j + 2] - rightside[j + 1] < 6
+                && rightside[j + 1] - rightside[j] < 6
+                && rightside[j - 2] - rightside[j] > 8)//此三点找到，[j-1]应该为未扫到线
         {
             right_turn_down[0] = (uint8_t)j ;//用一维数组两个值来记录拐点坐标，为y=j，x=rightline[j]
             right_turn_down[1] = rightside[j];
+//            ips200_draw_line(132, right_turn_down[0], 239, right_turn_down[0], RGB565_PINK);
+//            ips200_draw_line(132 + right_turn_down[1], 0, 132 + right_turn_down[1], MT9V03X_H, RGB565_PINK);
             rightdown_point_flag = 1;
             break;
         }
@@ -507,14 +511,17 @@ void find_leftdown_point(int start_point, int end_point)
         for (j = start_point; j >end_point; j--)
         {
             //找左边突变(下拐点)
-            if (leftside[j + 1] - leftside[j + 2] <=  1.5 * abs(leftside[j ] - leftside[j + 1])
-                    && leftside[j] - leftside[j - 2] >= 6 * (leftside[j] - leftside[j + 2])
-                    && (leftside[j + 1] - leftside[j + 2]) < 3
-                    && (leftside[j] - leftside[j + 1]) < 3
-                    && (leftside[j] - leftside[j - 2]) >= 6)
+            if (
+//                    leftside[j + 1] - leftside[j + 2] <=  1.5 * (leftside[j] - leftside[j + 1])
+//                    && leftside[j] - leftside[j - 2] >= 2 * (leftside[j] - leftside[j + 2])
+                     leftside[j + 1] - leftside[j + 2] < 6
+                    && leftside[j] - leftside[j + 1] < 6
+                    && leftside[j] - leftside[j - 2] > 8)
             {
                 left_turn_down[0] = (uint8_t)j;//同上
                 left_turn_down[1] = leftside[j];
+//                ips200_draw_line(132, left_turn_down[0], 239, left_turn_down[0], RGB565_YELLOW);
+//                ips200_draw_line(132 + left_turn_down[1], 0, 132 + left_turn_down[1], MT9V03X_H, RGB565_YELLOW);
                 leftdown_point_flag = 1;
                 break;
             }
@@ -537,6 +544,8 @@ void find_leftup_point(int start_point, int end_point)
             {
                 left_turn_up[0] = (uint8_t)j;
                 left_turn_up[1] = leftside[j];
+//                ips200_draw_line(132, left_turn_up[0], 239, left_turn_up[0], RGB565_YELLOW);
+//                ips200_draw_line(132 + left_turn_up[1], 0, 132 + left_turn_up[1], MT9V03X_H, RGB565_YELLOW);
                 leftup_point_flag = 1;
                 break;
             }
@@ -559,6 +568,8 @@ void find_rightup_point(int start_point, int end_point)
             {
                 right_turn_up[0] = (uint8_t)j;
                 right_turn_up[1] = rightside[j];
+//                ips200_draw_line(132, right_turn_up[0], 239, right_turn_up[0], RGB565_PINK);
+//                ips200_draw_line(132 + right_turn_up[1], 0, 132 + right_turn_up[1], MT9V03X_H, RGB565_PINK);
                 rightup_point_flag = 1;
                 break;
             }
@@ -578,8 +589,8 @@ void find_rightup_point(int start_point, int end_point)
 //------------------------
 void find_inflection_point(void)
 {
-    find_rightdown_point(110, 40);
-    find_leftdown_point(110, 40);
+    find_rightdown_point(110, 30);
+    find_leftdown_point(110, 30);
     find_leftup_point(10,60);
     find_rightup_point(10, 60);
 }

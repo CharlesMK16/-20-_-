@@ -1,4 +1,3 @@
-
 #ifndef __ATTITUDE_H
 #define __ATTITUDE_H
 
