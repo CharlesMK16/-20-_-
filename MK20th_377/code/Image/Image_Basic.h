@@ -46,11 +46,16 @@ extern int16_t Bias;
 extern float Bias_Up,Bias_Down,Exposure,Inf_Up,Inf_Down;
 extern float offset_point_coefficient;
 extern float Exp_Time;
+extern float Basic_gap;
 
 extern uint8_t rightdown_point_flag;//四个拐点检测，1检测到，0未检测到
 extern uint8_t leftdown_point_flag;
 extern uint8_t rightup_point_flag;
 extern uint8_t leftup_point_flag;
+extern uint8_t ring_left_point_flag;
+extern uint8_t ring_left_point;
+extern uint8_t ring_right_point_flag;
+extern uint8_t ring_right_point;
 
 extern uint8_t right_turn_down[2];                                                  //存放四个拐点坐标，[0]存放纵坐标y，[1]存放横坐标x
 extern uint8_t left_turn_down[2];
@@ -65,6 +70,9 @@ void CenterLine_Calculate(void);                            //中线计算函数
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up);     //误差计算
 void find_inflection_point(void);                           //找拐点函数
 void lost_line(void);                                       //计算丢线数
+void Cal_width(void);                                       //计算宽度
+void find_ring_points(uint8_t Dir);                          //找Stop_point
 boolean Change_Exposure(uint16_t Exp_Time);                 //改变曝光时间
+
 
 #endif

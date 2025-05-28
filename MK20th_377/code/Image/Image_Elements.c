@@ -4,94 +4,44 @@
 //直道判断
 //-------------------------------------------------------------------------------------------------------------------
 //  函数功能：判断直道
-//  参数：无
-//  返回值：无
+//  参数：从row开始向上判断，dir为0时是左边界，1是右边界
+//  返回值：1为直道
 //------------------------
-//void decide_straight_line(void)
-//{
-//    uint8_t maxh = longest_white_col[1];
-//    uint8_t i = 0;
-//    uint8_t zcount = 0;
-//    uint8_t ycount = 0;
-//    uint8_t zdiucount2 = 0;
-//    uint8_t ydiucount2 = 0;
-//    uint8_t maxweight = 187;
-//    uint8_t minweight = 0;
-//    right_straight_line = 0;
-//    left_straight_line = 0;
-//
-////--------------------------------------------------------------------------------------------右直线
-//    for(i = 105; i >= maxh; i--)
-//    {
-//        maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //获得最右点
-//        if(rightside[i] == MT9V03X_W - 1) ydiucount2++;          //右边丢线数
-//        if(((rightside[i + 1] - rightside[i]) >= -2) && (rightside[i + 1] - rightside[i]) <= 4) ycount++;
-//    }
-//
-//    if(ycount > (105 - maxh - ydiucount2) * 0.95
-//        && maxh < 20
-//        && abs(rightside[maxh + 12] - rightside[maxh + 2]) - (rightside[65] - rightside[55]) <= 2      //计算不同段斜率
-//        && abs(rightside[maxh + 22] - rightside[maxh + 12]) - (rightside[75] - rightside[65]) <= 2
-////                &&abs(rightside[maxh+32]-rightside[maxh+22])-(rightside[85]-rightside[75])<=2
-////                &&abs(rightside[maxh+42]-rightside[maxh+32])-(rightside[95]-rightside[85])<=2
-////                &&abs(rightside[maxh+52]-rightside[maxh+42])-(rightside[105]-rightside[95])<=2
-////                &&abs(rightside[maxh+62]-rightside[maxh+52])-(rightside[115]-rightside[105])<=2
-//        )right_straight_line = 1;
-//    if(ydiucount2 > 10) right_straight_line = 0;
-////----------------------------------------------------------------------------------------------------
-//
-////-----------------------------------------------------------------------------------------------------左直线
-//    for(i = 105; i >= maxh; i--)
-//    {
-//        minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //获得最左点
-//        if(leftside[i] == 0) zdiucount2++;
-//        if(((leftside[i + 1] - leftside[i]) >= -2) && (leftside[i + 1] - leftside[i]) <= 2) zcount++;
-//    }
-//
-//    if(zcount > (105 - maxh - zdiucount2) * 0.95
-//        && maxh < 20
-//        && abs(leftside[maxh + 2] - leftside[maxh + 12]) - (leftside[55] - leftside[65]) <= 2
-//        && abs(leftside[maxh + 12] - leftside[maxh + 22]) - (leftside[65] - leftside[75]) <= 2
-////                        &&abs(leftside[maxh+22]-leftside[maxh+32])-(leftside[75]-leftside[85])<=2
-////                        &&abs(leftside[maxh+32]-leftside[maxh+42])-(leftside[85]-leftside[95])<=2
-////                        &&abs(leftside[maxh+42]-leftside[maxh+52])-(leftside[95]-leftside[105])<=2
-////                        &&abs(leftside[maxh+52]-leftside[maxh+62])-(leftside[105]-leftside[115])<=2
-//        ) left_straight_line = 1;
-//    if(zdiucount2 > 10) left_straight_line = 0;
-//
-//}
-
-//左1 右2
-uint8_t decide_straight_line(uint8_t row,uint8_t dir)
+uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
 {
     uint8_t maxh = longest_white_col[1];
     uint8_t i = 0;
     uint8_t zcount = 0;
     uint8_t ycount = 0;
-    uint8_t zdiucount2 = 0;
-    uint8_t ydiucount2 = 0;
     uint8_t maxweight = MT9V03X_H - 1;
     uint8_t minweight = 0;
     right_straight_line = 0;
     left_straight_line = 0;
-   // uint8_t Left_down_poing_x = row;
-    row = row > 105 ? 105 : row;
 
+    row = row < longest_white_col[1] + 5 ? longest_white_col[1] + 5 : row;
+    row = row > MT9V03X_H - 5 ? MT9V03X_H - 5 : row;                                //限制row范围，防止取到最下方和白列之上
 //--------------------------------------------------------------------------------------------左直线
     if(!dir)
     {
         for(i = row; i >= maxh; i--)
         {
             minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //获得最左点
-            if(leftside[i] == 0) zdiucount2++;
-            if(((leftside[i] - leftside[i + 1]) <= 2) && (leftside[i + 1] - leftside[i]) <= 4) zcount++;
+            if(((leftside[i] - leftside[i + 1]) <= 2) && (leftside[i + 1] - leftside[i]) <= 4 && leftside[i] != 0) zcount++;
         }
 
-        if(zcount > (row - maxh - zdiucount2) * 0.9
+        if(zcount > (row - maxh) * 0.9
                 && maxh < 20
                 && abs(leftside[maxh + 2] - leftside[maxh + 12]) - (leftside[maxh + 12] - leftside[maxh + 22]) <= 2
-                && abs(leftside[maxh + 12] - leftside[maxh + 22]) - (leftside[maxh + 22] - leftside[maxh + 32]) <= 2
-        ) return 1;
+                && abs(leftside[maxh + 12] - leftside[maxh + 22]) - (leftside[maxh + 22] - leftside[maxh + 32]) <= 2)
+        {
+            if((longest_white_col[1] + 5 - row) != 0 && K != NULL)
+                *K = (leftside[longest_white_col[1] + 5] - leftside[row])
+                    / (1.0*(longest_white_col[1] + 5 - row));           //计算最长白列到不丢线处的斜率
+            else if(K != NULL)
+                *K = (leftside[longest_white_col[1]] - leftside[row])
+                    / (1.0*(longest_white_col[1] - row));           //防止除零
+            return 1;
+        }
         else return 0;
     }
 //----------------------------------------------------------------------------------------------------
@@ -102,18 +52,26 @@ uint8_t decide_straight_line(uint8_t row,uint8_t dir)
         for(i = row; i >= maxh; i--)
         {
             maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //获得最右点
-            if(rightside[i] == MT9V03X_W - 1) ydiucount2++;          //右边丢线数
-            if(((rightside[i] - rightside[i + 1]) <= 2) && (rightside[i + 1] - rightside[i]) <= 4) ycount++;
+            if(((rightside[i] - rightside[i + 1]) <= 2) && (rightside[i + 1] - rightside[i]) <= 4 && rightside[i] != MT9V03X_W - 1) ycount++;
         }
 
-        if(ycount > (row - maxh - ydiucount2) * 0.9
+        if(ycount > (row - maxh) * 0.9
                 && maxh < 20
                 && abs(rightside[maxh + 12] - rightside[maxh + 2]) - (rightside[maxh + 22] - rightside[maxh + 12]) <= 2      //计算不同段斜率
-                && abs(rightside[maxh + 22] - rightside[maxh + 12]) - (rightside[maxh + 32] - rightside[maxh + 22]) <= 2
-        )return 1;
+                && abs(rightside[maxh + 22] - rightside[maxh + 12]) - (rightside[maxh + 32] - rightside[maxh + 22]) <= 2)
+        {
+            if((longest_white_col[1] + 5 - row) != 0 && K != NULL)
+                *K = (rightside[longest_white_col[1] + 5] - rightside[row])
+                        / (1.0*(longest_white_col[1] + 5 - row));           //计算最长白列到不丢线处的斜率
+            else if(K != NULL)
+                *K = (rightside[longest_white_col[1]] - rightside[row])
+                        / (1.0*(longest_white_col[1] - row));           //防止除零
+            return 1;
+        }
         else return 0;
     }
 
+    return 0;
 }
 
 //-------------------------------------------------------------------------------------------------------------------
@@ -161,42 +119,38 @@ void cross_recognize(void)
 void ring_recognize()
 {
     static float Now_Yaw = 0;
-    uint8_t Straght_Line = 0;
+    uint8_t Straight_Line_L = 0, Straight_Line_R = 0;
     float dt = 0;
-    ips200_show_int(170,120,left_ring,1);
-    ips200_show_int(170,136,right_ring,1);
+//    float K_Left = 0, K_Right = 0;
 
-    ips200_show_int(200,120,lost_leftline,3);
-    ips200_show_int(240,120,lost_rightline,3);
-    ips200_show_float(280,120,Now_Yaw,2,1);
+//    ips200_show_uint(170,120,left_ring,1);
+//    ips200_show_uint(170,136,right_ring,1);
+//
+//    ips200_show_uint(180,120,lost_leftline,3);
+//    ips200_show_uint(180,136,lost_rightline,3);
+//    ips200_show_uint(210,120,decide_straight_line(MT9V03X_H - lost_leftline, 0, &K_Left),1);
+//    ips200_show_uint(210,136,decide_straight_line(MT9V03X_H - lost_rightline, 1, &K_Right),1);
+//    ips200_show_float(230, 120, K_Left, 3, 2);
+//    ips200_show_float(230, 136, K_Right, 3, 2);
+//    ips200_show_float(280,120,Now_Yaw,2,1);
 
-    ips200_show_int(200,136,leftdown_point_flag,1);
-    ips200_show_int(240,136,rightdown_point_flag,1);
     switch(left_ring)
     {
         case 0 :
             if(!crossflag && !right_ring && !blockflag && !singleflag
-                && leftdown_point_flag
-                && lost_leftline > 20 &&!rightdown_point_flag               //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
+                && leftdown_point_flag &&!rightdown_point_flag
+                && lost_leftline > 30 && lost_leftline < 100                //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
                 && longest_white_col[1] <= 8)
-
             {
-                Straght_Line = decide_straight_line(MT9V03X_H - lost_rightline, 1);
-                if(Straght_Line) left_ring += 1;//判断右侧除开下方丢线后是否为直线
+                Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
+                Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
+                if(Straight_Line_L == 0 && Straight_Line_R == 1)
+                    left_ring += 1;                                         //左边不是直线，右边是直线
             }
             break;
         case 1:
-            if(leftup_point_flag == 1
-                && (leftside[left_turn_up[0] + 2] == 0)
-                && (leftside[left_turn_up[0] + 4] == 0)
-                && (leftside[left_turn_up[0] + 6] == 0)
-                && (leftside[left_turn_up[0] + 8] == 0)
-
-                && (leftside[left_turn_up[0] - 2] != 0)
-                && (leftside[left_turn_up[0] - 4] != 0)
-                && (leftside[left_turn_up[0] - 6] != 0)
-                && (leftside[left_turn_up[0] - 8] != 0))
-                                                //左上找到拐点，拐点下面丢线上面不丢线，判断为到达入口
+            if(ring_left_point > 35 && ring_left_point < 60
+                    && !leftdown_point_flag)                                   //到达入口
             {
                 Now_Yaw = 0;
                 system_start();                 //为下个状态开始计时
@@ -207,7 +161,7 @@ void ring_recognize()
             dt = system_getval_ms();            //再次进入的时间
             Now_Yaw += icm_data.gyro_z * dt;         //偏航角积分获得
             system_start();
-            if(Now_Yaw >= 55 && Bias < 0)  //积分到一定值 并且满足左转误差
+            if(Now_Yaw >= 60 && Bias < 0)  //积分到一定值 并且满足左转误差
             {
                 system_getval();                //停止计数
                 Now_Yaw = 0;                    //积分清零
@@ -225,7 +179,7 @@ void ring_recognize()
             dt = system_getval_ms();            //再次进入的时间
             Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
             system_start();
-            if(Now_Yaw > 150 && rightdown_point_flag == 1)
+            if(Now_Yaw > 100 && rightdown_point_flag == 1)
             {
                 system_getval();                //停止计时
                 Now_Yaw = 0;                    //积分清零
@@ -235,13 +189,16 @@ void ring_recognize()
             break;
         case 4:
             dt = system_getval_ms();            //再次进入的时间
-            Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
             system_start();
-            if(Now_Yaw > 20 //leftup_point_flag == 1 &&
-                && (leftside[left_turn_up[0] + 4] == 0)
-                && (lost_rightline + lost_leftline) > 50
-                && decide_straight_line(MT9V03X_H - lost_rightline, 1)
-                )
+            Now_Yaw += icm_data.gyro_z * dt;    //偏航角积分获得
+
+            if(Now_Yaw > 60 //leftup_point_flag == 1 &&
+//                && (lost_rightline <= 75 || leftup_point_flag == 1)
+//                && lost_leftline  >= 25
+//                && lost_leftline  <= 50
+//                && decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
+//                && !rightdown_point_flag
+            )
             {
                 system_getval();                //停止计时
                 Now_Yaw = 0;                    //积分清零
@@ -264,27 +221,20 @@ void ring_recognize()
         {
             case 0 :
                 if(!crossflag && !left_ring && !blockflag && !singleflag
-                    && rightdown_point_flag
-                    && lost_rightline > 20 &&!leftdown_point_flag               //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
+                    && rightdown_point_flag &&!leftdown_point_flag
+                    && lost_rightline > 30 && lost_rightline < 100               //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
                     && longest_white_col[1] <= 8)
 
                 {
-                    Straght_Line = decide_straight_line(MT9V03X_H - lost_leftline, 0);
-                    if(Straght_Line) right_ring += 1;//判断右侧除开下方丢线后是否为直线
+                    Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
+                    Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
+                    if(Straight_Line_R == 0 && Straight_Line_L == 1)
+                        right_ring += 1;                                         //外侧是直线
                 }
                 break;
             case 1:
-                if(rightup_point_flag == 1
-                    && (rightside[right_turn_up[0] + 2] == MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] + 4] == MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] + 6] == MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] + 8] == MT9V03X_W - 1)
-
-                    && (rightside[right_turn_up[0] - 2] != MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] - 4] != MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] - 6] != MT9V03X_W - 1)
-                    && (rightside[right_turn_up[0] - 8] != MT9V03X_W - 1))
-                                                    //左上找到拐点，拐点下面丢线上面不丢线，判断为到达入口
+                if(ring_right_point > 35 && ring_right_point < 60
+                        && !rightdown_point_flag)                                   //到达入口
                 {
                     Now_Yaw = 0;
                     system_start();                 //为下个状态开始计时
@@ -295,12 +245,12 @@ void ring_recognize()
                 dt = system_getval_ms();            //再次进入的时间
                 Now_Yaw -= icm_data.gyro_z * dt;         //偏航角积分获得
                 system_start();
-                if(Now_Yaw >= 55 && Bias > 0)  //积分到一定值 并且满足右转误差
+                if(Now_Yaw >= 60 && Bias > 0)  //积分到一定值 并且满足右转误差
                 {
                     system_getval();                //停止计数
                     Now_Yaw = 0;                    //积分清零
                     system_start();                 //为下个状态开始计时
-                    right_ring += 1;                 //进入路口并转了角度，停止补线并进入圆环中循迹
+                    right_ring += 1;                 //进入路口并转了40度，停止补线并进入圆环中循迹
                 }
                 else if(Now_Yaw <= -20)
                 {
@@ -313,22 +263,26 @@ void ring_recognize()
                 dt = system_getval_ms();            //再次进入的时间
                 Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
                 system_start();
-                if(Now_Yaw > 150 && leftdown_point_flag == 1)
+                if(Now_Yaw > 100 && leftdown_point_flag == 1)
                 {
                     system_getval();                //停止计时
                     Now_Yaw = 0;                    //积分清零
                     system_start();                 //开始计时
-                    right_ring += 1;                 //转了180度并且右下出现拐点
+                    right_ring += 1;                 //转了180度并且左下出现拐点
                 }
                 break;
             case 4:
                 dt = system_getval_ms();            //再次进入的时间
-                Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
                 system_start();
-                if(Now_Yaw > 20
-                    && (rightside[right_turn_up[0] + 4] == MT9V03X_W - 1)
-                    && (lost_rightline + lost_leftline) > 50
-                    && decide_straight_line(MT9V03X_H - lost_rightline, 0))
+                Now_Yaw -= icm_data.gyro_z * dt;    //偏航角积分获得
+
+                if(Now_Yaw > 60 //leftup_point_flag == 1 &&
+    //                && (lost_rightline <= 75 || leftup_point_flag == 1)
+    //                && lost_leftline  >= 25
+    //                && lost_leftline  <= 50
+    //                && decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
+    //                && !rightdown_point_flag
+                )
                 {
                     system_getval();                //停止计时
                     Now_Yaw = 0;                    //积分清零
@@ -424,7 +378,7 @@ void single_bridge_recognize()
             singleflag += 1;
             break;
         case 2:
-            if(longest_white_col[1] < 10 && decide_straight_line(100, 0) && decide_straight_line(100, 1)
+            if(longest_white_col[1] < 10 && decide_straight_line(100, 0, NULL) && decide_straight_line(100, 1, NULL)
                     && fabs(eulerAngle.roll) < 3)
             {
                 for(uint8_t i = 40; i < MT9V03X_H - 5; i ++)

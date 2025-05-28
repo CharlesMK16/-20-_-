@@ -11,7 +11,7 @@
 #define Balance_Angle   91.4
 
 #define Max_Jump_Times  5
-#define Round_Times     2
+#define Round_Times     1
 
 #define Alpha_Max   240
 #define Beta_Max    90

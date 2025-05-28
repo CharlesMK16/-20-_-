@@ -5,6 +5,7 @@ boolean Image_Flag = 0;
 int16_t Bias = 0;
 float Bias_Up=0,Bias_Down=0,Exposure=0,Inf_Up=0,Inf_Down=0;
 float Exp_Time = 50 ;
+float Basic_gap;
 
 uint8_t Standard_Width[MT9V03X_H] = {0};                                    //标准赛道宽度
 
@@ -39,16 +40,63 @@ uint8_t leftdown_point_flag;
 uint8_t rightup_point_flag;
 uint8_t leftup_point_flag;
 
+uint8_t ring_left_point = 0;
+uint8_t ring_right_point = 0;
+
+void find_ring_points(uint8_t Dir)
+{
+    ring_left_point = 0;
+    ring_right_point = 0;
+
+    if(!Dir)
+    {
+        for(uint8_t i = leftdown_point_flag ? left_turn_down[0] - 5 : MT9V03X_H - 5
+            ; i > longest_white_col[1] && i > 5; i -= 5)
+        {
+            if(abs(leftside[i] - leftside[i - 1]) < 5 && abs(leftside[i] - leftside[i + 1]) < 5)
+                ring_left_point = (leftside[i] >= leftside[ring_left_point] || ring_left_point == 0) ? i : ring_left_point;
+        }
+    }
+    else
+    {
+        for(uint8_t i = rightdown_point_flag ? right_turn_down[0] - 5 : MT9V03X_H - 5
+            ; i > longest_white_col[1] && i > 5; i -= 5)
+        {
+            if(abs(rightside[i] - rightside[i - 1]) < 5 && abs(rightside[i] - rightside[i + 1]) < 5)
+                ring_right_point = (rightside[i] <= rightside[ring_right_point] || ring_right_point == 0) ? i : ring_right_point;
+        }
+    }
+    // Draw
+//     ips200_draw_line(132, ring_left_point, 239, ring_left_point, RGB565_GREEN);
+//     ips200_draw_line(132, ring_right_point, 239, ring_right_point, RGB565_BLUE);
+}
+
+void Cal_width(void)
+{
+       float max_width = -1.44 * eulerAngle.pitch + 181.08;
+       float min_width = -3.10 * eulerAngle.pitch + 47.39;
+       Basic_gap = (max_width - min_width) / 110.0;
+       for(uint8_t i = 0; i < MT9V03X_H; i++)
+       {
+           Standard_Width[i] = min_width + Basic_gap * (i - 5);
+           Standard_Width[i] = (Standard_Width[i] > 187) ? 187 : Standard_Width[i];
+       }
+//      ips200_show_int(200,120,Standard_Width[MT9V03X_H - 10],3);
+//      ips200_show_int(240,120,Standard_Width[10],3);
+}
+
+
 void get_white_reference_value(void)
 {
     uint16 temp= 0;
     uint32 temp1= 0;
     reference_point  = 0;
     temp = REFRENCEROW * 127;                      //计算统计点总数量
-    for(int i = SEARCH_IMAGE_H - 1; i > SEARCH_IMAGE_H - REFRENCEROW; i --) {
-        for(int j = 30; j < 157; j ++) {
+    for(int i = SEARCH_IMAGE_H - 1; i > SEARCH_IMAGE_H - REFRENCEROW; i --) 
+    {
+        for(int j = 30; j < 157; j ++) 
+        {
             temp1 += mt9v03x_image[i][j];
-//            count++;
         }
     }
     reference_point = (uint8_t)(temp1 / temp);
@@ -56,7 +104,6 @@ void get_white_reference_value(void)
     white_min_point = (uint8_t)func_limit_ab((int32)reference_point * WHITEMINVALUE / 10, BLACKPOINT, 255);
 //    ips200_show_int(180, 180, motor.desire, 5);
 }
-
 
 uint8_t findExtremeValue(uint8_t arr[], int size, int mode)
 {
@@ -199,6 +246,8 @@ void Boundary_Limit()
     for(int i = SEARCH_IMAGE_H - 1; i > 0; i --)
     {
         leftside[i] = leftside[i] > 0 ? leftside[i] : 0;
+        leftside[i] = leftside[i] > 255 ? 0 : leftside[i];              //防止unsigned类型相减出现负数
+
         rightside[i] = rightside[i] < MT9V03X_W ? rightside[i] : MT9V03X_W-1;
 
         if(leftside[i] > rightside[i])
@@ -350,29 +399,10 @@ void Width_Identify()
 
 void CenterLine_Calculate()
 {
-//    static uint8_t Last_Center = 0,Last2_Center = 0;
-//    uint8_t Width = 0;
     Boundary_Limit();
     for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1]; i --)
     {
-//        Width = (Standard_Width[i] - Min_Width) * (K_Pitch * eulerAngle.pitch + K_Zero) + Min_Width;  //俯仰角拟合
-//
-//        if(leftside[i] == 0 && rightside[i] != MT9V03X_W - 1)      //左丢线，右边不丢线，从右边线进行单边循迹
-//        {
-//            centerline[i] = (rightside[i] - Standard_Width[i] / 2) * 0.5 + Last_Center * 0.3 + Last2_Center * 0.2;
-//        }
-//        else
-//            if(leftside[i] != 0 && rightside[i] == MT9V03X_W - 1)      //右丢线，左不丢线
-//        {
-//            centerline[i] = (leftside[i] + Standard_Width[i] / 2) * 0.5 + Last_Center * 0.3 + Last2_Center * 0.2;
-//        }
-//        else //都不丢线就正常计算，都丢线就听天由命
-//        {
-            centerline[i] = (leftside[i] + rightside[i]) / 2;
-//        }
-//
-//Last2_Center = Last_Center;
-//        Last_Center = centerline[i];
+        centerline[i] = (leftside[i] + rightside[i]) / 2;
     }
     for(uint8_t i = longest_white_col[1] - 1; i > 0; i --)
     {
