@@ -25,11 +25,11 @@ void imageGrey_process(void)
     lost_line();                          //丢线计算
     Cal_width();                          //计算宽度
 
-    zebra_line_recognize(60, 55, 20);          //斑马线判断
+    zebra_line_recognize(60, 55);          //斑马线判断
     block_recognize();                    //横断判断
     ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
-//    single_bridge_recognize();            //单边桥判断
+    single_bridge_recognize();            //单边桥判断
 
     adding_line_process();                //补线处理
     CenterLine_Calculate();                 //计算中线

@@ -41,7 +41,7 @@
 extern uint8_t Jump_Flag;
 extern float K_Up,K_Down,Area_Up,Area_Down;
 extern float Delta_V;
-extern float s_Kp0,s_Kd0,s_Kp1,s_Kd1,s_Kp2,s_Kd2,s_Kp3,s_Ki3,s_Kd3,s_Kp4,s_Kpp4,s_Kd4,s_KdG,s_KpS,s_KdS,s_KpJ,TorqueL,TorqueR;
+extern float s_Kp0,s_Kd0,s_Kp1,s_Kd1,s_Kp2,s_Kd2,s_Kp3,s_Ki3,s_Kd3,s_Kp4,s_Kpp4,s_Kd4,s_KdG,s_KpS,s_KdS,s_KpMarc,s_KpJ,TorqueL,TorqueR;
 extern float Now_X,Now_Y;
 
 extern float Speed;

@@ -48,13 +48,6 @@ int core0_main(void)
     clock_init();                   // 获取时钟频率<务必保留>
     debug_init();                   // 初始化默认调试串口
     // 此处编写用户代码 例如外设初始化代码等
-//    gpio_init(P15_8, GPO, 1, GPO_PUSH_PULL);
-//    gpio_init(P14_7, GPO, 0, GPO_PUSH_PULL);
-//    gpio_init(P10_3, GPO, 1, GPO_PUSH_PULL);
-//    gpio_init(P10_2, GPO, 0, GPO_PUSH_PULL);
-//    gpio_init(P10_8, GPO, 1, GPO_PUSH_PULL);
-//    gpio_init(P10_0, GPO, 0, GPO_PUSH_PULL);                      //哈哈，你也想知道为什么有一路没信号吗
-
     Bat_init(ADC0_CH5_A5);
 
     Init_ICM42688();
@@ -72,7 +65,7 @@ int core0_main(void)
         {
             IMU_Flag=0;
             ICM_getEulerianAngles();
-            if(Start_Flag == 2)
+            if(Start_Flag == 2 && !zebra_flag)
                 MK_Balance(Target*20,Bias,40);
             else
             {

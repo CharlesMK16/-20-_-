@@ -81,7 +81,7 @@ uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
 //------------------------
 void cross_recognize(void)
 {
-    if((left_ring == 0 && right_ring == 0)
+    if(!left_ring && !right_ring && !singleflag
             && rightdown_point_flag == 1
             && leftdown_point_flag == 1
             && longest_white_col[1] < 40
@@ -90,14 +90,14 @@ void cross_recognize(void)
     {
         crossflag = 1;//正十字
     }
-    else if((left_ring == 0 && right_ring == 0)
+    else if(!left_ring && !right_ring && !singleflag
             && leftdown_point_flag == 1
             && lost_rightline >= 60
             && longest_white_col[1] < 30)
     {
         crossflag = 2;//左斜十
     }
-    else if((left_ring == 0 && right_ring == 0)
+    else if(!left_ring && !right_ring && !singleflag
             && rightdown_point_flag==1
             && lost_leftline >= 60
             && longest_white_col[1] < 30)
@@ -314,18 +314,18 @@ void single_bridge_recognize()
     float L_W = 0;
     static float Target_Origin = 0;
     static uint16_t Cnt = 0;
-    ips200_show_uint(170, 152, singleflag, 2);
+//    ips200_show_uint(170, 152, singleflag, 2);
     switch(singleflag)
     {
         case 0:
             if(!left_ring && !right_ring && !crossflag && !blockflag && !zebra_flag
-                    &&longest_white_col[1] > 20)
+                    &&longest_white_col[1] > 10)
             {
                 for(uint8_t i = longest_white_col[1] + 5; i < MT9V03X_H - 5; i ++)
                 {
-                    if(abs(leftside[i] - leftside[i - 5]) < 10
-                            && abs(leftside[i + 10] - leftside[i + 5]) < 10
-                            && abs(leftside[i] - leftside[i + 5]) > 15 && !R_Cnt)                //寻找突变点
+                    if(abs(leftside[i] - leftside[i - 5]) < 8
+                            && abs(leftside[i + 10] - leftside[i + 5]) < 8
+                            && abs(leftside[i] - leftside[i + 5]) > 10 && !R_Cnt)                //寻找突变点
                     {
                         L_Cnt += 1;
                         if(L_Cnt == 1)
@@ -340,9 +340,9 @@ void single_bridge_recognize()
                         }
                         i += 5;                             //记录到后就直接跳转5行接着搜索
                     }
-                    if(abs(rightside[i] - rightside[i - 5]) < 10
-                            && abs(rightside[i + 10] - rightside[i + 5]) < 10
-                            && abs(rightside[i] - rightside[i + 5]) > 15 && !L_Cnt)
+                    if(abs(rightside[i] - rightside[i - 5]) < 8
+                            && abs(rightside[i + 10] - rightside[i + 5]) < 8
+                            && abs(rightside[i] - rightside[i + 5]) > 10 && !L_Cnt)
                     {
                         R_Cnt += 1;
                         if(R_Cnt == 1)
@@ -359,14 +359,14 @@ void single_bridge_recognize()
                     }
                     if(L_Cnt >= 2 || R_Cnt >= 2)
                     {
-                        ips200_draw_line(132, Y_Up, 239, Y_Up, RGB565_PINK);
-                        ips200_draw_line(132 + X_Left, 0, 132 + X_Left, MT9V03X_H, RGB565_PINK);
-                        ips200_draw_line(132, Y_Down, 239, Y_Down, RGB565_PINK);
-                        ips200_draw_line(132 + X_Right, 0, 132 + X_Right, MT9V03X_H, RGB565_PINK);
+//                        ips200_draw_line(132, Y_Up, 239, Y_Up, RGB565_PINK);
+//                        ips200_draw_line(132 + X_Left, 0, 132 + X_Left, MT9V03X_H, RGB565_PINK);
+//                        ips200_draw_line(132, Y_Down, 239, Y_Down, RGB565_PINK);
+//                        ips200_draw_line(132 + X_Right, 0, 132 + X_Right, MT9V03X_H, RGB565_PINK);
 
                         L_W = (X_Right - X_Left)/((Y_Down - Y_Up) * 1.0);
-                        ips200_show_float(200, 152, L_W, 3, 3);
-                        if(L_W > 0 && L_W < 3)singleflag += 1;
+//                        ips200_show_float(200, 152, L_W, 3, 3);
+                        if(L_W > 0 && L_W < 4)singleflag += 1;
                         break;
                     }
                 }
@@ -374,7 +374,7 @@ void single_bridge_recognize()
             break;
         case 1:
             Target_Origin = Target;                 //记录原始值
-            Target *= 0.5;                          //减速慢行
+//            Target *= 0.8;                          //减速慢行
             singleflag += 1;
             break;
         case 2:
@@ -535,52 +535,66 @@ void block_recognize()
 //    ips200_show_float(200,200,L_W,2,2);
 }
 
-uint8_t zebra_line_recognize(uint8_t Row_Start, uint8_t Row_End, uint8_t Cmp_Width)
+void zebra_line_recognize(const uint8_t Row_Start, const uint8_t Row_End)
 {
-    uint8_t Row_Num = Row_Start - Row_End + 1;
-    uint16_t Path_Width = 0;
-    static uint8_t Round = 0;
-    static uint16_t Cnt = 0,Cnt_Flag = 1;
-    if (longest_white_col[1] < 10 && Bias < 10 && Cnt_Flag)           //左右不丢线，最长白列小，误差小
+    uint16_t Zebra_Num = 0;
+    static uint8_t Round = 0,Status_Flag = 0;
+    static uint16_t Time = 0;
+//    ips200_show_uint(132, 152, Status_Flag, 1);
+//    ips200_show_uint(158, 152, zebra_flag, 1);
+    switch(Status_Flag)
     {
-        for(uint8_t i = Row_Start; i > Row_End; i--)
-        {
-            if(leftside[i] == 0 || rightside[i] == MT9V03X_W - 1)
+        case 0:
+            if (longest_white_col[1] < 10 && Bias < 10)           //最长白列小，误差小
             {
-                zebra_flag = 0;
-                return 0;
+                for(uint8_t i = Row_Start; i > Row_End; i--)
+                {
+                    if(leftside[i] != 0 && rightside[i] != MT9V03X_W - 1
+                            && rightside[i] - leftside[i] < Standard_Width[i] / 3)  //宽度远小于标准宽度的点数
+                        Zebra_Num += 1;
+                    if(Zebra_Num > 0.8 * (Row_Start - Row_End + 1))                //0.8的行远小于标准宽度
+                    {
+                        Status_Flag += 1;
+                        break;
+                    }
+                }
             }
-            Path_Width += rightside[i] - leftside[i];
-        }
-        //判断赛道宽度是否突变（斑马线区域变窄）
-        if(Path_Width < Cmp_Width * Row_Num)
-        {
-            Round += 1;
-            Cnt_Flag = 0;
-            zebra_flag = 1;
-        }
-        else zebra_flag = 0;
+            break;
+        case 1:
+            for(uint8_t i = Row_Start; i > Row_End; i --)
+            {
+                if(rightside[i] - leftside[i] < Standard_Width[i] / 3)
+                    Zebra_Num += 1;
+                if(Zebra_Num < 0.2 * (Row_Start - Row_End + 1))
+                {
+                    Round += 1;                                                     //远小于标准行的行数变少
+                    system_start();
+                    Status_Flag += 1;
+                    break;
+                }
+            }
+            break;
+        case 2:
+            if(Round >= Round_Times + 1)                                            //判断圈数
+            {
+                Status_Flag = 0;
+                Round = 0;
+                zebra_flag = 1;
+            }
+            else
+            {
+                Time += system_getval_ms();
+                system_start();                                                         //记录准确时间
+                if(Time > 2000)
+                {
+                    system_getval();                                                    //关闭计时器
+                    Status_Flag = 0;                                                   //计时完毕
+                    Time = 0;                                                           //延时一段时间重新判断
+                    break;
+                }
+            }
+            break;
+        default:
+            break;
     }
-    else zebra_flag = 0;
-
-    if(!Cnt_Flag && Round < Round_Times + 1)
-    {
-        Cnt ++;
-        if(Cnt > 600)
-        {
-            Cnt = 0;
-            Cnt_Flag = 1;
-        }
-    }
-
-    if(Round >= Round_Times + 1)
-    {
-        Target = 0;
-        Cnt_Flag = 0;
-        Cnt += 1;
-        if(Cnt > 100) Start_Flag = 0;
-    }
-
-//    ips200_show_uint(132, 136, Round, 3);
-    return 0;
 }

@@ -10,7 +10,7 @@ float s_Kp3=0,s_Ki3=0,s_Kd3=0;       //速度环
 
 float s_Kp4=0,s_Kpp4=0,s_Kd4=0,s_KdG=0;       //方向环
 
-float s_KpS=0,s_KdS=0;              //舵机控制,翻滚
+float s_KpS=0,s_KdS=0,s_KpMarc = 0;              //舵机控制,翻滚
 float s_KpJ=0;                      //跳跃收腿比例系数
 
 float TorqueL=0,TorqueR=0;          //输出力矩
@@ -262,7 +262,12 @@ float Bal_ACC(float Target_Acc)
 
 float Bal_VMC_Vel(float Target_Vel)
 {
-    float Vel = -(Motor_Speed_L + Motor_Speed_R)/2;
+    float SpeedL = - Motor_Speed_L, SpeedR = - Motor_Speed_R;
+    float Vel = 0;//-(Motor_Speed_L + Motor_Speed_R)/2;
+
+    if(!singleflag)Vel = SpeedL > SpeedR ? SpeedL : SpeedR;   //普通情况信任最大速度
+    else Vel = SpeedL < SpeedR ? SpeedL : SpeedR;             //单边桥信任最小速度
+
     float Err = -(Target_Vel - Vel), OutPut = 0;
     static float Last_Err = 0, Err_Sum = 0;
 
@@ -298,23 +303,28 @@ float Bal_Turn(float Bias)
 void Bal_Roll(float* LY, float* RY)
 {
     float Err = eulerAngle.roll;
+    float Acc = icm_data.acc_x;
+    static float Acc_Last = 0, Err_Last = 0;
     static float OutPut = 0;                    //Output是两腿高度差递增值
 
-    OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;  //看似是位置式，实际上是增量式
+    if(singleflag)
+    {
+        LowPassFliter(2000, &Err, Err_Last);
+        OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;
+        Err_Last = Err;
 
-    if(*LY == 40 && *RY == 40)              //正常情况下进入出现误差，看看谁动
-    {
-        if(OutPut > 0)*LY += OutPut;
-        else *RY -= OutPut;
+        *LY = Min_Roll + fabs(OutPut) + OutPut;
+        *RY = Min_Roll + fabs(OutPut) - OutPut;
     }
-    else if(*LY != 40 && *RY == 40)         //左腿已动，那就让他动
+    else
     {
-        *LY += OutPut;
+        LowPassFliter(1000, &Acc, Acc_Last);
+        Acc_Last = Acc;
+        OutPut = s_KpMarc * Acc;            //根据横向加速度决定压弯程度
+
+        *LY = Min_Roll + OutPut;
+        *RY = Min_Roll - OutPut;
     }
-    else if(*LY == 40 && *RY != 40)         //右腿已动，那就随他动
-    {
-        *RY -= OutPut;
-    }                                       //俩都不是40，那要不就是在跳要不就是见鬼了，所以不处理
 
     *LY = *LY > Max_Roll ? Max_Roll : *LY;
     *LY = *LY < Min_Roll ? Min_Roll : *LY;
@@ -335,7 +345,7 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
         {
             MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             Target_Delta = Bal_Turn(Bias);                  //转向差速
-            if(singleflag)Bal_Roll(&LY,&RY);                              //翻滚角控制
+            Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
         Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
 //        Target_X = Bal_ACC(Target_Acc);                     //加速度环
@@ -345,6 +355,9 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
 
     TorqueL = Target_Torque - Target_Delta;
     TorqueR = Target_Torque + Target_Delta;
+
+    if(singleflag && LY < RY)   TorqueL *= 1.4;
+    else if(singleflag && LY > RY) TorqueR *= 1.4;
 
     Time = Time > 16000 ? 0 : Time + 1;
 

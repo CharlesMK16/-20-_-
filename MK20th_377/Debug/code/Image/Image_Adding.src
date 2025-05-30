@@ -1,6 +1,6 @@
 	; Module start
 	.compiler_version	"TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler v1.1r8 Build 22011964"
-	.compiler_invocation	"ctc -f cc11116a --dep-file=Image_Adding.d -c99 --fp-model=3cflnrSTz -D__CPU__=tc37x -D__CPU_TC37X__ --core=tc1.6.2 --fp-model=+float -D__CPU__=tc37x -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Balance -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Battery -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\FOC -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\IMU -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Image -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Menu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\PurpleMood -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Vofa -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Configurations -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore\\\\Compilers -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A\\\\_Reg -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If\\\\Ccu6If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\StdIf -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Bsp -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Comm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\General -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Math -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Time -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\_Utilities -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Asc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Lin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Spi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Icu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmBc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TPwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TimerWithTrigger -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Irq -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Trap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Adc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Crc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Eth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\IncrEnc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\In -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Trig -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Io -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiMaster -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiSlave -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Impl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\DataHandling -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\InternalMux -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_PinMap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_common -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_components -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_device -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\user -g2 -w544 -w557 -t4 --language=+volatile -N0 -O0 -Y0 -Z0 --compact-max-size=200 --misrac-version=2004 -o code/Image/Image_Adding.src ../code/Image/Image_Adding.c"
+	.compiler_invocation	"ctc -f cc20304a --dep-file=Image_Adding.d -c99 --fp-model=3cflnrSTz -D__CPU__=tc37x -D__CPU_TC37X__ --core=tc1.6.2 --fp-model=+float -D__CPU__=tc37x -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Balance -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Battery -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\FOC -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\IMU -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Image -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Menu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\PurpleMood -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\code\\\\Vofa -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Configurations -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Platform\\\\Tricore\\\\Compilers -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A\\\\_Reg -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Ssw\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\If\\\\Ccu6If -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\StdIf -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Bsp -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Comm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\General -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Math -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\SysSe\\\\Time -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Service\\\\CpuGeneric\\\\_Utilities -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Asc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Lin -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Spi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Asclin\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Can -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Can\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Icu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmBc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TPwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Ccu6\\\\TimerWithTrigger -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Convctrl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Irq -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Cpu\\\\Trap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Dma -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dma\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Dts -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Dts\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Edsadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Edsadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Eray -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Eray\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Adc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Evadc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Crc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Fce\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Flash\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Eth -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Geth\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\IncrEnc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gpt12\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Atom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\In -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tim\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Pwm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\PwmHl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Tom\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Gtm\\\\Trig -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Hssl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Hssl\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\I2c -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\I2c\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Iom -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Iom\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Msc -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Msc\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Mtu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Pms\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Io -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Port\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Psi5 -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Psi5s -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Psi5s\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiMaster -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\SpiSlave -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Qspi\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Scu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Sent -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Sent\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Smu -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Smu\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Src\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Std -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\Stm\\\\Timer -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Impl -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\DataHandling -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Lib\\\\InternalMux -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_PinMap -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_common -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_components -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_device -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\zf_driver -ID:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\user -g2 -w544 -w557 -t4 --language=+volatile -N0 -O0 -Y0 -Z0 --compact-max-size=200 --misrac-version=2004 -o code/Image/Image_Adding.src ../code/Image/Image_Adding.c"
 	.compiler_name		"ctc"
 	;source	'../code/Image/Image_Adding.c'
 
@@ -13,11 +13,11 @@ $TC162
 	
 	.global	SingleSide_Adding
 ; Function SingleSide_Adding
-.L94:
+.L101:
 SingleSide_Adding:	.type	func
 	mov	d15,#0
 	jeq	d15,d6,.L2
-.L217:
+.L239:
 	mov	d15,#1
 	jeq	d15,d6,.L3
 	j	.L4
@@ -26,102 +26,102 @@ SingleSide_Adding:	.type	func
 .L6:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L218:
+.L240:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d0,[a15]
-.L219:
+.L241:
 	movh.a	a15,#@his(Standard_Width)
 	lea	a15,[a15]@los(Standard_Width)
-.L220:
+.L242:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d15,[a15]
-.L221:
+.L243:
 	add	d0,d15
-.L222:
+.L244:
 	mov	d15,#187
-.L223:
+.L245:
 	jge	d0,d15,.L7
-.L224:
+.L246:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L225:
+.L247:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d15,[a15]
-.L226:
+.L248:
 	movh.a	a15,#@his(Standard_Width)
 	lea	a15,[a15]@los(Standard_Width)
-.L227:
+.L249:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d0,[a15]
-.L228:
+.L250:
 	add	d15,d0
-.L229:
+.L251:
 	j	.L8
 .L7:
 	mov	d15,#187
 .L8:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L230:
+.L252:
 	addsc.a	a15,a15,d4,#0
-.L231:
+.L253:
 	st.b	[a15],d15
-.L232:
+.L254:
 	add	d4,#-1
-.L163:
+.L180:
 	extr.u	d4,d4,#0,#8
 .L5:
 	jlt.u	d5,d4,.L6
-.L135:
+.L149:
 	j	.L9
 .L3:
 	j	.L10
 .L11:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L233:
+.L255:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d15,[a15]
-.L234:
+.L256:
 	movh.a	a15,#@his(Standard_Width)
 	lea	a15,[a15]@los(Standard_Width)
-.L235:
+.L257:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d0,[a15]
-.L236:
+.L258:
 	jge.u	d0,d15,.L12
-.L237:
+.L259:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L238:
+.L260:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d15,[a15]
-.L239:
+.L261:
 	movh.a	a15,#@his(Standard_Width)
 	lea	a15,[a15]@los(Standard_Width)
-.L240:
+.L262:
 	addsc.a	a15,a15,d4,#0
 	ld.bu	d0,[a15]
-.L241:
+.L263:
 	sub	d15,d0
-.L242:
+.L264:
 	j	.L13
 .L12:
 	mov	d15,#0
 .L13:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L243:
+.L265:
 	addsc.a	a15,a15,d4,#0
-.L244:
+.L266:
 	st.b	[a15],d15
-.L245:
+.L267:
 	add	d4,#-1
-.L164:
+.L181:
 	extr.u	d4,d4,#0,#8
 .L10:
 	jlt.u	d5,d4,.L11
-.L137:
+.L151:
 	j	.L14
 .L4:
 	j	.L15
@@ -129,11 +129,11 @@ SingleSide_Adding:	.type	func
 .L14:
 .L9:
 	ret
-.L130:
+.L144:
 	
 __SingleSide_Adding_function_end:
 	.size	SingleSide_Adding,__SingleSide_Adding_function_end-SingleSide_Adding
-.L114:
+.L123:
 	; End of function
 	
 	.sdecl	'.text.Image_Adding.Cross_Adding',code,cluster('Cross_Adding')
@@ -142,17 +142,17 @@ __SingleSide_Adding_function_end:
 	
 	.global	Cross_Adding
 ; Function Cross_Adding
-.L96:
+.L103:
 Cross_Adding:	.type	func
 	mov	d15,#0
 	jeq	d15,d4,.L16
-.L250:
+.L272:
 	mov	d15,#3
 	jeq	d15,d4,.L17
-.L251:
+.L273:
 	mov	d15,#4
 	jeq	d15,d4,.L18
-.L252:
+.L274:
 	mov	d15,#5
 	jeq	d15,d4,.L19
 	j	.L20
@@ -161,507 +161,507 @@ Cross_Adding:	.type	func
 .L17:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L253:
+.L275:
 	ld.bu	d15,[a15]
-.L254:
+.L276:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L255:
+.L277:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L256:
+.L278:
 	jeq	d15,#0,.L22
-.L257:
+.L279:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L258:
+.L280:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L259:
+.L281:
 	ld.bu	d15,[a15]
-.L260:
+.L282:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L261:
+.L283:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L262:
+.L284:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L263:
+.L285:
 	ld.bu	d0,[a15]1
-.L264:
+.L286:
 	sub	d15,d0
-.L265:
+.L287:
 	rsub	d15,#0
-.L266:
+.L288:
 	itof	d15,d15
-.L267:
+.L289:
 	movh	d0,#16672
-.L268:
+.L290:
 	div.f	d15,d15,d0
-.L269:
+.L291:
 	st.w	[a2],d15
-.L270:
+.L292:
 	j	.L23
 .L22:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L271:
+.L293:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L272:
+.L294:
 	ld.bu	d0,[a15]119
-.L273:
+.L295:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L274:
+.L296:
 	ld.bu	d15,[a15]1
-.L275:
+.L297:
 	sub	d0,d15
-.L276:
+.L298:
 	rsub	d0,#0
-.L277:
+.L299:
 	itof	d15,d0
-.L278:
+.L300:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L279:
+.L301:
 	ld.bu	d0,[a15]
-.L280:
+.L302:
 	rsub	d0,d0,#119
 	itof	d0,d0
-.L281:
+.L303:
 	div.f	d15,d15,d0
-.L282:
+.L304:
 	st.w	[a2],d15
 .L23:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L283:
-	ld.bu	d15,[a15]
-.L284:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
-.L285:
-	addsc.a	a15,a15,d15,#0
-	ld.bu	d15,[a15]10
-.L286:
-	mov	d0,#187
-.L287:
-	jeq	d15,d0,.L24
-.L288:
-	movh.a	a2,#@his(K_rightside)
-	lea	a2,[a2]@los(K_rightside)
-.L289:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
-.L290:
-	ld.bu	d15,[a15]
-.L291:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
-.L292:
-	addsc.a	a15,a15,d15,#0
-	ld.bu	d15,[a15]10
-.L293:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
-.L294:
-	ld.bu	d0,[a15]1
-.L295:
-	sub	d15,d0
-.L296:
-	rsub	d15,#0
-.L297:
-	itof	d15,d15
-.L298:
-	movh	d0,#16672
-.L299:
-	div.f	d15,d15,d0
-.L300:
-	st.w	[a2],d15
-.L301:
-	j	.L25
-.L24:
-	movh.a	a2,#@his(K_rightside)
-	lea	a2,[a2]@los(K_rightside)
-.L302:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
-.L303:
-	ld.bu	d0,[a15]119
-.L304:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
 .L305:
-	ld.bu	d15,[a15]1
+	ld.bu	d15,[a15]
 .L306:
-	sub	d0,d15
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
 .L307:
-	rsub	d0,#0
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d15,[a15]10
 .L308:
-	itof	d15,d0
+	mov	d0,#187
 .L309:
+	jeq	d15,d0,.L24
+.L310:
+	movh.a	a2,#@his(K_rightside)
+	lea	a2,[a2]@los(K_rightside)
+.L311:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L310:
-	ld.bu	d0,[a15]
-.L311:
-	rsub	d0,d0,#119
-	itof	d0,d0
 .L312:
-	div.f	d15,d15,d0
-.L313:
-	st.w	[a2],d15
-.L25:
-	movh.a	a15,#@his(left_turn_down)
-	lea	a15,[a15]@los(left_turn_down)
-.L314:
 	ld.bu	d15,[a15]
+.L313:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L314:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d15,[a15]10
 .L315:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
 .L316:
-	ld.bu	d0,[a15]
+	ld.bu	d0,[a15]1
 .L317:
-	jge.u	d0,d15,.L26
+	sub	d15,d0
 .L318:
+	rsub	d15,#0
+.L319:
+	itof	d15,d15
+.L320:
+	movh	d0,#16672
+.L321:
+	div.f	d15,d15,d0
+.L322:
+	st.w	[a2],d15
+.L323:
+	j	.L25
+.L24:
+	movh.a	a2,#@his(K_rightside)
+	lea	a2,[a2]@los(K_rightside)
+.L324:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L325:
+	ld.bu	d0,[a15]119
+.L326:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L327:
+	ld.bu	d15,[a15]1
+.L328:
+	sub	d0,d15
+.L329:
+	rsub	d0,#0
+.L330:
+	itof	d15,d0
+.L331:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L332:
+	ld.bu	d0,[a15]
+.L333:
+	rsub	d0,d0,#119
+	itof	d0,d0
+.L334:
+	div.f	d15,d15,d0
+.L335:
+	st.w	[a2],d15
+.L25:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L319:
+.L336:
+	ld.bu	d15,[a15]
+.L337:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L338:
+	ld.bu	d0,[a15]
+.L339:
+	jge.u	d0,d15,.L26
+.L340:
+	movh.a	a15,#@his(left_turn_down)
+	lea	a15,[a15]@los(left_turn_down)
+.L341:
 	ld.bu	d8,[a15]
-.L165:
+.L182:
 	j	.L27
 .L26:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L320:
+.L342:
 	ld.bu	d8,[a15]
 .L27:
 	j	.L28
 .L29:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L321:
+.L343:
 	addsc.a	a12,a15,d8,#0
-.L322:
+.L344:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L323:
+.L345:
 	ld.bu	d15,[a15]1
 	utof	d0,d15
-.L324:
+.L346:
 	movh.a	a15,#@his(K_leftside)
 	lea	a15,[a15]@los(K_leftside)
 	ld.w	d1,[a15]
-.L325:
+.L347:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L326:
+.L348:
 	ld.bu	d2,[a15]
-.L327:
+.L349:
 	sub	d2,d8,d2
 	itof	d2,d2
-.L328:
+.L350:
 	msub.f	d4,d0,d1,d2
 	call	__f_ftouc
-.L329:
+.L351:
 	st.b	[a12],d2
-.L330:
+.L352:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L331:
+.L353:
 	addsc.a	a12,a15,d8,#0
-.L332:
+.L354:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L333:
+.L355:
 	ld.bu	d15,[a15]1
 	utof	d15,d15
-.L334:
+.L356:
 	movh.a	a15,#@his(K_rightside)
 	lea	a15,[a15]@los(K_rightside)
 	ld.w	d0,[a15]
-.L335:
+.L357:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L336:
+.L358:
 	ld.bu	d1,[a15]
-.L337:
+.L359:
 	sub	d1,d8,d1
 	itof	d1,d1
-.L338:
+.L360:
 	msub.f	d4,d15,d0,d1
 	call	__f_ftouc
-.L339:
+.L361:
 	st.b	[a12],d2
-.L340:
+.L362:
 	add	d8,#-1
-.L166:
+.L183:
 	extr.u	d8,d8,#0,#8
 .L28:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L341:
+.L363:
 	ld.bu	d15,[a15]1
-.L342:
+.L364:
 	jlt.u	d15,d8,.L29
-.L141:
+.L155:
 	j	.L30
 .L18:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L343:
+.L365:
 	ld.bu	d15,[a15]
-.L344:
+.L366:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L345:
+.L367:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L346:
+.L368:
 	jeq	d15,#0,.L31
-.L347:
+.L369:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L348:
+.L370:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L349:
+.L371:
 	ld.bu	d15,[a15]
-.L350:
+.L372:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L351:
+.L373:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L352:
+.L374:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L353:
+.L375:
 	ld.bu	d0,[a15]1
-.L354:
+.L376:
 	sub	d15,d0
-.L355:
+.L377:
 	rsub	d15,#0
-.L356:
+.L378:
 	itof	d15,d15
-.L357:
+.L379:
 	movh	d0,#16672
-.L358:
+.L380:
 	div.f	d15,d15,d0
-.L359:
+.L381:
 	st.w	[a2],d15
-.L360:
+.L382:
 	j	.L32
 .L31:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L361:
+.L383:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L362:
+.L384:
 	ld.bu	d0,[a15]119
-.L363:
+.L385:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L364:
+.L386:
 	ld.bu	d15,[a15]1
-.L365:
+.L387:
 	sub	d0,d15
-.L366:
+.L388:
 	rsub	d0,#0
-.L367:
+.L389:
 	itof	d15,d0
-.L368:
+.L390:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L369:
+.L391:
 	ld.bu	d0,[a15]
-.L370:
+.L392:
 	rsub	d0,d0,#119
 	itof	d0,d0
-.L371:
+.L393:
 	div.f	d15,d15,d0
-.L372:
+.L394:
 	st.w	[a2],d15
 .L32:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L373:
+.L395:
 	ld.bu	d15,[a15]
-.L167:
+.L184:
 	j	.L33
 .L34:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L374:
+.L396:
 	ld.bu	d0,[a15]1
 	utof	d0,d0
-.L375:
+.L397:
 	movh.a	a15,#@his(K_leftside)
 	lea	a15,[a15]@los(K_leftside)
 	ld.w	d1,[a15]
 	insert	d1,d1,#0,#31,#1
-.L376:
+.L398:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L377:
+.L399:
 	ld.bu	d2,[a15]
-.L378:
+.L400:
 	sub	d2,d15,d2
 	itof	d2,d2
-.L379:
+.L401:
 	msub.f	d4,d0,d1,d2
 	call	__f_ftouc
-.L380:
+.L402:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L381:
+.L403:
 	addsc.a	a15,a15,d15,#0
-.L169:
+.L186:
 	st.b	[a15],d2
-.L145:
+.L159:
 	add	d15,#-1
-.L168:
+.L185:
 	extr.u	d15,d15,#0,#8
 .L33:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L382:
+.L404:
 	ld.bu	d0,[a15]1
-.L383:
+.L405:
 	jge.u	d15,d0,.L34
-.L143:
+.L157:
 	j	.L35
 .L19:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L384:
+.L406:
 	ld.bu	d15,[a15]
-.L385:
+.L407:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L386:
+.L408:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L387:
+.L409:
 	mov	d0,#187
-.L388:
+.L410:
 	jeq	d15,d0,.L36
-.L389:
+.L411:
 	movh.a	a2,#@his(K_rightside)
 	lea	a2,[a2]@los(K_rightside)
-.L390:
+.L412:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L391:
+.L413:
 	ld.bu	d15,[a15]
-.L392:
+.L414:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L393:
+.L415:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L394:
+.L416:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L395:
+.L417:
 	ld.bu	d0,[a15]1
-.L396:
+.L418:
 	sub	d15,d0
-.L397:
+.L419:
 	rsub	d15,#0
-.L398:
+.L420:
 	itof	d15,d15
-.L399:
+.L421:
 	movh	d0,#16672
-.L400:
+.L422:
 	div.f	d15,d15,d0
-.L401:
+.L423:
 	st.w	[a2],d15
-.L402:
+.L424:
 	j	.L37
 .L36:
 	movh.a	a2,#@his(K_rightside)
 	lea	a2,[a2]@los(K_rightside)
-.L403:
+.L425:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L404:
+.L426:
 	ld.bu	d0,[a15]119
-.L405:
+.L427:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L406:
+.L428:
 	ld.bu	d15,[a15]1
-.L407:
+.L429:
 	sub	d0,d15
-.L408:
+.L430:
 	rsub	d0,#0
-.L409:
+.L431:
 	itof	d15,d0
-.L410:
+.L432:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L411:
+.L433:
 	ld.bu	d0,[a15]
-.L412:
+.L434:
 	rsub	d0,d0,#119
 	itof	d0,d0
-.L413:
+.L435:
 	div.f	d15,d15,d0
-.L414:
+.L436:
 	st.w	[a2],d15
 .L37:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L415:
+.L437:
 	ld.bu	d15,[a15]
-.L170:
+.L187:
 	j	.L38
 .L39:
 	movh.a	a15,#@his(K_rightside)
 	lea	a15,[a15]@los(K_rightside)
 	ld.w	d0,[a15]
 	insert	d0,d0,#0,#31,#1
-.L416:
+.L438:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L417:
+.L439:
 	ld.bu	d1,[a15]
-.L418:
+.L440:
 	sub	d1,d15,d1
 	itof	d1,d1
-.L419:
+.L441:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L420:
+.L442:
 	ld.bu	d2,[a15]1
 	utof	d2,d2
-.L421:
+.L443:
 	madd.f	d4,d2,d0,d1
 	call	__f_ftouc
-.L422:
+.L444:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L423:
+.L445:
 	addsc.a	a15,a15,d15,#0
-.L172:
+.L189:
 	st.b	[a15],d2
-.L149:
+.L163:
 	add	d15,#-1
-.L171:
+.L188:
 	extr.u	d15,d15,#0,#8
 .L38:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L424:
+.L446:
 	ld.bu	d0,[a15]1
-.L425:
+.L447:
 	jge.u	d15,d0,.L39
-.L147:
+.L161:
 	j	.L40
 .L20:
 	j	.L41
@@ -671,11 +671,11 @@ Cross_Adding:	.type	func
 .L30:
 .L21:
 	ret
-.L139:
+.L153:
 	
 __Cross_Adding_function_end:
 	.size	Cross_Adding,__Cross_Adding_function_end-Cross_Adding
-.L119:
+.L128:
 	; End of function
 	
 	.sdecl	'.text.Image_Adding.Circle_Adding',code,cluster('Circle_Adding')
@@ -684,14 +684,14 @@ __Cross_Adding_function_end:
 	
 	.global	Circle_Adding
 ; Function Circle_Adding
-.L98:
+.L105:
 Circle_Adding:	.type	func
 	mov	d15,#0
 	jeq	d15,d4,.L42
-.L430:
+.L452:
 	mov	d15,#1
 	jeq	d15,d4,.L43
-.L431:
+.L453:
 	mov	d15,#2
 	jeq	d15,d4,.L44
 	j	.L45
@@ -701,34 +701,34 @@ Circle_Adding:	.type	func
 	movh.a	a15,#@his(left_ring)
 	lea	a15,[a15]@los(left_ring)
 	ld.bu	d0,[a15]
-.L432:
+.L454:
 	mov	d15,#1
 	jeq	d15,d0,.L47
-.L433:
+.L455:
 	mov	d15,#2
 	jeq	d15,d0,.L48
-.L434:
+.L456:
 	mov	d15,#4
 	jeq	d15,d0,.L49
-.L435:
+.L457:
 	mov	d15,#5
 	jeq	d15,d0,.L50
 	j	.L51
 .L47:
 	mov	d4,#0
-.L173:
+.L190:
 	call	find_ring_points
-.L436:
+.L458:
 	movh.a	a15,#@his(ring_left_point)
 	lea	a15,[a15]@los(ring_left_point)
 	ld.bu	d15,[a15]
 	jne	d15,#0,.L52
-.L437:
+.L459:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L438:
+.L460:
 	ld.bu	d8,[a15]1
-.L174:
+.L191:
 	j	.L53
 .L52:
 	movh.a	a15,#@his(ring_left_point)
@@ -738,187 +738,187 @@ Circle_Adding:	.type	func
 	movh.a	a15,#@his(leftdown_point_flag)
 	lea	a15,[a15]@los(leftdown_point_flag)
 	ld.bu	d0,[a15]
-.L439:
+.L461:
 	jeq	d0,#0,.L54
-.L440:
+.L462:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L441:
+.L463:
 	ld.bu	d15,[a15]
-.L442:
+.L464:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L443:
+.L465:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L444:
+.L466:
 	jeq	d15,#0,.L55
-.L445:
+.L467:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L446:
+.L468:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L447:
+.L469:
 	ld.bu	d15,[a15]
-.L448:
+.L470:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L449:
+.L471:
 	addsc.a	a15,a15,d15,#0
 	ld.bu	d15,[a15]10
-.L450:
+.L472:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L451:
+.L473:
 	ld.bu	d0,[a15]1
-.L452:
+.L474:
 	sub	d0,d15,d0
-.L453:
+.L475:
 	rsub	d0,#0
-.L454:
+.L476:
 	itof	d15,d0
-.L455:
+.L477:
 	movh	d0,#16672
-.L456:
+.L478:
 	div.f	d15,d15,d0
-.L457:
+.L479:
 	st.w	[a2],d15
-.L458:
+.L480:
 	j	.L56
 .L55:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
-.L459:
+.L481:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L460:
+.L482:
 	ld.bu	d0,[a15]119
-.L461:
+.L483:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L462:
+.L484:
 	ld.bu	d15,[a15]1
-.L463:
+.L485:
 	sub	d0,d15
-.L464:
+.L486:
 	rsub	d0,#0
-.L465:
+.L487:
 	itof	d15,d0
-.L466:
+.L488:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L467:
+.L489:
 	ld.bu	d0,[a15]
-.L468:
+.L490:
 	rsub	d0,d0,#119
 	itof	d0,d0
-.L469:
+.L491:
 	div.f	d15,d15,d0
-.L470:
+.L492:
 	st.w	[a2],d15
 .L56:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L471:
+.L493:
 	ld.bu	d15,[a15]
-.L175:
+.L192:
 	j	.L57
 .L58:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L472:
+.L494:
 	addsc.a	a12,a15,d15,#0
-.L473:
+.L495:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L474:
+.L496:
 	ld.bu	d0,[a15]1
 	utof	d0,d0
-.L475:
+.L497:
 	movh.a	a15,#@his(K_leftside)
 	lea	a15,[a15]@los(K_leftside)
 	ld.w	d1,[a15]
-.L476:
+.L498:
 	movh.a	a15,#@his(left_turn_down)
 	lea	a15,[a15]@los(left_turn_down)
-.L477:
+.L499:
 	ld.bu	d2,[a15]
-.L478:
+.L500:
 	sub	d2,d15,d2
 	itof	d2,d2
-.L479:
+.L501:
 	msub.f	d4,d0,d1,d2
 	call	__f_ftouc
-.L480:
+.L502:
 	st.b	[a12],d2
-.L481:
+.L503:
 	add	d15,#-1
-.L176:
+.L193:
 	extr.u	d15,d15,#0,#8
 .L57:
 	jlt.u	d8,d15,.L58
-.L154:
+.L168:
 	j	.L59
 .L54:
 	movh.a	a15,#@his(K_leftside)
 	lea	a15,[a15]@los(K_leftside)
-.L482:
+.L504:
 	movh.a	a2,#@his(leftside)
 	lea	a2,[a2]@los(leftside)
-.L483:
+.L505:
 	ld.bu	d15,[a2]119
-.L484:
+.L506:
 	movh.a	a2,#@his(leftside)
 	lea	a2,[a2]@los(leftside)
-.L485:
+.L507:
 	addsc.a	a2,a2,d8,#0
 	ld.bu	d0,[a2]
-.L486:
+.L508:
 	sub	d15,d0
-.L487:
+.L509:
 	rsub	d15,#0
-.L488:
+.L510:
 	itof	d15,d15
-.L489:
+.L511:
 	rsub	d0,d8,#119
 	itof	d0,d0
-.L490:
+.L512:
 	div.f	d15,d15,d0
-.L491:
+.L513:
 	st.w	[a15],d15
-.L156:
+.L170:
 	mov	d15,#115
-.L177:
+.L194:
 	j	.L60
 .L61:
 	movh.a	a15,#@his(leftside)
 	lea	a15,[a15]@los(leftside)
-.L492:
+.L514:
 	addsc.a	a15,a15,d15,#0
-.L493:
+.L515:
 	movh.a	a2,#@his(leftside)
 	lea	a2,[a2]@los(leftside)
-.L494:
+.L516:
 	ld.bu	d0,[a2]119
 	utof	d0,d0
-.L495:
+.L517:
 	movh.a	a2,#@his(K_leftside)
 	lea	a2,[a2]@los(K_leftside)
 	ld.w	d2,[a2]
-.L496:
+.L518:
 	add	d1,d15,#-120
-.L497:
+.L519:
 	add	d1,#1
 	itof	d1,d1
-.L498:
+.L520:
 	msub.f	d4,d0,d2,d1
 	call	__f_ftouc
-.L499:
+.L521:
 	st.b	[a15],d2
-.L500:
+.L522:
 	add	d15,#-1
-.L178:
+.L195:
 	extr.u	d15,d15,#0,#8
 .L60:
 	jlt.u	d8,d15,.L61
@@ -926,39 +926,39 @@ Circle_Adding:	.type	func
 	j	.L62
 .L48:
 	mov	d4,#115
-.L179:
+.L196:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L501:
+.L523:
 	ld.bu	d5,[a15]1
-.L502:
+.L524:
 	mov	d6,#0
 	call	SingleSide_Adding
-.L503:
+.L525:
 	j	.L63
 .L49:
 	mov	d4,#115
-.L180:
+.L197:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L504:
+.L526:
 	ld.bu	d5,[a15]1
-.L505:
+.L527:
 	mov	d6,#0
 	call	SingleSide_Adding
-.L506:
+.L528:
 	j	.L64
 .L50:
 	mov	d4,#115
-.L181:
+.L198:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L507:
+.L529:
 	ld.bu	d5,[a15]1
-.L508:
+.L530:
 	mov	d6,#1
 	call	SingleSide_Adding
-.L509:
+.L531:
 	j	.L65
 .L51:
 	j	.L66
@@ -972,34 +972,34 @@ Circle_Adding:	.type	func
 	movh.a	a15,#@his(right_ring)
 	lea	a15,[a15]@los(right_ring)
 	ld.bu	d0,[a15]
-.L510:
+.L532:
 	mov	d15,#1
 	jeq	d15,d0,.L68
-.L511:
+.L533:
 	mov	d15,#2
 	jeq	d15,d0,.L69
-.L512:
+.L534:
 	mov	d15,#4
 	jeq	d15,d0,.L70
-.L513:
+.L535:
 	mov	d15,#5
 	jeq	d15,d0,.L71
 	j	.L72
 .L68:
 	mov	d4,#1
-.L182:
+.L199:
 	call	find_ring_points
-.L514:
+.L536:
 	movh.a	a15,#@his(ring_right_point)
 	lea	a15,[a15]@los(ring_right_point)
 	ld.bu	d15,[a15]
 	jne	d15,#0,.L73
-.L515:
+.L537:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L516:
+.L538:
 	ld.bu	d8,[a15]1
-.L183:
+.L200:
 	j	.L74
 .L73:
 	movh.a	a15,#@his(ring_right_point)
@@ -1009,189 +1009,189 @@ Circle_Adding:	.type	func
 	movh.a	a15,#@his(rightdown_point_flag)
 	lea	a15,[a15]@los(rightdown_point_flag)
 	ld.bu	d0,[a15]
-.L517:
-	jeq	d0,#0,.L75
-.L518:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
-.L519:
-	ld.bu	d15,[a15]
-.L520:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
-.L521:
-	addsc.a	a15,a15,d15,#0
-	ld.bu	d0,[a15]10
-.L522:
-	mov	d15,#187
-.L523:
-	jeq	d15,d0,.L76
-.L524:
-	movh.a	a2,#@his(K_rightside)
-	lea	a2,[a2]@los(K_rightside)
-.L525:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
-.L526:
-	ld.bu	d15,[a15]
-.L527:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
-.L528:
-	addsc.a	a15,a15,d15,#0
-	ld.bu	d15,[a15]10
-.L529:
-	movh.a	a15,#@his(right_turn_down)
-	lea	a15,[a15]@los(right_turn_down)
-.L530:
-	ld.bu	d0,[a15]1
-.L531:
-	sub	d15,d0
-.L532:
-	rsub	d15,#0
-.L533:
-	itof	d15,d15
-.L534:
-	movh	d0,#16672
-.L535:
-	div.f	d15,d15,d0
-.L536:
-	st.w	[a2],d15
-.L537:
-	j	.L77
-.L76:
-	movh.a	a2,#@his(K_rightside)
-	lea	a2,[a2]@los(K_rightside)
-.L538:
-	movh.a	a15,#@his(rightside)
-	lea	a15,[a15]@los(rightside)
 .L539:
-	ld.bu	d0,[a15]119
+	jeq	d0,#0,.L75
 .L540:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
 .L541:
-	ld.bu	d15,[a15]1
+	ld.bu	d15,[a15]
 .L542:
-	sub	d0,d15
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
 .L543:
-	rsub	d0,#0
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d0,[a15]10
 .L544:
-	itof	d15,d0
+	mov	d15,#187
 .L545:
+	jeq	d15,d0,.L76
+.L546:
+	movh.a	a2,#@his(K_rightside)
+	lea	a2,[a2]@los(K_rightside)
+.L547:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L546:
+.L548:
+	ld.bu	d15,[a15]
+.L549:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L550:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d15,[a15]10
+.L551:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L552:
+	ld.bu	d0,[a15]1
+.L553:
+	sub	d15,d0
+.L554:
+	rsub	d15,#0
+.L555:
+	itof	d15,d15
+.L556:
+	movh	d0,#16672
+.L557:
+	div.f	d15,d15,d0
+.L558:
+	st.w	[a2],d15
+.L559:
+	j	.L77
+.L76:
+	movh.a	a2,#@his(K_rightside)
+	lea	a2,[a2]@los(K_rightside)
+.L560:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L561:
+	ld.bu	d0,[a15]119
+.L562:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L563:
+	ld.bu	d15,[a15]1
+.L564:
+	sub	d0,d15
+.L565:
+	rsub	d0,#0
+.L566:
+	itof	d15,d0
+.L567:
+	movh.a	a15,#@his(right_turn_down)
+	lea	a15,[a15]@los(right_turn_down)
+.L568:
 	ld.bu	d0,[a15]
-.L547:
+.L569:
 	rsub	d0,d0,#119
 	itof	d0,d0
-.L548:
+.L570:
 	div.f	d15,d15,d0
-.L549:
+.L571:
 	st.w	[a2],d15
 .L77:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L550:
+.L572:
 	ld.bu	d15,[a15]
-.L184:
+.L201:
 	j	.L78
 .L79:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L551:
+.L573:
 	addsc.a	a12,a15,d15,#0
-.L552:
+.L574:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L553:
+.L575:
 	ld.bu	d0,[a15]1
 	utof	d0,d0
-.L554:
+.L576:
 	movh.a	a15,#@his(K_rightside)
 	lea	a15,[a15]@los(K_rightside)
 	ld.w	d1,[a15]
-.L555:
+.L577:
 	movh.a	a15,#@his(right_turn_down)
 	lea	a15,[a15]@los(right_turn_down)
-.L556:
+.L578:
 	ld.bu	d2,[a15]
-.L557:
+.L579:
 	sub	d2,d15,d2
 	itof	d2,d2
-.L558:
+.L580:
 	msub.f	d4,d0,d1,d2
 	call	__f_ftouc
-.L559:
+.L581:
 	st.b	[a12],d2
-.L560:
+.L582:
 	add	d15,#-1
-.L185:
+.L202:
 	extr.u	d15,d15,#0,#8
 .L78:
 	jlt.u	d8,d15,.L79
-.L158:
+.L172:
 	j	.L80
 .L75:
 	movh.a	a15,#@his(K_rightside)
 	lea	a15,[a15]@los(K_rightside)
-.L561:
+.L583:
 	movh.a	a2,#@his(rightside)
 	lea	a2,[a2]@los(rightside)
-.L562:
+.L584:
 	ld.bu	d15,[a2]119
-.L563:
+.L585:
 	movh.a	a2,#@his(rightside)
 	lea	a2,[a2]@los(rightside)
-.L564:
+.L586:
 	addsc.a	a2,a2,d8,#0
 	ld.bu	d0,[a2]
-.L565:
+.L587:
 	sub	d15,d0
-.L566:
+.L588:
 	rsub	d15,#0
-.L567:
+.L589:
 	itof	d15,d15
-.L568:
+.L590:
 	rsub	d0,d8,#119
 	itof	d0,d0
-.L569:
+.L591:
 	div.f	d15,d15,d0
-.L570:
+.L592:
 	st.w	[a15],d15
-.L160:
+.L174:
 	mov	d15,#115
-.L186:
+.L203:
 	j	.L81
 .L82:
 	movh.a	a15,#@his(rightside)
 	lea	a15,[a15]@los(rightside)
-.L571:
+.L593:
 	addsc.a	a15,a15,d15,#0
-.L572:
+.L594:
 	movh.a	a2,#@his(rightside)
 	lea	a2,[a2]@los(rightside)
-.L573:
+.L595:
 	ld.bu	d0,[a2]119
 	utof	d0,d0
-.L574:
+.L596:
 	movh.a	a2,#@his(K_rightside)
 	lea	a2,[a2]@los(K_rightside)
 	ld.w	d2,[a2]
-.L575:
+.L597:
 	add	d1,d15,#-120
-.L576:
+.L598:
 	add	d1,#1
 	itof	d1,d1
-.L577:
+.L599:
 	msub.f	d4,d0,d2,d1
 	call	__f_ftouc
-.L578:
+.L600:
 	st.b	[a15],d2
-.L579:
+.L601:
 	add	d15,#-1
-.L187:
+.L204:
 	extr.u	d15,d15,#0,#8
 .L81:
 	jlt.u	d8,d15,.L82
@@ -1199,39 +1199,39 @@ Circle_Adding:	.type	func
 	j	.L83
 .L69:
 	mov	d4,#115
-.L188:
+.L205:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L580:
+.L602:
 	ld.bu	d5,[a15]1
-.L581:
+.L603:
 	mov	d6,#1
 	call	SingleSide_Adding
-.L582:
+.L604:
 	j	.L84
 .L70:
 	mov	d4,#115
-.L189:
+.L206:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L583:
+.L605:
 	ld.bu	d5,[a15]1
-.L584:
+.L606:
 	mov	d6,#1
 	call	SingleSide_Adding
-.L585:
+.L607:
 	j	.L85
 .L71:
 	mov	d4,#115
-.L190:
+.L207:
 	movh.a	a15,#@his(longest_white_col)
 	lea	a15,[a15]@los(longest_white_col)
-.L586:
+.L608:
 	ld.bu	d5,[a15]1
-.L587:
+.L609:
 	mov	d6,#0
 	call	SingleSide_Adding
-.L588:
+.L610:
 	j	.L86
 .L72:
 	j	.L87
@@ -1244,11 +1244,131 @@ Circle_Adding:	.type	func
 .L67:
 .L46:
 	ret
-.L151:
+.L165:
 	
 __Circle_Adding_function_end:
 	.size	Circle_Adding,__Circle_Adding_function_end-Circle_Adding
-.L124:
+.L133:
+	; End of function
+	
+	.sdecl	'.text.Image_Adding.Single_Adding',code,cluster('Single_Adding')
+	.sect	'.text.Image_Adding.Single_Adding'
+	.align	2
+	
+	.global	Single_Adding
+; Function Single_Adding
+.L107:
+Single_Adding:	.type	func
+	mov	d15,#115
+.L208:
+	j	.L88
+.L89:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L615:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d0,[a15]
+.L616:
+	movh.a	a15,#@his(leftside)
+	lea	a15,[a15]@los(leftside)
+.L617:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d1,[a15]
+.L618:
+	sub	d0,d1
+.L619:
+	movh.a	a15,#@his(Standard_Width)
+	lea	a15,[a15]@los(Standard_Width)
+.L620:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d1,[a15]
+.L621:
+	mul	d1,d1,#3
+.L622:
+	mov	d2,#4
+.L623:
+	div	e2,d1,d2
+.L624:
+	jge	d0,d2,.L90
+.L625:
+	movh.a	a15,#@his(leftside)
+	lea	a15,[a15]@los(leftside)
+.L626:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d0,[a15]
+.L627:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L628:
+	addsc.a	a15,a15,d15,#0
+	ld.bu	d1,[a15]
+.L629:
+	rsub	d1,d1,#188
+.L630:
+	jge	d0,d1,.L91
+.L631:
+	movh.a	a15,#@his(rightside)
+	lea	a15,[a15]@los(rightside)
+.L632:
+	addsc.a	a15,a15,d15,#0
+.L633:
+	movh.a	a2,#@his(leftside)
+	lea	a2,[a2]@los(leftside)
+.L634:
+	addsc.a	a2,a2,d15,#0
+	ld.bu	d0,[a2]
+.L635:
+	movh.a	a2,#@his(Standard_Width)
+	lea	a2,[a2]@los(Standard_Width)
+.L636:
+	addsc.a	a2,a2,d15,#0
+	ld.bu	d1,[a2]
+.L637:
+	add	d0,d1
+.L638:
+	st.b	[a15],d0
+.L639:
+	j	.L92
+.L91:
+	movh.a	a15,#@his(leftside)
+	lea	a15,[a15]@los(leftside)
+.L640:
+	addsc.a	a15,a15,d15,#0
+.L641:
+	movh.a	a2,#@his(rightside)
+	lea	a2,[a2]@los(rightside)
+.L642:
+	addsc.a	a2,a2,d15,#0
+	ld.bu	d0,[a2]
+.L643:
+	movh.a	a2,#@his(Standard_Width)
+	lea	a2,[a2]@los(Standard_Width)
+.L644:
+	addsc.a	a2,a2,d15,#0
+	ld.bu	d1,[a2]
+.L645:
+	sub	d0,d1
+.L646:
+	st.b	[a15],d0
+.L92:
+.L90:
+	add	d15,#-1
+.L209:
+	extr.u	d15,d15,#0,#8
+.L88:
+	movh.a	a15,#@his(longest_white_col)
+	lea	a15,[a15]@los(longest_white_col)
+.L647:
+	ld.bu	d0,[a15]1
+.L648:
+	jlt.u	d0,d15,.L89
+.L177:
+	ret
+.L176:
+	
+__Single_Adding_function_end:
+	.size	Single_Adding,__Single_Adding_function_end-Single_Adding
+.L138:
 	; End of function
 	
 	.sdecl	'.text.Image_Adding.adding_line_process',code,cluster('adding_line_process')
@@ -1257,54 +1377,65 @@ __Circle_Adding_function_end:
 	
 	.global	adding_line_process
 ; Function adding_line_process
-.L100:
+.L109:
 adding_line_process:	.type	func
 	movh.a	a15,#@his(crossflag)
 	lea	a15,[a15]@los(crossflag)
 	ld.bu	d15,[a15]
-.L203:
-	jeq	d15,#0,.L88
-.L204:
+.L222:
+	jeq	d15,#0,.L93
+.L223:
 	movh.a	a15,#@his(crossflag)
 	lea	a15,[a15]@los(crossflag)
 	ld.bu	d15,[a15]
-.L205:
+.L224:
 	add	d15,#3
-.L206:
+.L225:
 	add	d15,#-1
 	extr.u	d4,d15,#0,#8
 	call	Cross_Adding
-.L207:
-	j	.L89
-.L88:
+.L226:
+	j	.L94
+.L93:
 	movh.a	a15,#@his(left_ring)
 	lea	a15,[a15]@los(left_ring)
 	ld.bu	d15,[a15]
-.L208:
-	jeq	d15,#0,.L90
-.L209:
+.L227:
+	jeq	d15,#0,.L95
+.L228:
 	mov	d4,#1
 	call	Circle_Adding
-.L210:
-	j	.L91
-.L90:
+.L229:
+	j	.L96
+.L95:
 	movh.a	a15,#@his(right_ring)
 	lea	a15,[a15]@los(right_ring)
 	ld.bu	d15,[a15]
-.L211:
-	jeq	d15,#0,.L92
-.L212:
+.L230:
+	jeq	d15,#0,.L97
+.L231:
 	mov	d4,#2
 	call	Circle_Adding
-.L92:
-.L91:
-.L89:
+.L232:
+	j	.L98
+.L97:
+	movh.a	a15,#@his(singleflag)
+	lea	a15,[a15]@los(singleflag)
+	ld.bu	d15,[a15]
+.L233:
+	jeq	d15,#0,.L99
+.L234:
+	call	Single_Adding
+.L99:
+.L98:
+.L96:
+.L94:
 	ret
-.L129:
+.L143:
 	
 __adding_line_process_function_end:
 	.size	adding_line_process,__adding_line_process_function_end-adding_line_process
-.L109:
+.L118:
 	; End of function
 	
 	.sdecl	'.data.Image_Adding.K_leftside',data,cluster('K_leftside')
@@ -1327,9 +1458,11 @@ K_rightside:	.type	object
 	.calls	'Circle_Adding','SingleSide_Adding'
 	.calls	'adding_line_process','Cross_Adding'
 	.calls	'adding_line_process','Circle_Adding'
+	.calls	'adding_line_process','Single_Adding'
 	.calls	'SingleSide_Adding','',0
 	.calls	'Cross_Adding','',0
 	.calls	'Circle_Adding','',0
+	.calls	'Single_Adding','',0
 	.extern	longest_white_col
 	.extern	Standard_Width
 	.extern	leftside
@@ -1344,21 +1477,22 @@ K_rightside:	.type	object
 	.extern	left_ring
 	.extern	right_ring
 	.extern	crossflag
+	.extern	singleflag
 	.extern	__f_ftouc
 	.calls	'adding_line_process','',0
 	.sdecl	'.debug_info',debug
 	.sect	'.debug_info'
-.L102:
-	.word	304864
+.L111:
+	.word	304885
 	.half	3
-	.word	.L103
+	.word	.L112
 	.byte	4
-.L101:
+.L110:
 	.byte	1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
-	.word	.L104
+	.word	.L113
 	.byte	2,1,1,3
 	.word	174
 	.byte	4
@@ -1367,7 +1501,7 @@ K_rightside:	.type	object
 	.word	177
 	.byte	6,0,7
 	.byte	'__fract',0,4,128,1
-.L162:
+.L179:
 	.byte	7
 	.byte	'float',0,4,4,8
 	.byte	'Ifx__float_to_fract',0,3,1,152,2,18
@@ -1433,7 +1567,7 @@ K_rightside:	.type	object
 	.byte	'B',0
 	.word	549
 	.byte	4,2,35,0,0
-.L131:
+.L145:
 	.byte	7
 	.byte	'unsigned char',0,1,8,7
 	.byte	'unsigned short int',0,2,7,11
@@ -41337,7 +41471,7 @@ K_rightside:	.type	object
 	.byte	1,2,35,17,0,3
 	.word	302566
 	.byte	24,1,1,23
-	.word	.L191-.L102
+	.word	.L210-.L111
 	.byte	23
 	.word	297919
 	.byte	23
@@ -41348,7 +41482,7 @@ K_rightside:	.type	object
 	.byte	'IfxGtm_Tom_PwmHl_UpdateShift',0,61,159,1,35
 	.word	303069
 	.byte	24,1,1,23
-	.word	.L191-.L102
+	.word	.L210-.L111
 	.byte	23
 	.word	298043
 	.byte	23
@@ -41371,7 +41505,7 @@ K_rightside:	.type	object
 	.word	303045
 	.byte	4,2,35,20,14
 	.byte	'update',0
-	.word	.L192-.L102
+	.word	.L211-.L111
 	.byte	4,2,35,24,14
 	.byte	'updateAndShift',0
 	.word	303074
@@ -41397,7 +41531,7 @@ K_rightside:	.type	object
 	.byte	'coutxTemp',0
 	.word	303183
 	.byte	4,2,35,56,0
-.L191:
+.L210:
 	.byte	3
 	.word	303188
 	.byte	24,1,1,23
@@ -41406,7 +41540,7 @@ K_rightside:	.type	object
 	.word	297919
 	.byte	0,3
 	.word	303399
-.L192:
+.L211:
 	.byte	21
 	.byte	'IfxGtm_Tom_PwmHl_Update',0,61,157,1,35
 	.word	303413
@@ -41510,7 +41644,7 @@ K_rightside:	.type	object
 	.byte	1,2,35,17,0,3
 	.word	303621
 	.byte	24,1,1,23
-	.word	.L193-.L102
+	.word	.L212-.L111
 	.byte	23
 	.word	297919
 	.byte	23
@@ -41521,7 +41655,7 @@ K_rightside:	.type	object
 	.byte	'IfxGtm_Atom_PwmHl_UpdateShift',0,63,119,36
 	.word	304100
 	.byte	24,1,1,23
-	.word	.L193-.L102
+	.word	.L212-.L111
 	.byte	23
 	.word	298043
 	.byte	23
@@ -41544,7 +41678,7 @@ K_rightside:	.type	object
 	.word	304076
 	.byte	4,2,35,20,14
 	.byte	'update',0
-	.word	.L194-.L102
+	.word	.L213-.L111
 	.byte	4,2,35,24,14
 	.byte	'updateAndShift',0
 	.word	304105
@@ -41570,7 +41704,7 @@ K_rightside:	.type	object
 	.byte	'coutxTemp',0
 	.word	304214
 	.byte	4,2,35,64,0
-.L193:
+.L212:
 	.byte	3
 	.word	304219
 	.byte	24,1,1,23
@@ -41579,7 +41713,7 @@ K_rightside:	.type	object
 	.word	297919
 	.byte	0,3
 	.word	304432
-.L194:
+.L213:
 	.byte	21
 	.byte	'IfxGtm_Atom_PwmHl_Update',0,63,117,36
 	.word	304446
@@ -41635,10 +41769,13 @@ K_rightside:	.type	object
 	.byte	1,1,36
 	.byte	'crossflag',0,64,18,16
 	.word	685
+	.byte	1,1,36
+	.byte	'singleflag',0,64,21,16
+	.word	685
 	.byte	1,1,0
 	.sdecl	'.debug_abbrev',debug
 	.sect	'.debug_abbrev'
-.L103:
+.L112:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,16,6,0,0,2,21,0,54,15,39,12,0,0,3,15,0,73,19,0,0,4,46,1,3,8,32,13
 	.byte	58,15,59,15,57,15,54,15,39,12,0,0,5,5,0,3,8,58,15,59,15,57,15,73,19,0,0,6,11,0,0,0,7,36,0,3,8,11,15,62
 	.byte	15,0,0,8,46,1,3,8,32,13,58,15,59,15,57,15,73,19,54,15,39,12,0,0,9,59,0,3,8,0,0,10,53,0,73,19,0,0,11,19
@@ -41652,12 +41789,12 @@ K_rightside:	.type	object
 	.byte	63,12,60,12,0,0,0
 	.sdecl	'.debug_line',debug
 	.sect	'.debug_line'
-.L104:
-	.word	.L196-.L195
-.L195:
+.L113:
+	.word	.L215-.L214
+.L214:
 	.half	3
-	.word	.L198-.L197
-.L197:
+	.word	.L217-.L216
+.L216:
 	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1
 	.byte	'D:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\Infra\\\\Sfr\\\\TC37A\\\\_Reg',0
 	.byte	'D:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\\\_Impl',0
@@ -41770,1441 +41907,1594 @@ K_rightside:	.type	object
 	.byte	'D:\\\\MK\\\\Competition\\\\car\\\\workplace\\\\MK20th_377\\\\libraries\\\\infineon_libraries\\\\iLLD\\\\TC37A\\\\Tricore\\Gtm\\Atom\\PwmHl\\IfxGtm_Atom_PwmHl.h',0
 	.byte	0,0,0
 	.byte	'..\\code\\Image\\Image_Main.h',0,0,0,0,0
-.L198:
-.L196:
+.L217:
+.L215:
 	.sdecl	'.debug_info',debug,cluster('adding_line_process')
 	.sect	'.debug_info'
-.L105:
+.L114:
 	.word	230
 	.half	3
-	.word	.L106
+	.word	.L115
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
-	.word	.L108,.L107
+	.word	.L117,.L116
 	.byte	2
-	.word	.L101
+	.word	.L110
 	.byte	3
-	.byte	'adding_line_process',0,1,187,1,6,1,1,1
-	.word	.L100,.L129,.L99
+	.byte	'adding_line_process',0,1,201,1,6,1,1,1
+	.word	.L109,.L143,.L108
 	.byte	4
-	.word	.L100,.L129
+	.word	.L109,.L143
 	.byte	0,0
 	.sdecl	'.debug_abbrev',debug,cluster('adding_line_process')
 	.sect	'.debug_abbrev'
-.L106:
+.L115:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
 	.byte	39,12,63,12,17,1,18,1,64,6,0,0,4,11,0,17,1,18,1,0,0,0
 	.sdecl	'.debug_line',debug,cluster('adding_line_process')
 	.sect	'.debug_line'
-.L107:
-	.word	.L200-.L199
-.L199:
+.L116:
+	.word	.L219-.L218
+.L218:
 	.half	3
-	.word	.L202-.L201
-.L201:
+	.word	.L221-.L220
+.L220:
 	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
 	.byte	'../code/Image/Image_Adding.c',0,0,0,0,0
-.L202:
+.L221:
 	.byte	5,8,7,0,5,2
-	.word	.L100
-	.byte	3,188,1,1,5,5,9
-	.half	.L203-.L100
+	.word	.L109
+	.byte	3,202,1,1,5,5,9
+	.half	.L222-.L109
 	.byte	1,5,37,7,9
-	.half	.L204-.L203
-	.byte	3,2,1,5,35,9
-	.half	.L205-.L204
+	.half	.L223-.L222
+	.byte	3,1,1,5,35,9
+	.half	.L224-.L223
 	.byte	1,5,47,9
-	.half	.L206-.L205
+	.half	.L225-.L224
 	.byte	1,5,51,9
-	.half	.L207-.L206
+	.half	.L226-.L225
 	.byte	1,5,13,9
-	.half	.L88-.L207
-	.byte	3,2,1,5,10,9
-	.half	.L208-.L88
+	.half	.L93-.L226
+	.byte	3,1,1,5,10,9
+	.half	.L227-.L93
 	.byte	1,5,23,7,9
-	.half	.L209-.L208
-	.byte	3,2,1,5,33,9
-	.half	.L210-.L209
+	.half	.L228-.L227
+	.byte	3,1,1,5,33,9
+	.half	.L229-.L228
 	.byte	1,5,13,9
-	.half	.L90-.L210
-	.byte	3,2,1,5,10,9
-	.half	.L211-.L90
+	.half	.L95-.L229
+	.byte	3,1,1,5,10,9
+	.half	.L230-.L95
 	.byte	1,5,23,7,9
-	.half	.L212-.L211
-	.byte	3,2,1,5,1,9
-	.half	.L89-.L212
-	.byte	3,2,1,7,9
-	.half	.L109-.L89
+	.half	.L231-.L230
+	.byte	3,1,1,5,34,9
+	.half	.L232-.L231
+	.byte	1,5,13,9
+	.half	.L97-.L232
+	.byte	3,1,1,5,10,9
+	.half	.L233-.L97
+	.byte	1,5,22,7,9
+	.half	.L234-.L233
+	.byte	3,1,1,5,1,9
+	.half	.L94-.L234
+	.byte	3,1,1,7,9
+	.half	.L118-.L94
 	.byte	0,1,1
-.L200:
+.L219:
 	.sdecl	'.debug_ranges',debug,cluster('adding_line_process')
 	.sect	'.debug_ranges'
-.L108:
-	.word	-1,.L100,0,.L109-.L100,0,0
+.L117:
+	.word	-1,.L109,0,.L118-.L109,0,0
 	.sdecl	'.debug_info',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_info'
-.L110:
+.L119:
 	.word	338
 	.half	3
-	.word	.L111
+	.word	.L120
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
-	.word	.L113,.L112
+	.word	.L122,.L121
 	.byte	2
-	.word	.L101
+	.word	.L110
 	.byte	3
 	.byte	'SingleSide_Adding',0,1,19,6,1,1,1
-	.word	.L94,.L130,.L93
+	.word	.L101,.L144,.L100
 	.byte	4
 	.byte	'Start_Row',0,1,19,32
-	.word	.L131,.L132
+	.word	.L145,.L146
 	.byte	4
 	.byte	'End_Row',0,1,19,51
-	.word	.L131,.L133
+	.word	.L145,.L147
 	.byte	4
 	.byte	'Ref_Dir',0,1,19,68
-	.word	.L131,.L134
+	.word	.L145,.L148
 	.byte	5
-	.word	.L94,.L130
+	.word	.L101,.L144
 	.byte	5
-	.word	.L2,.L135
+	.word	.L2,.L149
 	.byte	6
 	.byte	'i',0,1,24,25
-	.word	.L131,.L136
+	.word	.L145,.L150
 	.byte	0,5
-	.word	.L3,.L137
+	.word	.L3,.L151
 	.byte	6
 	.byte	'i',0,1,30,25
-	.word	.L131,.L138
+	.word	.L145,.L152
 	.byte	0,0,0,0
 	.sdecl	'.debug_abbrev',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_abbrev'
-.L111:
+.L120:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
 	.byte	39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6,52,0,3
 	.byte	8,58,15,59,15,57,15,73,16,2,6,0,0,0
 	.sdecl	'.debug_line',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_line'
-.L112:
-	.word	.L214-.L213
-.L213:
+.L121:
+	.word	.L236-.L235
+.L235:
 	.half	3
-	.word	.L216-.L215
-.L215:
+	.word	.L238-.L237
+.L237:
 	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
 	.byte	'../code/Image/Image_Adding.c',0,0,0,0,0
-.L216:
+.L238:
 	.byte	5,14,7,0,5,2
-	.word	.L94
+	.word	.L101
 	.byte	3,22,1,9
-	.half	.L217-.L94
+	.half	.L239-.L101
 	.byte	3,6,1,5,51,9
-	.half	.L2-.L217
+	.half	.L2-.L239
 	.byte	3,123,1,5,32,9
 	.half	.L6-.L2
 	.byte	3,2,1,5,40,9
-	.half	.L218-.L6
+	.half	.L240-.L6
 	.byte	1,5,46,9
-	.half	.L219-.L218
+	.half	.L241-.L240
 	.byte	1,5,60,9
-	.half	.L220-.L219
+	.half	.L242-.L241
 	.byte	1,5,44,9
-	.half	.L221-.L220
+	.half	.L243-.L242
 	.byte	1,5,76,9
-	.half	.L222-.L221
+	.half	.L244-.L243
 	.byte	1,5,32,9
-	.half	.L223-.L222
+	.half	.L245-.L244
 	.byte	1,5,82,7,9
-	.half	.L224-.L223
+	.half	.L246-.L245
 	.byte	1,5,90,9
-	.half	.L225-.L224
+	.half	.L247-.L246
 	.byte	1,5,96,9
-	.half	.L226-.L225
+	.half	.L248-.L247
 	.byte	1,5,110,9
-	.half	.L227-.L226
+	.half	.L249-.L248
 	.byte	1,5,94,9
-	.half	.L228-.L227
+	.half	.L250-.L249
 	.byte	1,5,114,9
-	.half	.L229-.L228
+	.half	.L251-.L250
 	.byte	1,5,80,9
-	.half	.L7-.L229
+	.half	.L7-.L251
 	.byte	1,5,17,9
 	.half	.L8-.L7
 	.byte	1,5,26,9
-	.half	.L230-.L8
+	.half	.L252-.L8
 	.byte	1,5,30,9
-	.half	.L231-.L230
+	.half	.L253-.L252
 	.byte	1,5,55,9
-	.half	.L232-.L231
+	.half	.L254-.L253
 	.byte	3,126,1,5,51,9
-	.half	.L5-.L232
+	.half	.L5-.L254
 	.byte	1,5,13,7,9
-	.half	.L135-.L5
+	.half	.L149-.L5
 	.byte	3,4,1,5,51,9
-	.half	.L3-.L135
+	.half	.L3-.L149
 	.byte	3,2,1,5,31,9
 	.half	.L11-.L3
 	.byte	3,2,1,5,40,9
-	.half	.L233-.L11
+	.half	.L255-.L11
 	.byte	1,5,46,9
-	.half	.L234-.L233
+	.half	.L256-.L255
 	.byte	1,5,60,9
-	.half	.L235-.L234
+	.half	.L257-.L256
 	.byte	1,5,31,9
-	.half	.L236-.L235
+	.half	.L258-.L257
 	.byte	1,5,66,7,9
-	.half	.L237-.L236
+	.half	.L259-.L258
 	.byte	1,5,75,9
-	.half	.L238-.L237
+	.half	.L260-.L259
 	.byte	1,5,81,9
-	.half	.L239-.L238
+	.half	.L261-.L260
 	.byte	1,5,95,9
-	.half	.L240-.L239
+	.half	.L262-.L261
 	.byte	1,5,79,9
-	.half	.L241-.L240
+	.half	.L263-.L262
 	.byte	1,5,99,9
-	.half	.L242-.L241
+	.half	.L264-.L263
 	.byte	1,5,64,9
-	.half	.L12-.L242
+	.half	.L12-.L264
 	.byte	1,5,17,9
 	.half	.L13-.L12
 	.byte	1,5,25,9
-	.half	.L243-.L13
+	.half	.L265-.L13
 	.byte	1,5,29,9
-	.half	.L244-.L243
+	.half	.L266-.L265
 	.byte	1,5,55,9
-	.half	.L245-.L244
+	.half	.L267-.L266
 	.byte	3,126,1,5,51,9
-	.half	.L10-.L245
+	.half	.L10-.L267
 	.byte	1,5,13,7,9
-	.half	.L137-.L10
+	.half	.L151-.L10
 	.byte	3,4,1,9
-	.half	.L4-.L137
+	.half	.L4-.L151
 	.byte	3,2,1,5,1,9
 	.half	.L9-.L4
 	.byte	3,2,1,7,9
-	.half	.L114-.L9
+	.half	.L123-.L9
 	.byte	0,1,1
-.L214:
+.L236:
 	.sdecl	'.debug_ranges',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_ranges'
-.L113:
-	.word	-1,.L94,0,.L114-.L94,0,0
+.L122:
+	.word	-1,.L101,0,.L123-.L101,0,0
 	.sdecl	'.debug_info',debug,cluster('Cross_Adding')
 	.sect	'.debug_info'
-.L115:
+.L124:
 	.word	366
 	.half	3
-	.word	.L116
+	.word	.L125
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
-	.word	.L118,.L117
+	.word	.L127,.L126
 	.byte	2
-	.word	.L101
+	.word	.L110
 	.byte	3
 	.byte	'Cross_Adding',0,1,40,6,1,1,1
-	.word	.L96,.L139,.L95
+	.word	.L103,.L153,.L102
 	.byte	4
 	.byte	'Cross_Type',0,1,40,27
-	.word	.L131,.L140
+	.word	.L145,.L154
 	.byte	5
-	.word	.L96,.L139
+	.word	.L103,.L153
 	.byte	5
-	.word	.L25,.L141
+	.word	.L25,.L155
 	.byte	6
 	.byte	'i',0,1,57,25
-	.word	.L131,.L142
+	.word	.L145,.L156
 	.byte	0,5
-	.word	.L32,.L143
+	.word	.L32,.L157
 	.byte	6
 	.byte	'i',0,1,69,25
-	.word	.L131,.L144
+	.word	.L145,.L158
 	.byte	5
-	.word	.L34,.L145
+	.word	.L34,.L159
 	.byte	6
 	.byte	'a',0,1,71,25
-	.word	.L131,.L146
+	.word	.L145,.L160
 	.byte	0,0,5
-	.word	.L37,.L147
+	.word	.L37,.L161
 	.byte	6
 	.byte	'i',0,1,82,25
-	.word	.L131,.L148
+	.word	.L145,.L162
 	.byte	5
-	.word	.L39,.L149
+	.word	.L39,.L163
 	.byte	6
 	.byte	'b',0,1,84,25
-	.word	.L131,.L150
+	.word	.L145,.L164
 	.byte	0,0,0,0,0
 	.sdecl	'.debug_abbrev',debug,cluster('Cross_Adding')
 	.sect	'.debug_abbrev'
-.L116:
+.L125:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
 	.byte	39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6,52,0,3
 	.byte	8,58,15,59,15,57,15,73,16,2,6,0,0,0
 	.sdecl	'.debug_line',debug,cluster('Cross_Adding')
 	.sect	'.debug_line'
-.L117:
-	.word	.L247-.L246
-.L246:
+.L126:
+	.word	.L269-.L268
+.L268:
 	.half	3
-	.word	.L249-.L248
-.L248:
+	.word	.L271-.L270
+.L270:
 	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
 	.byte	'../code/Image/Image_Adding.c',0,0,0,0,0
-.L249:
+.L271:
 	.byte	5,14,7,0,5,2
-	.word	.L96
+	.word	.L103
 	.byte	3,43,1,9
-	.half	.L250-.L96
+	.half	.L272-.L103
 	.byte	3,2,1,9
-	.half	.L251-.L250
+	.half	.L273-.L272
 	.byte	3,17,1,9
-	.half	.L252-.L251
+	.half	.L274-.L273
 	.byte	3,13,1,5,13,9
-	.half	.L16-.L252
+	.half	.L16-.L274
 	.byte	3,97,1,5,25,9
 	.half	.L17-.L16
 	.byte	3,2,1,5,39,9
-	.half	.L253-.L17
+	.half	.L275-.L17
 	.byte	1,5,16,9
-	.half	.L254-.L253
-	.byte	1,5,24,9
-	.half	.L255-.L254
-	.byte	1,5,13,9
-	.half	.L256-.L255
-	.byte	1,5,17,7,9
-	.half	.L257-.L256
-	.byte	3,1,1,5,50,9
-	.half	.L258-.L257
-	.byte	1,5,64,9
-	.half	.L259-.L258
-	.byte	1,5,41,9
-	.half	.L260-.L259
-	.byte	1,5,49,9
-	.half	.L261-.L260
-	.byte	1,5,76,9
-	.half	.L262-.L261
-	.byte	1,5,90,9
-	.half	.L263-.L262
-	.byte	1,5,74,9
-	.half	.L264-.L263
-	.byte	1,5,38,9
-	.half	.L265-.L264
-	.byte	1,5,30,9
-	.half	.L266-.L265
-	.byte	1,5,97,9
-	.half	.L267-.L266
-	.byte	1,5,95,9
-	.half	.L268-.L267
-	.byte	1,5,28,9
-	.half	.L269-.L268
-	.byte	1,5,99,9
-	.half	.L270-.L269
-	.byte	1,5,17,9
-	.half	.L22-.L270
-	.byte	3,2,1,5,41,9
-	.half	.L271-.L22
-	.byte	1,5,49,9
-	.half	.L272-.L271
-	.byte	1,5,67,9
-	.half	.L273-.L272
-	.byte	1,5,81,9
-	.half	.L274-.L273
-	.byte	1,5,65,9
-	.half	.L275-.L274
-	.byte	1,5,38,9
 	.half	.L276-.L275
-	.byte	1,5,30,9
+	.byte	1,5,24,9
 	.half	.L277-.L276
-	.byte	1,5,105,9
-	.half	.L278-.L277
-	.byte	1,5,119,9
-	.half	.L279-.L278
-	.byte	1,5,103,9
-	.half	.L280-.L279
-	.byte	1,5,86,9
-	.half	.L281-.L280
-	.byte	1,5,28,9
-	.half	.L282-.L281
-	.byte	1,5,26,9
-	.half	.L23-.L282
-	.byte	3,2,1,5,41,9
-	.half	.L283-.L23
-	.byte	1,5,16,9
-	.half	.L284-.L283
-	.byte	1,5,25,9
-	.half	.L285-.L284
-	.byte	1,5,64,9
-	.half	.L286-.L285
 	.byte	1,5,13,9
-	.half	.L287-.L286
+	.half	.L278-.L277
 	.byte	1,5,17,7,9
-	.half	.L288-.L287
-	.byte	3,1,1,5,52,9
-	.half	.L289-.L288
-	.byte	1,5,67,9
-	.half	.L290-.L289
-	.byte	1,5,42,9
-	.half	.L291-.L290
-	.byte	1,5,51,9
-	.half	.L292-.L291
-	.byte	1,5,79,9
-	.half	.L293-.L292
-	.byte	1,5,94,9
-	.half	.L294-.L293
-	.byte	1,5,77,9
-	.half	.L295-.L294
-	.byte	1,5,39,9
-	.half	.L296-.L295
-	.byte	1,5,31,9
-	.half	.L297-.L296
-	.byte	1,5,101,9
-	.half	.L298-.L297
-	.byte	1,5,99,9
-	.half	.L299-.L298
-	.byte	1,5,29,9
-	.half	.L300-.L299
-	.byte	1,5,103,9
-	.half	.L301-.L300
-	.byte	1,5,17,9
-	.half	.L24-.L301
-	.byte	3,2,1,5,42,9
-	.half	.L302-.L24
-	.byte	1,5,51,9
-	.half	.L303-.L302
-	.byte	1,5,69,9
-	.half	.L304-.L303
-	.byte	1,5,84,9
-	.half	.L305-.L304
-	.byte	1,5,67,9
-	.half	.L306-.L305
-	.byte	1,5,39,9
-	.half	.L307-.L306
-	.byte	1,5,31,9
-	.half	.L308-.L307
-	.byte	1,5,108,9
-	.half	.L309-.L308
-	.byte	1,5,123,9
-	.half	.L310-.L309
-	.byte	1,5,106,9
-	.half	.L311-.L310
-	.byte	1,5,89,9
-	.half	.L312-.L311
-	.byte	1,5,29,9
-	.half	.L313-.L312
-	.byte	1,9
-	.half	.L25-.L313
-	.byte	3,2,1,5,43,9
-	.half	.L314-.L25
-	.byte	1,5,49,9
-	.half	.L315-.L314
+	.half	.L279-.L278
+	.byte	3,1,1,5,50,9
+	.half	.L280-.L279
 	.byte	1,5,64,9
-	.half	.L316-.L315
-	.byte	1,5,29,9
-	.half	.L317-.L316
-	.byte	1,5,70,7,9
-	.half	.L318-.L317
-	.byte	1,5,84,9
-	.half	.L319-.L318
-	.byte	1,5,88,9
-	.half	.L165-.L319
+	.half	.L281-.L280
+	.byte	1,5,41,9
+	.half	.L282-.L281
+	.byte	1,5,49,9
+	.half	.L283-.L282
+	.byte	1,5,76,9
+	.half	.L284-.L283
 	.byte	1,5,90,9
-	.half	.L26-.L165
+	.half	.L285-.L284
+	.byte	1,5,74,9
+	.half	.L286-.L285
+	.byte	1,5,38,9
+	.half	.L287-.L286
+	.byte	1,5,30,9
+	.half	.L288-.L287
+	.byte	1,5,97,9
+	.half	.L289-.L288
+	.byte	1,5,95,9
+	.half	.L290-.L289
+	.byte	1,5,28,9
+	.half	.L291-.L290
+	.byte	1,5,99,9
+	.half	.L292-.L291
+	.byte	1,5,17,9
+	.half	.L22-.L292
+	.byte	3,2,1,5,41,9
+	.half	.L293-.L22
+	.byte	1,5,49,9
+	.half	.L294-.L293
+	.byte	1,5,67,9
+	.half	.L295-.L294
+	.byte	1,5,81,9
+	.half	.L296-.L295
+	.byte	1,5,65,9
+	.half	.L297-.L296
+	.byte	1,5,38,9
+	.half	.L298-.L297
+	.byte	1,5,30,9
+	.half	.L299-.L298
 	.byte	1,5,105,9
-	.half	.L320-.L26
+	.half	.L300-.L299
+	.byte	1,5,119,9
+	.half	.L301-.L300
+	.byte	1,5,103,9
+	.half	.L302-.L301
+	.byte	1,5,86,9
+	.half	.L303-.L302
+	.byte	1,5,28,9
+	.half	.L304-.L303
+	.byte	1,5,26,9
+	.half	.L23-.L304
+	.byte	3,2,1,5,41,9
+	.half	.L305-.L23
+	.byte	1,5,16,9
+	.half	.L306-.L305
+	.byte	1,5,25,9
+	.half	.L307-.L306
+	.byte	1,5,64,9
+	.half	.L308-.L307
+	.byte	1,5,13,9
+	.half	.L309-.L308
+	.byte	1,5,17,7,9
+	.half	.L310-.L309
+	.byte	3,1,1,5,52,9
+	.half	.L311-.L310
+	.byte	1,5,67,9
+	.half	.L312-.L311
+	.byte	1,5,42,9
+	.half	.L313-.L312
+	.byte	1,5,51,9
+	.half	.L314-.L313
+	.byte	1,5,79,9
+	.half	.L315-.L314
+	.byte	1,5,94,9
+	.half	.L316-.L315
+	.byte	1,5,77,9
+	.half	.L317-.L316
+	.byte	1,5,39,9
+	.half	.L318-.L317
+	.byte	1,5,31,9
+	.half	.L319-.L318
+	.byte	1,5,101,9
+	.half	.L320-.L319
+	.byte	1,5,99,9
+	.half	.L321-.L320
+	.byte	1,5,29,9
+	.half	.L322-.L321
+	.byte	1,5,103,9
+	.half	.L323-.L322
+	.byte	1,5,17,9
+	.half	.L24-.L323
+	.byte	3,2,1,5,42,9
+	.half	.L324-.L24
+	.byte	1,5,51,9
+	.half	.L325-.L324
+	.byte	1,5,69,9
+	.half	.L326-.L325
+	.byte	1,5,84,9
+	.half	.L327-.L326
+	.byte	1,5,67,9
+	.half	.L328-.L327
+	.byte	1,5,39,9
+	.half	.L329-.L328
+	.byte	1,5,31,9
+	.half	.L330-.L329
+	.byte	1,5,108,9
+	.half	.L331-.L330
+	.byte	1,5,123,9
+	.half	.L332-.L331
+	.byte	1,5,106,9
+	.half	.L333-.L332
+	.byte	1,5,89,9
+	.half	.L334-.L333
+	.byte	1,5,29,9
+	.half	.L335-.L334
+	.byte	1,9
+	.half	.L25-.L335
+	.byte	3,2,1,5,43,9
+	.half	.L336-.L25
+	.byte	1,5,49,9
+	.half	.L337-.L336
+	.byte	1,5,64,9
+	.half	.L338-.L337
+	.byte	1,5,29,9
+	.half	.L339-.L338
+	.byte	1,5,70,7,9
+	.half	.L340-.L339
+	.byte	1,5,84,9
+	.half	.L341-.L340
+	.byte	1,5,88,9
+	.half	.L182-.L341
+	.byte	1,5,90,9
+	.half	.L26-.L182
+	.byte	1,5,105,9
+	.half	.L342-.L26
 	.byte	1,5,136,1,9
-	.half	.L27-.L320
+	.half	.L27-.L342
 	.byte	1,5,17,9
 	.half	.L29-.L27
 	.byte	3,2,1,5,25,9
-	.half	.L321-.L29
+	.half	.L343-.L29
 	.byte	1,5,31,9
-	.half	.L322-.L321
-	.byte	1,5,45,9
-	.half	.L323-.L322
-	.byte	1,5,51,9
-	.half	.L324-.L323
-	.byte	1,5,69,9
-	.half	.L325-.L324
-	.byte	1,5,83,9
-	.half	.L326-.L325
-	.byte	1,5,67,9
-	.half	.L327-.L326
-	.byte	1,5,49,9
-	.half	.L328-.L327
-	.byte	1,5,29,9
-	.half	.L329-.L328
-	.byte	1,5,17,9
-	.half	.L330-.L329
-	.byte	3,1,1,5,26,9
-	.half	.L331-.L330
-	.byte	1,5,32,9
-	.half	.L332-.L331
-	.byte	1,5,47,9
-	.half	.L333-.L332
-	.byte	1,5,53,9
-	.half	.L334-.L333
-	.byte	1,5,72,9
-	.half	.L335-.L334
-	.byte	1,5,87,9
-	.half	.L336-.L335
-	.byte	1,5,70,9
-	.half	.L337-.L336
-	.byte	1,5,51,9
-	.half	.L338-.L337
-	.byte	1,5,30,9
-	.half	.L339-.L338
-	.byte	1,5,140,1,9
-	.half	.L340-.L339
-	.byte	3,125,1,5,115,9
-	.half	.L28-.L340
-	.byte	1,5,132,1,9
-	.half	.L341-.L28
-	.byte	1,5,136,1,9
-	.half	.L342-.L341
-	.byte	1,5,13,7,9
-	.half	.L141-.L342
-	.byte	3,5,1,5,25,9
-	.half	.L18-.L141
-	.byte	3,2,1,5,39,9
-	.half	.L343-.L18
-	.byte	1,5,16,9
 	.half	.L344-.L343
-	.byte	1,5,24,9
+	.byte	1,5,45,9
 	.half	.L345-.L344
-	.byte	1,5,13,9
+	.byte	1,5,51,9
 	.half	.L346-.L345
-	.byte	1,5,17,7,9
-	.half	.L347-.L346
-	.byte	3,1,1,5,50,9
-	.half	.L348-.L347
-	.byte	1,5,64,9
-	.half	.L349-.L348
-	.byte	1,5,41,9
-	.half	.L350-.L349
-	.byte	1,5,49,9
-	.half	.L351-.L350
-	.byte	1,5,76,9
-	.half	.L352-.L351
-	.byte	1,5,90,9
-	.half	.L353-.L352
-	.byte	1,5,74,9
-	.half	.L354-.L353
-	.byte	1,5,38,9
-	.half	.L355-.L354
-	.byte	1,5,30,9
-	.half	.L356-.L355
-	.byte	1,5,97,9
-	.half	.L357-.L356
-	.byte	1,5,95,9
-	.half	.L358-.L357
-	.byte	1,5,28,9
-	.half	.L359-.L358
-	.byte	1,5,99,9
-	.half	.L360-.L359
-	.byte	1,5,17,9
-	.half	.L31-.L360
-	.byte	3,2,1,5,41,9
-	.half	.L361-.L31
-	.byte	1,5,49,9
-	.half	.L362-.L361
-	.byte	1,5,67,9
-	.half	.L363-.L362
-	.byte	1,5,81,9
-	.half	.L364-.L363
-	.byte	1,5,65,9
-	.half	.L365-.L364
-	.byte	1,5,38,9
-	.half	.L366-.L365
-	.byte	1,5,30,9
-	.half	.L367-.L366
-	.byte	1,5,105,9
-	.half	.L368-.L367
-	.byte	1,5,119,9
-	.half	.L369-.L368
-	.byte	1,5,103,9
-	.half	.L370-.L369
-	.byte	1,5,86,9
-	.half	.L371-.L370
-	.byte	1,5,28,9
-	.half	.L372-.L371
-	.byte	1,5,29,9
-	.half	.L32-.L372
-	.byte	3,2,1,5,43,9
-	.half	.L373-.L32
-	.byte	1,5,73,9
-	.half	.L167-.L373
-	.byte	1,5,21,9
-	.half	.L34-.L167
-	.byte	3,3,1,5,35,9
-	.half	.L374-.L34
-	.byte	1,5,41,9
-	.half	.L375-.L374
-	.byte	1,5,65,9
-	.half	.L376-.L375
-	.byte	1,5,79,9
-	.half	.L377-.L376
-	.byte	1,5,63,9
-	.half	.L378-.L377
-	.byte	1,5,39,9
-	.half	.L379-.L378
-	.byte	1,5,17,9
-	.half	.L380-.L379
-	.byte	3,1,1,5,25,9
-	.half	.L381-.L380
-	.byte	1,5,29,9
-	.half	.L169-.L381
-	.byte	1,5,76,9
-	.half	.L145-.L169
-	.byte	3,124,1,5,53,9
-	.half	.L33-.L145
-	.byte	1,5,70,9
-	.half	.L382-.L33
-	.byte	1,5,73,9
-	.half	.L383-.L382
-	.byte	1,5,13,7,9
-	.half	.L143-.L383
-	.byte	3,6,1,5,26,9
-	.half	.L19-.L143
-	.byte	3,2,1,5,41,9
-	.half	.L384-.L19
-	.byte	1,5,16,9
-	.half	.L385-.L384
-	.byte	1,5,25,9
-	.half	.L386-.L385
-	.byte	1,5,64,9
-	.half	.L387-.L386
-	.byte	1,5,13,9
-	.half	.L388-.L387
-	.byte	1,5,17,7,9
-	.half	.L389-.L388
-	.byte	3,1,1,5,52,9
-	.half	.L390-.L389
-	.byte	1,5,67,9
-	.half	.L391-.L390
-	.byte	1,5,42,9
-	.half	.L392-.L391
-	.byte	1,5,51,9
-	.half	.L393-.L392
-	.byte	1,5,79,9
-	.half	.L394-.L393
-	.byte	1,5,94,9
-	.half	.L395-.L394
-	.byte	1,5,77,9
-	.half	.L396-.L395
-	.byte	1,5,39,9
-	.half	.L397-.L396
-	.byte	1,5,31,9
-	.half	.L398-.L397
-	.byte	1,5,101,9
-	.half	.L399-.L398
-	.byte	1,5,99,9
-	.half	.L400-.L399
-	.byte	1,5,29,9
-	.half	.L401-.L400
-	.byte	1,5,103,9
-	.half	.L402-.L401
-	.byte	1,5,17,9
-	.half	.L36-.L402
-	.byte	3,2,1,5,42,9
-	.half	.L403-.L36
-	.byte	1,5,51,9
-	.half	.L404-.L403
 	.byte	1,5,69,9
-	.half	.L405-.L404
-	.byte	1,5,84,9
-	.half	.L406-.L405
+	.half	.L347-.L346
+	.byte	1,5,83,9
+	.half	.L348-.L347
 	.byte	1,5,67,9
-	.half	.L407-.L406
-	.byte	1,5,39,9
-	.half	.L408-.L407
-	.byte	1,5,31,9
-	.half	.L409-.L408
-	.byte	1,5,108,9
-	.half	.L410-.L409
-	.byte	1,5,123,9
-	.half	.L411-.L410
-	.byte	1,5,106,9
-	.half	.L412-.L411
-	.byte	1,5,89,9
-	.half	.L413-.L412
+	.half	.L349-.L348
+	.byte	1,5,49,9
+	.half	.L350-.L349
 	.byte	1,5,29,9
-	.half	.L414-.L413
-	.byte	1,9
-	.half	.L37-.L414
-	.byte	3,2,1,5,44,9
-	.half	.L415-.L37
-	.byte	1,5,74,9
-	.half	.L170-.L415
-	.byte	1,5,42,9
-	.half	.L39-.L170
-	.byte	3,3,1,5,67,9
-	.half	.L416-.L39
-	.byte	1,5,82,9
-	.half	.L417-.L416
-	.byte	1,5,65,9
-	.half	.L418-.L417
-	.byte	1,5,21,9
-	.half	.L419-.L418
-	.byte	1,5,36,9
-	.half	.L420-.L419
-	.byte	1,5,40,9
-	.half	.L421-.L420
+	.half	.L351-.L350
 	.byte	1,5,17,9
-	.half	.L422-.L421
+	.half	.L352-.L351
 	.byte	3,1,1,5,26,9
-	.half	.L423-.L422
+	.half	.L353-.L352
+	.byte	1,5,32,9
+	.half	.L354-.L353
+	.byte	1,5,47,9
+	.half	.L355-.L354
+	.byte	1,5,53,9
+	.half	.L356-.L355
+	.byte	1,5,72,9
+	.half	.L357-.L356
+	.byte	1,5,87,9
+	.half	.L358-.L357
+	.byte	1,5,70,9
+	.half	.L359-.L358
+	.byte	1,5,51,9
+	.half	.L360-.L359
 	.byte	1,5,30,9
-	.half	.L172-.L423
-	.byte	1,5,77,9
-	.half	.L149-.L172
-	.byte	3,124,1,5,54,9
-	.half	.L38-.L149
-	.byte	1,5,71,9
-	.half	.L424-.L38
-	.byte	1,5,74,9
-	.half	.L425-.L424
+	.half	.L361-.L360
+	.byte	1,5,140,1,9
+	.half	.L362-.L361
+	.byte	3,125,1,5,115,9
+	.half	.L28-.L362
+	.byte	1,5,132,1,9
+	.half	.L363-.L28
+	.byte	1,5,136,1,9
+	.half	.L364-.L363
 	.byte	1,5,13,7,9
-	.half	.L147-.L425
+	.half	.L155-.L364
+	.byte	3,5,1,5,25,9
+	.half	.L18-.L155
+	.byte	3,2,1,5,39,9
+	.half	.L365-.L18
+	.byte	1,5,16,9
+	.half	.L366-.L365
+	.byte	1,5,24,9
+	.half	.L367-.L366
+	.byte	1,5,13,9
+	.half	.L368-.L367
+	.byte	1,5,17,7,9
+	.half	.L369-.L368
+	.byte	3,1,1,5,50,9
+	.half	.L370-.L369
+	.byte	1,5,64,9
+	.half	.L371-.L370
+	.byte	1,5,41,9
+	.half	.L372-.L371
+	.byte	1,5,49,9
+	.half	.L373-.L372
+	.byte	1,5,76,9
+	.half	.L374-.L373
+	.byte	1,5,90,9
+	.half	.L375-.L374
+	.byte	1,5,74,9
+	.half	.L376-.L375
+	.byte	1,5,38,9
+	.half	.L377-.L376
+	.byte	1,5,30,9
+	.half	.L378-.L377
+	.byte	1,5,97,9
+	.half	.L379-.L378
+	.byte	1,5,95,9
+	.half	.L380-.L379
+	.byte	1,5,28,9
+	.half	.L381-.L380
+	.byte	1,5,99,9
+	.half	.L382-.L381
+	.byte	1,5,17,9
+	.half	.L31-.L382
+	.byte	3,2,1,5,41,9
+	.half	.L383-.L31
+	.byte	1,5,49,9
+	.half	.L384-.L383
+	.byte	1,5,67,9
+	.half	.L385-.L384
+	.byte	1,5,81,9
+	.half	.L386-.L385
+	.byte	1,5,65,9
+	.half	.L387-.L386
+	.byte	1,5,38,9
+	.half	.L388-.L387
+	.byte	1,5,30,9
+	.half	.L389-.L388
+	.byte	1,5,105,9
+	.half	.L390-.L389
+	.byte	1,5,119,9
+	.half	.L391-.L390
+	.byte	1,5,103,9
+	.half	.L392-.L391
+	.byte	1,5,86,9
+	.half	.L393-.L392
+	.byte	1,5,28,9
+	.half	.L394-.L393
+	.byte	1,5,29,9
+	.half	.L32-.L394
+	.byte	3,2,1,5,43,9
+	.half	.L395-.L32
+	.byte	1,5,73,9
+	.half	.L184-.L395
+	.byte	1,5,21,9
+	.half	.L34-.L184
+	.byte	3,3,1,5,35,9
+	.half	.L396-.L34
+	.byte	1,5,41,9
+	.half	.L397-.L396
+	.byte	1,5,65,9
+	.half	.L398-.L397
+	.byte	1,5,79,9
+	.half	.L399-.L398
+	.byte	1,5,63,9
+	.half	.L400-.L399
+	.byte	1,5,39,9
+	.half	.L401-.L400
+	.byte	1,5,17,9
+	.half	.L402-.L401
+	.byte	3,1,1,5,25,9
+	.half	.L403-.L402
+	.byte	1,5,29,9
+	.half	.L186-.L403
+	.byte	1,5,76,9
+	.half	.L159-.L186
+	.byte	3,124,1,5,53,9
+	.half	.L33-.L159
+	.byte	1,5,70,9
+	.half	.L404-.L33
+	.byte	1,5,73,9
+	.half	.L405-.L404
+	.byte	1,5,13,7,9
+	.half	.L157-.L405
+	.byte	3,6,1,5,26,9
+	.half	.L19-.L157
+	.byte	3,2,1,5,41,9
+	.half	.L406-.L19
+	.byte	1,5,16,9
+	.half	.L407-.L406
+	.byte	1,5,25,9
+	.half	.L408-.L407
+	.byte	1,5,64,9
+	.half	.L409-.L408
+	.byte	1,5,13,9
+	.half	.L410-.L409
+	.byte	1,5,17,7,9
+	.half	.L411-.L410
+	.byte	3,1,1,5,52,9
+	.half	.L412-.L411
+	.byte	1,5,67,9
+	.half	.L413-.L412
+	.byte	1,5,42,9
+	.half	.L414-.L413
+	.byte	1,5,51,9
+	.half	.L415-.L414
+	.byte	1,5,79,9
+	.half	.L416-.L415
+	.byte	1,5,94,9
+	.half	.L417-.L416
+	.byte	1,5,77,9
+	.half	.L418-.L417
+	.byte	1,5,39,9
+	.half	.L419-.L418
+	.byte	1,5,31,9
+	.half	.L420-.L419
+	.byte	1,5,101,9
+	.half	.L421-.L420
+	.byte	1,5,99,9
+	.half	.L422-.L421
+	.byte	1,5,29,9
+	.half	.L423-.L422
+	.byte	1,5,103,9
+	.half	.L424-.L423
+	.byte	1,5,17,9
+	.half	.L36-.L424
+	.byte	3,2,1,5,42,9
+	.half	.L425-.L36
+	.byte	1,5,51,9
+	.half	.L426-.L425
+	.byte	1,5,69,9
+	.half	.L427-.L426
+	.byte	1,5,84,9
+	.half	.L428-.L427
+	.byte	1,5,67,9
+	.half	.L429-.L428
+	.byte	1,5,39,9
+	.half	.L430-.L429
+	.byte	1,5,31,9
+	.half	.L431-.L430
+	.byte	1,5,108,9
+	.half	.L432-.L431
+	.byte	1,5,123,9
+	.half	.L433-.L432
+	.byte	1,5,106,9
+	.half	.L434-.L433
+	.byte	1,5,89,9
+	.half	.L435-.L434
+	.byte	1,5,29,9
+	.half	.L436-.L435
+	.byte	1,9
+	.half	.L37-.L436
+	.byte	3,2,1,5,44,9
+	.half	.L437-.L37
+	.byte	1,5,74,9
+	.half	.L187-.L437
+	.byte	1,5,42,9
+	.half	.L39-.L187
+	.byte	3,3,1,5,67,9
+	.half	.L438-.L39
+	.byte	1,5,82,9
+	.half	.L439-.L438
+	.byte	1,5,65,9
+	.half	.L440-.L439
+	.byte	1,5,21,9
+	.half	.L441-.L440
+	.byte	1,5,36,9
+	.half	.L442-.L441
+	.byte	1,5,40,9
+	.half	.L443-.L442
+	.byte	1,5,17,9
+	.half	.L444-.L443
+	.byte	3,1,1,5,26,9
+	.half	.L445-.L444
+	.byte	1,5,30,9
+	.half	.L189-.L445
+	.byte	1,5,77,9
+	.half	.L163-.L189
+	.byte	3,124,1,5,54,9
+	.half	.L38-.L163
+	.byte	1,5,71,9
+	.half	.L446-.L38
+	.byte	1,5,74,9
+	.half	.L447-.L446
+	.byte	1,5,13,7,9
+	.half	.L161-.L447
 	.byte	3,6,1,9
-	.half	.L20-.L147
+	.half	.L20-.L161
 	.byte	3,2,1,5,1,9
 	.half	.L21-.L20
 	.byte	3,2,1,7,9
-	.half	.L119-.L21
+	.half	.L128-.L21
 	.byte	0,1,1
-.L247:
+.L269:
 	.sdecl	'.debug_ranges',debug,cluster('Cross_Adding')
 	.sect	'.debug_ranges'
-.L118:
-	.word	-1,.L96,0,.L119-.L96,0,0
+.L127:
+	.word	-1,.L103,0,.L128-.L103,0,0
 	.sdecl	'.debug_info',debug,cluster('Circle_Adding')
 	.sect	'.debug_info'
-.L120:
+.L129:
 	.word	369
 	.half	3
-	.word	.L121
+	.word	.L130
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
-	.word	.L123,.L122
+	.word	.L132,.L131
 	.byte	2
-	.word	.L101
+	.word	.L110
 	.byte	3
 	.byte	'Circle_Adding',0,1,94,6,1,1,1
-	.word	.L98,.L151,.L97
+	.word	.L105,.L165,.L104
 	.byte	4
 	.byte	'Circle_Type',0,1,94,28
-	.word	.L131,.L152
+	.word	.L145,.L166
 	.byte	5
-	.word	.L98,.L151
+	.word	.L105,.L165
 	.byte	6
 	.byte	'Stop_Point',0,1,96,13
-	.word	.L131,.L153
+	.word	.L145,.L167
 	.byte	5
-	.word	.L56,.L154
+	.word	.L56,.L168
 	.byte	6
 	.byte	'i',0,1,115,37
-	.word	.L131,.L155
+	.word	.L145,.L169
 	.byte	0,5
-	.word	.L156,.L59
+	.word	.L170,.L59
 	.byte	6
 	.byte	'i',0,1,124,37
-	.word	.L131,.L157
+	.word	.L145,.L171
 	.byte	0,5
-	.word	.L77,.L158
+	.word	.L77,.L172
 	.byte	6
 	.byte	'i',0,1,157,1,37
-	.word	.L131,.L159
+	.word	.L145,.L173
 	.byte	0,5
-	.word	.L160,.L80
+	.word	.L174,.L80
 	.byte	6
 	.byte	'i',0,1,166,1,37
-	.word	.L131,.L161
+	.word	.L145,.L175
 	.byte	0,0,0,0
 	.sdecl	'.debug_abbrev',debug,cluster('Circle_Adding')
 	.sect	'.debug_abbrev'
-.L121:
+.L130:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
 	.byte	39,12,63,12,17,1,18,1,64,6,0,0,4,5,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,5,11,1,17,1,18,1,0,0,6,52,0,3
 	.byte	8,58,15,59,15,57,15,73,16,2,6,0,0,0
 	.sdecl	'.debug_line',debug,cluster('Circle_Adding')
 	.sect	'.debug_line'
-.L122:
-	.word	.L427-.L426
-.L426:
+.L131:
+	.word	.L449-.L448
+.L448:
 	.half	3
-	.word	.L429-.L428
-.L428:
+	.word	.L451-.L450
+.L450:
 	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
 	.byte	'../code/Image/Image_Adding.c',0,0,0,0,0
-.L429:
+.L451:
 	.byte	5,14,7,0,5,2
-	.word	.L98
+	.word	.L105
 	.byte	3,226,0,1,9
-	.half	.L430-.L98
+	.half	.L452-.L105
 	.byte	3,2,1,9
-	.half	.L431-.L430
+	.half	.L453-.L452
 	.byte	3,42,1,5,13,9
-	.half	.L42-.L431
+	.half	.L42-.L453
 	.byte	3,85,1,5,21,9
 	.half	.L43-.L42
 	.byte	3,2,1,5,22,9
-	.half	.L432-.L43
+	.half	.L454-.L43
 	.byte	3,2,1,9
-	.half	.L433-.L432
+	.half	.L455-.L454
 	.byte	3,26,1,9
-	.half	.L434-.L433
+	.half	.L456-.L455
 	.byte	3,3,1,9
-	.half	.L435-.L434
+	.half	.L457-.L456
 	.byte	3,3,1,5,38,9
-	.half	.L47-.L435
+	.half	.L47-.L457
 	.byte	3,97,1,5,34,9
-	.half	.L436-.L47
+	.half	.L458-.L47
 	.byte	3,1,1,5,57,9
-	.half	.L437-.L436
+	.half	.L459-.L458
 	.byte	1,5,74,9
-	.half	.L438-.L437
+	.half	.L460-.L459
 	.byte	1,5,78,9
-	.half	.L174-.L438
+	.half	.L191-.L460
 	.byte	1,5,80,9
-	.half	.L52-.L174
+	.half	.L52-.L191
 	.byte	1,5,24,9
 	.half	.L53-.L52
 	.byte	3,2,1,5,21,9
-	.half	.L439-.L53
+	.half	.L461-.L53
 	.byte	1,5,37,7,9
-	.half	.L440-.L439
-	.byte	3,2,1,5,51,9
-	.half	.L441-.L440
-	.byte	1,5,28,9
-	.half	.L442-.L441
-	.byte	1,5,36,9
-	.half	.L443-.L442
-	.byte	1,5,25,9
-	.half	.L444-.L443
-	.byte	1,5,29,7,9
-	.half	.L445-.L444
-	.byte	3,1,1,5,62,9
-	.half	.L446-.L445
-	.byte	1,5,76,9
-	.half	.L447-.L446
-	.byte	1,5,53,9
-	.half	.L448-.L447
-	.byte	1,5,61,9
-	.half	.L449-.L448
-	.byte	1,5,88,9
-	.half	.L450-.L449
-	.byte	1,5,102,9
-	.half	.L451-.L450
-	.byte	1,5,86,9
-	.half	.L452-.L451
-	.byte	1,5,50,9
-	.half	.L453-.L452
-	.byte	1,5,42,9
-	.half	.L454-.L453
-	.byte	1,5,109,9
-	.half	.L455-.L454
-	.byte	1,5,107,9
-	.half	.L456-.L455
-	.byte	1,5,40,9
-	.half	.L457-.L456
-	.byte	1,5,111,9
-	.half	.L458-.L457
-	.byte	1,5,29,9
-	.half	.L55-.L458
-	.byte	3,2,1,5,53,9
-	.half	.L459-.L55
-	.byte	1,5,61,9
-	.half	.L460-.L459
-	.byte	1,5,79,9
-	.half	.L461-.L460
-	.byte	1,5,93,9
 	.half	.L462-.L461
-	.byte	1,5,77,9
+	.byte	3,2,1,5,51,9
 	.half	.L463-.L462
-	.byte	1,5,50,9
+	.byte	1,5,28,9
 	.half	.L464-.L463
-	.byte	1,5,42,9
-	.half	.L465-.L464
-	.byte	1,5,117,9
-	.half	.L466-.L465
-	.byte	1,5,131,1,9
-	.half	.L467-.L466
-	.byte	1,5,115,9
-	.half	.L468-.L467
-	.byte	1,5,98,9
-	.half	.L469-.L468
-	.byte	1,5,40,9
-	.half	.L470-.L469
-	.byte	1,5,41,9
-	.half	.L56-.L470
-	.byte	3,2,1,5,55,9
-	.half	.L471-.L56
-	.byte	1,5,76,9
-	.half	.L175-.L471
-	.byte	1,5,29,9
-	.half	.L58-.L175
-	.byte	3,2,1,5,37,9
-	.half	.L472-.L58
-	.byte	1,5,43,9
-	.half	.L473-.L472
-	.byte	1,5,57,9
-	.half	.L474-.L473
-	.byte	1,5,63,9
-	.half	.L475-.L474
-	.byte	1,5,81,9
-	.half	.L476-.L475
-	.byte	1,5,95,9
-	.half	.L477-.L476
-	.byte	1,5,79,9
-	.half	.L478-.L477
-	.byte	1,5,61,9
-	.half	.L479-.L478
-	.byte	1,5,41,9
-	.half	.L480-.L479
-	.byte	1,5,80,9
-	.half	.L481-.L480
-	.byte	3,126,1,5,76,9
-	.half	.L57-.L481
-	.byte	1,7,9
-	.half	.L154-.L57
-	.byte	1,5,25,9
-	.half	.L54-.L154
-	.byte	3,7,1,5,49,9
-	.half	.L482-.L54
-	.byte	1,5,57,9
-	.half	.L483-.L482
-	.byte	1,5,75,9
-	.half	.L484-.L483
-	.byte	1,5,83,9
-	.half	.L485-.L484
-	.byte	1,5,73,9
-	.half	.L486-.L485
-	.byte	1,5,46,9
-	.half	.L487-.L486
-	.byte	1,5,38,9
-	.half	.L488-.L487
-	.byte	1,5,114,9
-	.half	.L489-.L488
-	.byte	1,5,97,9
-	.half	.L490-.L489
 	.byte	1,5,36,9
-	.half	.L491-.L490
-	.byte	1,5,39,9
-	.half	.L156-.L491
-	.byte	3,2,1,5,71,9
-	.half	.L177-.L156
+	.half	.L465-.L464
+	.byte	1,5,25,9
+	.half	.L466-.L465
+	.byte	1,5,29,7,9
+	.half	.L467-.L466
+	.byte	3,1,1,5,62,9
+	.half	.L468-.L467
+	.byte	1,5,76,9
+	.half	.L469-.L468
+	.byte	1,5,53,9
+	.half	.L470-.L469
+	.byte	1,5,61,9
+	.half	.L471-.L470
+	.byte	1,5,88,9
+	.half	.L472-.L471
+	.byte	1,5,102,9
+	.half	.L473-.L472
+	.byte	1,5,86,9
+	.half	.L474-.L473
+	.byte	1,5,50,9
+	.half	.L475-.L474
+	.byte	1,5,42,9
+	.half	.L476-.L475
+	.byte	1,5,109,9
+	.half	.L477-.L476
+	.byte	1,5,107,9
+	.half	.L478-.L477
+	.byte	1,5,40,9
+	.half	.L479-.L478
+	.byte	1,5,111,9
+	.half	.L480-.L479
 	.byte	1,5,29,9
-	.half	.L61-.L177
-	.byte	3,2,1,5,37,9
-	.half	.L492-.L61
-	.byte	1,5,43,9
-	.half	.L493-.L492
-	.byte	1,5,51,9
-	.half	.L494-.L493
-	.byte	1,5,69,9
-	.half	.L495-.L494
-	.byte	1,5,85,9
-	.half	.L496-.L495
-	.byte	1,5,97,9
-	.half	.L497-.L496
-	.byte	1,5,67,9
-	.half	.L498-.L497
+	.half	.L55-.L480
+	.byte	3,2,1,5,53,9
+	.half	.L481-.L55
+	.byte	1,5,61,9
+	.half	.L482-.L481
+	.byte	1,5,79,9
+	.half	.L483-.L482
+	.byte	1,5,93,9
+	.half	.L484-.L483
+	.byte	1,5,77,9
+	.half	.L485-.L484
+	.byte	1,5,50,9
+	.half	.L486-.L485
+	.byte	1,5,42,9
+	.half	.L487-.L486
+	.byte	1,5,117,9
+	.half	.L488-.L487
+	.byte	1,5,131,1,9
+	.half	.L489-.L488
+	.byte	1,5,115,9
+	.half	.L490-.L489
+	.byte	1,5,98,9
+	.half	.L491-.L490
+	.byte	1,5,40,9
+	.half	.L492-.L491
 	.byte	1,5,41,9
+	.half	.L56-.L492
+	.byte	3,2,1,5,55,9
+	.half	.L493-.L56
+	.byte	1,5,76,9
+	.half	.L192-.L493
+	.byte	1,5,29,9
+	.half	.L58-.L192
+	.byte	3,2,1,5,37,9
+	.half	.L494-.L58
+	.byte	1,5,43,9
+	.half	.L495-.L494
+	.byte	1,5,57,9
+	.half	.L496-.L495
+	.byte	1,5,63,9
+	.half	.L497-.L496
+	.byte	1,5,81,9
+	.half	.L498-.L497
+	.byte	1,5,95,9
 	.half	.L499-.L498
-	.byte	1,5,75,9
+	.byte	1,5,79,9
 	.half	.L500-.L499
+	.byte	1,5,61,9
+	.half	.L501-.L500
+	.byte	1,5,41,9
+	.half	.L502-.L501
+	.byte	1,5,80,9
+	.half	.L503-.L502
+	.byte	3,126,1,5,76,9
+	.half	.L57-.L503
+	.byte	1,7,9
+	.half	.L168-.L57
+	.byte	1,5,25,9
+	.half	.L54-.L168
+	.byte	3,7,1,5,49,9
+	.half	.L504-.L54
+	.byte	1,5,57,9
+	.half	.L505-.L504
+	.byte	1,5,75,9
+	.half	.L506-.L505
+	.byte	1,5,83,9
+	.half	.L507-.L506
+	.byte	1,5,73,9
+	.half	.L508-.L507
+	.byte	1,5,46,9
+	.half	.L509-.L508
+	.byte	1,5,38,9
+	.half	.L510-.L509
+	.byte	1,5,114,9
+	.half	.L511-.L510
+	.byte	1,5,97,9
+	.half	.L512-.L511
+	.byte	1,5,36,9
+	.half	.L513-.L512
+	.byte	1,5,39,9
+	.half	.L170-.L513
+	.byte	3,2,1,5,71,9
+	.half	.L194-.L170
+	.byte	1,5,29,9
+	.half	.L61-.L194
+	.byte	3,2,1,5,37,9
+	.half	.L514-.L61
+	.byte	1,5,43,9
+	.half	.L515-.L514
+	.byte	1,5,51,9
+	.half	.L516-.L515
+	.byte	1,5,69,9
+	.half	.L517-.L516
+	.byte	1,5,85,9
+	.half	.L518-.L517
+	.byte	1,5,97,9
+	.half	.L519-.L518
+	.byte	1,5,67,9
+	.half	.L520-.L519
+	.byte	1,5,41,9
+	.half	.L521-.L520
+	.byte	1,5,75,9
+	.half	.L522-.L521
 	.byte	3,126,1,5,71,9
-	.half	.L60-.L500
+	.half	.L60-.L522
 	.byte	1,5,21,7,9
 	.half	.L59-.L60
 	.byte	3,5,1,5,49,9
 	.half	.L48-.L59
 	.byte	3,2,1,5,54,9
-	.half	.L179-.L48
+	.half	.L196-.L48
 	.byte	1,5,71,9
-	.half	.L501-.L179
+	.half	.L523-.L196
 	.byte	1,5,76,9
-	.half	.L502-.L501
+	.half	.L524-.L523
 	.byte	1,5,21,9
-	.half	.L503-.L502
+	.half	.L525-.L524
 	.byte	3,1,1,5,49,9
-	.half	.L49-.L503
+	.half	.L49-.L525
 	.byte	3,2,1,5,54,9
-	.half	.L180-.L49
+	.half	.L197-.L49
 	.byte	1,5,71,9
-	.half	.L504-.L180
+	.half	.L526-.L197
 	.byte	1,5,76,9
-	.half	.L505-.L504
+	.half	.L527-.L526
 	.byte	1,5,21,9
-	.half	.L506-.L505
+	.half	.L528-.L527
 	.byte	3,1,1,5,49,9
-	.half	.L50-.L506
+	.half	.L50-.L528
 	.byte	3,2,1,5,54,9
-	.half	.L181-.L50
+	.half	.L198-.L50
 	.byte	1,5,71,9
-	.half	.L507-.L181
+	.half	.L529-.L198
 	.byte	1,5,76,9
-	.half	.L508-.L507
+	.half	.L530-.L529
 	.byte	1,5,21,9
-	.half	.L509-.L508
+	.half	.L531-.L530
 	.byte	3,1,1,9
-	.half	.L51-.L509
+	.half	.L51-.L531
 	.byte	3,2,1,5,13,9
 	.half	.L62-.L51
 	.byte	3,2,1,5,21,9
 	.half	.L44-.L62
 	.byte	3,2,1,5,22,9
-	.half	.L510-.L44
+	.half	.L532-.L44
 	.byte	3,2,1,9
-	.half	.L511-.L510
+	.half	.L533-.L532
 	.byte	3,26,1,9
-	.half	.L512-.L511
+	.half	.L534-.L533
 	.byte	3,3,1,9
-	.half	.L513-.L512
+	.half	.L535-.L534
 	.byte	3,3,1,5,38,9
-	.half	.L68-.L513
+	.half	.L68-.L535
 	.byte	3,97,1,5,34,9
-	.half	.L514-.L68
+	.half	.L536-.L68
 	.byte	3,1,1,5,58,9
-	.half	.L515-.L514
+	.half	.L537-.L536
 	.byte	1,5,75,9
-	.half	.L516-.L515
+	.half	.L538-.L537
 	.byte	1,5,79,9
-	.half	.L183-.L516
+	.half	.L200-.L538
 	.byte	1,5,81,9
-	.half	.L73-.L183
+	.half	.L73-.L200
 	.byte	1,5,24,9
 	.half	.L74-.L73
 	.byte	3,2,1,5,21,9
-	.half	.L517-.L74
+	.half	.L539-.L74
 	.byte	1,5,38,7,9
-	.half	.L518-.L517
-	.byte	3,2,1,5,53,9
-	.half	.L519-.L518
-	.byte	1,5,28,9
-	.half	.L520-.L519
-	.byte	1,5,37,9
-	.half	.L521-.L520
-	.byte	1,5,76,9
-	.half	.L522-.L521
-	.byte	1,5,25,9
-	.half	.L523-.L522
-	.byte	1,5,29,7,9
-	.half	.L524-.L523
-	.byte	3,1,1,5,64,9
-	.half	.L525-.L524
-	.byte	1,5,79,9
-	.half	.L526-.L525
-	.byte	1,5,54,9
-	.half	.L527-.L526
-	.byte	1,5,63,9
-	.half	.L528-.L527
-	.byte	1,5,91,9
-	.half	.L529-.L528
-	.byte	1,5,106,9
-	.half	.L530-.L529
-	.byte	1,5,89,9
-	.half	.L531-.L530
-	.byte	1,5,51,9
-	.half	.L532-.L531
-	.byte	1,5,43,9
-	.half	.L533-.L532
-	.byte	1,5,113,9
-	.half	.L534-.L533
-	.byte	1,5,111,9
-	.half	.L535-.L534
-	.byte	1,5,41,9
-	.half	.L536-.L535
-	.byte	1,5,115,9
-	.half	.L537-.L536
-	.byte	1,5,29,9
-	.half	.L76-.L537
-	.byte	3,2,1,5,54,9
-	.half	.L538-.L76
-	.byte	1,5,63,9
-	.half	.L539-.L538
-	.byte	1,5,81,9
 	.half	.L540-.L539
-	.byte	1,5,96,9
+	.byte	3,2,1,5,53,9
 	.half	.L541-.L540
-	.byte	1,5,79,9
+	.byte	1,5,28,9
 	.half	.L542-.L541
-	.byte	1,5,51,9
-	.half	.L543-.L542
-	.byte	1,5,43,9
-	.half	.L544-.L543
-	.byte	1,5,120,9
-	.half	.L545-.L544
-	.byte	1,5,135,1,9
-	.half	.L546-.L545
-	.byte	1,5,118,9
-	.half	.L547-.L546
-	.byte	1,5,101,9
-	.half	.L548-.L547
-	.byte	1,5,41,9
-	.half	.L549-.L548
-	.byte	1,9
-	.half	.L77-.L549
-	.byte	3,2,1,5,56,9
-	.half	.L550-.L77
-	.byte	1,5,77,9
-	.half	.L184-.L550
-	.byte	1,5,29,9
-	.half	.L79-.L184
-	.byte	3,2,1,5,38,9
-	.half	.L551-.L79
-	.byte	1,5,44,9
-	.half	.L552-.L551
-	.byte	1,5,59,9
-	.half	.L553-.L552
-	.byte	1,5,65,9
-	.half	.L554-.L553
-	.byte	1,5,84,9
-	.half	.L555-.L554
-	.byte	1,5,99,9
-	.half	.L556-.L555
-	.byte	1,5,82,9
-	.half	.L557-.L556
-	.byte	1,5,63,9
-	.half	.L558-.L557
-	.byte	1,5,42,9
-	.half	.L559-.L558
-	.byte	1,5,81,9
-	.half	.L560-.L559
-	.byte	3,126,1,5,77,9
-	.half	.L78-.L560
-	.byte	1,7,9
-	.half	.L158-.L78
-	.byte	1,5,25,9
-	.half	.L75-.L158
-	.byte	3,7,1,5,50,9
-	.half	.L561-.L75
-	.byte	1,5,59,9
-	.half	.L562-.L561
-	.byte	1,5,77,9
-	.half	.L563-.L562
-	.byte	1,5,86,9
-	.half	.L564-.L563
-	.byte	1,5,75,9
-	.half	.L565-.L564
-	.byte	1,5,47,9
-	.half	.L566-.L565
-	.byte	1,5,39,9
-	.half	.L567-.L566
-	.byte	1,5,117,9
-	.half	.L568-.L567
-	.byte	1,5,100,9
-	.half	.L569-.L568
 	.byte	1,5,37,9
-	.half	.L570-.L569
-	.byte	1,5,39,9
-	.half	.L160-.L570
-	.byte	3,2,1,5,71,9
-	.half	.L186-.L160
+	.half	.L543-.L542
+	.byte	1,5,76,9
+	.half	.L544-.L543
+	.byte	1,5,25,9
+	.half	.L545-.L544
+	.byte	1,5,29,7,9
+	.half	.L546-.L545
+	.byte	3,1,1,5,64,9
+	.half	.L547-.L546
+	.byte	1,5,79,9
+	.half	.L548-.L547
+	.byte	1,5,54,9
+	.half	.L549-.L548
+	.byte	1,5,63,9
+	.half	.L550-.L549
+	.byte	1,5,91,9
+	.half	.L551-.L550
+	.byte	1,5,106,9
+	.half	.L552-.L551
+	.byte	1,5,89,9
+	.half	.L553-.L552
+	.byte	1,5,51,9
+	.half	.L554-.L553
+	.byte	1,5,43,9
+	.half	.L555-.L554
+	.byte	1,5,113,9
+	.half	.L556-.L555
+	.byte	1,5,111,9
+	.half	.L557-.L556
+	.byte	1,5,41,9
+	.half	.L558-.L557
+	.byte	1,5,115,9
+	.half	.L559-.L558
 	.byte	1,5,29,9
-	.half	.L82-.L186
+	.half	.L76-.L559
+	.byte	3,2,1,5,54,9
+	.half	.L560-.L76
+	.byte	1,5,63,9
+	.half	.L561-.L560
+	.byte	1,5,81,9
+	.half	.L562-.L561
+	.byte	1,5,96,9
+	.half	.L563-.L562
+	.byte	1,5,79,9
+	.half	.L564-.L563
+	.byte	1,5,51,9
+	.half	.L565-.L564
+	.byte	1,5,43,9
+	.half	.L566-.L565
+	.byte	1,5,120,9
+	.half	.L567-.L566
+	.byte	1,5,135,1,9
+	.half	.L568-.L567
+	.byte	1,5,118,9
+	.half	.L569-.L568
+	.byte	1,5,101,9
+	.half	.L570-.L569
+	.byte	1,5,41,9
+	.half	.L571-.L570
+	.byte	1,9
+	.half	.L77-.L571
+	.byte	3,2,1,5,56,9
+	.half	.L572-.L77
+	.byte	1,5,77,9
+	.half	.L201-.L572
+	.byte	1,5,29,9
+	.half	.L79-.L201
 	.byte	3,2,1,5,38,9
-	.half	.L571-.L82
+	.half	.L573-.L79
 	.byte	1,5,44,9
-	.half	.L572-.L571
-	.byte	1,5,53,9
-	.half	.L573-.L572
-	.byte	1,5,71,9
 	.half	.L574-.L573
-	.byte	1,5,88,9
+	.byte	1,5,59,9
 	.half	.L575-.L574
-	.byte	1,5,100,9
+	.byte	1,5,65,9
 	.half	.L576-.L575
-	.byte	1,5,69,9
+	.byte	1,5,84,9
 	.half	.L577-.L576
-	.byte	1,5,42,9
+	.byte	1,5,99,9
 	.half	.L578-.L577
-	.byte	1,5,75,9
+	.byte	1,5,82,9
 	.half	.L579-.L578
+	.byte	1,5,63,9
+	.half	.L580-.L579
+	.byte	1,5,42,9
+	.half	.L581-.L580
+	.byte	1,5,81,9
+	.half	.L582-.L581
+	.byte	3,126,1,5,77,9
+	.half	.L78-.L582
+	.byte	1,7,9
+	.half	.L172-.L78
+	.byte	1,5,25,9
+	.half	.L75-.L172
+	.byte	3,7,1,5,50,9
+	.half	.L583-.L75
+	.byte	1,5,59,9
+	.half	.L584-.L583
+	.byte	1,5,77,9
+	.half	.L585-.L584
+	.byte	1,5,86,9
+	.half	.L586-.L585
+	.byte	1,5,75,9
+	.half	.L587-.L586
+	.byte	1,5,47,9
+	.half	.L588-.L587
+	.byte	1,5,39,9
+	.half	.L589-.L588
+	.byte	1,5,117,9
+	.half	.L590-.L589
+	.byte	1,5,100,9
+	.half	.L591-.L590
+	.byte	1,5,37,9
+	.half	.L592-.L591
+	.byte	1,5,39,9
+	.half	.L174-.L592
+	.byte	3,2,1,5,71,9
+	.half	.L203-.L174
+	.byte	1,5,29,9
+	.half	.L82-.L203
+	.byte	3,2,1,5,38,9
+	.half	.L593-.L82
+	.byte	1,5,44,9
+	.half	.L594-.L593
+	.byte	1,5,53,9
+	.half	.L595-.L594
+	.byte	1,5,71,9
+	.half	.L596-.L595
+	.byte	1,5,88,9
+	.half	.L597-.L596
+	.byte	1,5,100,9
+	.half	.L598-.L597
+	.byte	1,5,69,9
+	.half	.L599-.L598
+	.byte	1,5,42,9
+	.half	.L600-.L599
+	.byte	1,5,75,9
+	.half	.L601-.L600
 	.byte	3,126,1,5,71,9
-	.half	.L81-.L579
+	.half	.L81-.L601
 	.byte	1,5,21,7,9
 	.half	.L80-.L81
 	.byte	3,5,1,5,49,9
 	.half	.L69-.L80
 	.byte	3,2,1,5,54,9
-	.half	.L188-.L69
+	.half	.L205-.L69
 	.byte	1,5,71,9
-	.half	.L580-.L188
+	.half	.L602-.L205
 	.byte	1,5,76,9
-	.half	.L581-.L580
+	.half	.L603-.L602
 	.byte	1,5,21,9
-	.half	.L582-.L581
+	.half	.L604-.L603
 	.byte	3,1,1,5,49,9
-	.half	.L70-.L582
+	.half	.L70-.L604
 	.byte	3,2,1,5,54,9
-	.half	.L189-.L70
+	.half	.L206-.L70
 	.byte	1,5,71,9
-	.half	.L583-.L189
+	.half	.L605-.L206
 	.byte	1,5,76,9
-	.half	.L584-.L583
+	.half	.L606-.L605
 	.byte	1,5,21,9
-	.half	.L585-.L584
+	.half	.L607-.L606
 	.byte	3,1,1,5,49,9
-	.half	.L71-.L585
+	.half	.L71-.L607
 	.byte	3,2,1,5,54,9
-	.half	.L190-.L71
+	.half	.L207-.L71
 	.byte	1,5,71,9
-	.half	.L586-.L190
+	.half	.L608-.L207
 	.byte	1,5,76,9
-	.half	.L587-.L586
+	.half	.L609-.L608
 	.byte	1,5,21,9
-	.half	.L588-.L587
+	.half	.L610-.L609
 	.byte	3,1,1,9
-	.half	.L72-.L588
+	.half	.L72-.L610
 	.byte	3,2,1,5,1,9
 	.half	.L46-.L72
 	.byte	3,3,1,7,9
-	.half	.L124-.L46
+	.half	.L133-.L46
 	.byte	0,1,1
-.L427:
+.L449:
 	.sdecl	'.debug_ranges',debug,cluster('Circle_Adding')
 	.sect	'.debug_ranges'
-.L123:
-	.word	-1,.L98,0,.L124-.L98,0,0
+.L132:
+	.word	-1,.L105,0,.L133-.L105,0,0
+	.sdecl	'.debug_info',debug,cluster('Single_Adding')
+	.sect	'.debug_info'
+.L134:
+	.word	249
+	.half	3
+	.word	.L135
+	.byte	4,1
+	.byte	'../code/Image/Image_Adding.c',0
+	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
+	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1
+	.word	.L137,.L136
+	.byte	2
+	.word	.L110
+	.byte	3
+	.byte	'Single_Adding',0,1,187,1,6,1,1
+	.word	.L107,.L176,.L106
+	.byte	4
+	.word	.L107,.L176
+	.byte	4
+	.word	.L107,.L177
+	.byte	5
+	.byte	'i',0,1,189,1,17
+	.word	.L145,.L178
+	.byte	0,0,0,0
+	.sdecl	'.debug_abbrev',debug,cluster('Single_Adding')
+	.sect	'.debug_abbrev'
+.L135:
+	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,85,6,16,6,0,0,2,61,0,24,16,0,0,3,46,1,3,8,58,15,59,15,57,15,54,15
+	.byte	63,12,17,1,18,1,64,6,0,0,4,11,1,17,1,18,1,0,0,5,52,0,3,8,58,15,59,15,57,15,73,16,2,6,0,0,0
+	.sdecl	'.debug_line',debug,cluster('Single_Adding')
+	.sect	'.debug_line'
+.L136:
+	.word	.L612-.L611
+.L611:
+	.half	3
+	.word	.L614-.L613
+.L613:
+	.byte	2,1,-4,9,10,0,1,1,1,1,0,0,0,1,0
+	.byte	'../code/Image/Image_Adding.c',0,0,0,0,0
+.L614:
+	.byte	5,19,7,0,5,2
+	.word	.L107
+	.byte	3,188,1,1,5,60,9
+	.half	.L208-.L107
+	.byte	1,5,12,9
+	.half	.L89-.L208
+	.byte	3,2,1,5,21,9
+	.half	.L615-.L89
+	.byte	1,5,27,9
+	.half	.L616-.L615
+	.byte	1,5,35,9
+	.half	.L617-.L616
+	.byte	1,5,25,9
+	.half	.L618-.L617
+	.byte	1,5,41,9
+	.half	.L619-.L618
+	.byte	1,5,55,9
+	.half	.L620-.L619
+	.byte	1,5,59,9
+	.half	.L621-.L620
+	.byte	1,5,65,9
+	.half	.L622-.L621
+	.byte	1,5,63,9
+	.half	.L623-.L622
+	.byte	1,5,9,9
+	.half	.L624-.L623
+	.byte	1,5,16,7,9
+	.half	.L625-.L624
+	.byte	3,2,1,5,24,9
+	.half	.L626-.L625
+	.byte	1,5,42,9
+	.half	.L627-.L626
+	.byte	1,5,51,9
+	.half	.L628-.L627
+	.byte	1,5,40,9
+	.half	.L629-.L628
+	.byte	1,5,13,9
+	.half	.L630-.L629
+	.byte	1,5,17,7,9
+	.half	.L631-.L630
+	.byte	3,1,1,5,26,9
+	.half	.L632-.L631
+	.byte	1,5,32,9
+	.half	.L633-.L632
+	.byte	1,5,40,9
+	.half	.L634-.L633
+	.byte	1,5,46,9
+	.half	.L635-.L634
+	.byte	1,5,60,9
+	.half	.L636-.L635
+	.byte	1,5,44,9
+	.half	.L637-.L636
+	.byte	1,5,30,9
+	.half	.L638-.L637
+	.byte	1,5,63,9
+	.half	.L639-.L638
+	.byte	1,5,17,9
+	.half	.L91-.L639
+	.byte	3,2,1,5,25,9
+	.half	.L640-.L91
+	.byte	1,5,31,9
+	.half	.L641-.L640
+	.byte	1,5,40,9
+	.half	.L642-.L641
+	.byte	1,5,46,9
+	.half	.L643-.L642
+	.byte	1,5,60,9
+	.half	.L644-.L643
+	.byte	1,5,44,9
+	.half	.L645-.L644
+	.byte	1,5,29,9
+	.half	.L646-.L645
+	.byte	1,5,64,9
+	.half	.L90-.L646
+	.byte	3,121,1,5,40,9
+	.half	.L88-.L90
+	.byte	1,5,57,9
+	.half	.L647-.L88
+	.byte	1,5,60,9
+	.half	.L648-.L647
+	.byte	1,5,1,7,9
+	.half	.L177-.L648
+	.byte	3,10,1,7,9
+	.half	.L138-.L177
+	.byte	0,1,1
+.L612:
+	.sdecl	'.debug_ranges',debug,cluster('Single_Adding')
+	.sect	'.debug_ranges'
+.L137:
+	.word	-1,.L107,0,.L138-.L107,0,0
 	.sdecl	'.debug_info',debug,cluster('K_leftside')
 	.sect	'.debug_info'
-.L125:
+.L139:
 	.word	198
 	.half	3
-	.word	.L126
+	.word	.L140
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1,2
-	.word	.L101
+	.word	.L110
 	.byte	3
 	.byte	'K_leftside',0,26,17,7
-	.word	.L162
+	.word	.L179
 	.byte	1,5,3
 	.word	K_leftside
 	.byte	0
 	.sdecl	'.debug_abbrev',debug,cluster('K_leftside')
 	.sect	'.debug_abbrev'
-.L126:
+.L140:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,0,0,2,61,0,24,16,0,0,3,52,0,3,8,58,15,59,15,57,15,73,16,63,12,2,9
 	.byte	0,0,0
 	.sdecl	'.debug_info',debug,cluster('K_rightside')
 	.sect	'.debug_info'
-.L127:
+.L141:
 	.word	199
 	.half	3
-	.word	.L128
+	.word	.L142
 	.byte	4,1
 	.byte	'../code/Image/Image_Adding.c',0
 	.byte	'TASKING VX-toolset for AURIX Development Studio (non-commercial): C compiler',0
 	.byte	'D:\\MK\\Competition\\car\\workplace\\MK20th_377\\Debug\\',0,12,1,2
-	.word	.L101
+	.word	.L110
 	.byte	3
 	.byte	'K_rightside',0,26,17,23
-	.word	.L162
+	.word	.L179
 	.byte	1,5,3
 	.word	K_rightside
 	.byte	0
 	.sdecl	'.debug_abbrev',debug,cluster('K_rightside')
 	.sect	'.debug_abbrev'
-.L128:
+.L142:
 	.byte	1,17,1,3,8,37,8,27,8,19,15,128,70,12,0,0,2,61,0,24,16,0,0,3,52,0,3,8,58,15,59,15,57,15,73,16,63,12,2,9
 	.byte	0,0,0
 	.sdecl	'.debug_loc',debug,cluster('Circle_Adding')
 	.sect	'.debug_loc'
-.L97:
-	.word	-1,.L98,0,.L151-.L98
+.L104:
+	.word	-1,.L105,0,.L165-.L105
 	.half	2
 	.byte	138,0
 	.word	0,0
-.L152:
-	.word	-1,.L98,0,.L173-.L98
+.L166:
+	.word	-1,.L105,0,.L190-.L105
 	.half	1
 	.byte	84
-	.word	.L48-.L98,.L179-.L98
+	.word	.L48-.L105,.L196-.L105
 	.half	1
 	.byte	84
-	.word	.L49-.L98,.L180-.L98
+	.word	.L49-.L105,.L197-.L105
 	.half	1
 	.byte	84
-	.word	.L50-.L98,.L181-.L98
+	.word	.L50-.L105,.L198-.L105
 	.half	1
 	.byte	84
-	.word	.L51-.L98,.L62-.L98
+	.word	.L51-.L105,.L62-.L105
 	.half	1
 	.byte	84
-	.word	.L44-.L98,.L182-.L98
+	.word	.L44-.L105,.L199-.L105
 	.half	1
 	.byte	84
-	.word	.L69-.L98,.L188-.L98
+	.word	.L69-.L105,.L205-.L105
 	.half	1
 	.byte	84
-	.word	.L70-.L98,.L189-.L98
+	.word	.L70-.L105,.L206-.L105
 	.half	1
 	.byte	84
-	.word	.L71-.L98,.L190-.L98
+	.word	.L71-.L105,.L207-.L105
 	.half	1
 	.byte	84
-	.word	.L72-.L98,.L46-.L98
+	.word	.L72-.L105,.L46-.L105
 	.half	1
 	.byte	84
 	.word	0,0
-.L153:
-	.word	-1,.L98,.L174-.L98,.L52-.L98
+.L167:
+	.word	-1,.L105,.L191-.L105,.L52-.L105
 	.half	1
 	.byte	88
-	.word	.L53-.L98,.L48-.L98
+	.word	.L53-.L105,.L48-.L105
 	.half	1
 	.byte	88
-	.word	.L183-.L98,.L73-.L98
+	.word	.L200-.L105,.L73-.L105
 	.half	1
 	.byte	88
-	.word	.L74-.L98,.L69-.L98
+	.word	.L74-.L105,.L69-.L105
 	.half	1
 	.byte	88
 	.word	0,0
-.L155:
-	.word	-1,.L98,.L175-.L98,.L176-.L98
+.L169:
+	.word	-1,.L105,.L192-.L105,.L193-.L105
 	.half	1
 	.byte	95
-	.word	.L57-.L98,.L54-.L98
-	.half	1
-	.byte	95
-	.word	0,0
-.L157:
-	.word	-1,.L98,.L177-.L98,.L178-.L98
-	.half	1
-	.byte	95
-	.word	.L60-.L98,.L59-.L98
+	.word	.L57-.L105,.L54-.L105
 	.half	1
 	.byte	95
 	.word	0,0
-.L159:
-	.word	-1,.L98,.L184-.L98,.L185-.L98
+.L171:
+	.word	-1,.L105,.L194-.L105,.L195-.L105
 	.half	1
 	.byte	95
-	.word	.L78-.L98,.L75-.L98
+	.word	.L60-.L105,.L59-.L105
 	.half	1
 	.byte	95
 	.word	0,0
-.L161:
-	.word	-1,.L98,.L186-.L98,.L187-.L98
+.L173:
+	.word	-1,.L105,.L201-.L105,.L202-.L105
 	.half	1
 	.byte	95
-	.word	.L81-.L98,.L80-.L98
+	.word	.L78-.L105,.L75-.L105
+	.half	1
+	.byte	95
+	.word	0,0
+.L175:
+	.word	-1,.L105,.L203-.L105,.L204-.L105
+	.half	1
+	.byte	95
+	.word	.L81-.L105,.L80-.L105
 	.half	1
 	.byte	95
 	.word	0,0
 	.sdecl	'.debug_loc',debug,cluster('Cross_Adding')
 	.sect	'.debug_loc'
-.L95:
-	.word	-1,.L96,0,.L139-.L96
+.L102:
+	.word	-1,.L103,0,.L153-.L103
 	.half	2
 	.byte	138,0
 	.word	0,0
-.L140:
-	.word	-1,.L96,0,.L29-.L96
+.L154:
+	.word	-1,.L103,0,.L29-.L103
 	.half	1
 	.byte	84
-	.word	.L18-.L96,.L34-.L96
+	.word	.L18-.L103,.L34-.L103
 	.half	1
 	.byte	84
-	.word	.L19-.L96,.L39-.L96
+	.word	.L19-.L103,.L39-.L103
 	.half	1
 	.byte	84
-	.word	.L20-.L96,.L21-.L96
+	.word	.L20-.L103,.L21-.L103
 	.half	1
 	.byte	84
 	.word	0,0
-.L146:
-	.word	-1,.L96,.L169-.L96,.L145-.L96
+.L160:
+	.word	-1,.L103,.L186-.L103,.L159-.L103
 	.half	1
 	.byte	82
 	.word	0,0
-.L150:
-	.word	-1,.L96,.L172-.L96,.L149-.L96
+.L164:
+	.word	-1,.L103,.L189-.L103,.L163-.L103
 	.half	1
 	.byte	82
 	.word	0,0
-.L142:
-	.word	-1,.L96,.L165-.L96,.L26-.L96
+.L156:
+	.word	-1,.L103,.L182-.L103,.L26-.L103
 	.half	1
 	.byte	88
-	.word	.L27-.L96,.L166-.L96
+	.word	.L27-.L103,.L183-.L103
 	.half	1
 	.byte	88
-	.word	.L28-.L96,.L18-.L96
+	.word	.L28-.L103,.L18-.L103
 	.half	1
 	.byte	88
 	.word	0,0
-.L144:
-	.word	-1,.L96,.L167-.L96,.L168-.L96
+.L158:
+	.word	-1,.L103,.L184-.L103,.L185-.L103
 	.half	1
 	.byte	95
-	.word	.L33-.L96,.L19-.L96
+	.word	.L33-.L103,.L19-.L103
 	.half	1
 	.byte	95
 	.word	0,0
-.L148:
-	.word	-1,.L96,.L170-.L96,.L171-.L96
+.L162:
+	.word	-1,.L103,.L187-.L103,.L188-.L103
 	.half	1
 	.byte	95
-	.word	.L38-.L96,.L20-.L96
+	.word	.L38-.L103,.L20-.L103
 	.half	1
 	.byte	95
 	.word	0,0
 	.sdecl	'.debug_loc',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_loc'
-.L133:
-	.word	-1,.L94,0,.L130-.L94
+.L147:
+	.word	-1,.L101,0,.L144-.L101
 	.half	1
 	.byte	85
 	.word	0,0
-.L134:
-	.word	-1,.L94,0,.L130-.L94
+.L148:
+	.word	-1,.L101,0,.L144-.L101
 	.half	1
 	.byte	86
 	.word	0,0
-.L93:
-	.word	-1,.L94,0,.L130-.L94
+.L100:
+	.word	-1,.L101,0,.L144-.L101
 	.half	2
 	.byte	138,0
 	.word	0,0
-.L132:
-	.word	-1,.L94,0,.L163-.L94
+.L146:
+	.word	-1,.L101,0,.L180-.L101
 	.half	1
 	.byte	84
-	.word	.L5-.L94,.L164-.L94
+	.word	.L5-.L101,.L181-.L101
 	.half	1
 	.byte	84
-	.word	.L10-.L94,.L130-.L94
+	.word	.L10-.L101,.L144-.L101
 	.half	1
 	.byte	84
 	.word	0,0
-.L136:
+.L150:
 	.word	0,0
-.L138:
+.L152:
+	.word	0,0
+	.sdecl	'.debug_loc',debug,cluster('Single_Adding')
+	.sect	'.debug_loc'
+.L106:
+	.word	-1,.L107,0,.L176-.L107
+	.half	2
+	.byte	138,0
+	.word	0,0
+.L178:
+	.word	-1,.L107,.L208-.L107,.L209-.L107
+	.half	1
+	.byte	95
+	.word	.L88-.L107,.L176-.L107
+	.half	1
+	.byte	95
 	.word	0,0
 	.sdecl	'.debug_loc',debug,cluster('adding_line_process')
 	.sect	'.debug_loc'
-.L99:
-	.word	-1,.L100,0,.L129-.L100
+.L108:
+	.word	-1,.L109,0,.L143-.L109
 	.half	2
 	.byte	138,0
 	.word	0,0
 	.sdecl	'.debug_frame',debug
 	.sect	'.debug_frame'
-.L589:
+.L649:
 	.word	48
 	.word	-1
 	.byte	3,0,2,1,27,12,26,0,8,26,8,27,8,30,8,29,8,28,8,16,8,17,8,24,8,25,8,31,8,32,8,33,8,34,8,35,8,36,8,37,8,38
@@ -43212,18 +43502,23 @@ K_rightside:	.type	object
 	.sdecl	'.debug_frame',debug,cluster('SingleSide_Adding')
 	.sect	'.debug_frame'
 	.word	24
-	.word	.L589,.L94,.L130-.L94
+	.word	.L649,.L101,.L144-.L101
 	.byte	8,18,8,19,8,20,8,21,8,22,8,23
 	.sdecl	'.debug_frame',debug,cluster('Cross_Adding')
 	.sect	'.debug_frame'
 	.word	12
-	.word	.L589,.L96,.L139-.L96
+	.word	.L649,.L103,.L153-.L103
 	.sdecl	'.debug_frame',debug,cluster('Circle_Adding')
 	.sect	'.debug_frame'
 	.word	12
-	.word	.L589,.L98,.L151-.L98
+	.word	.L649,.L105,.L165-.L105
+	.sdecl	'.debug_frame',debug,cluster('Single_Adding')
+	.sect	'.debug_frame'
+	.word	24
+	.word	.L649,.L107,.L176-.L107
+	.byte	8,19,8,20,8,21,8,22,8,23,0,0
 	.sdecl	'.debug_frame',debug,cluster('adding_line_process')
 	.sect	'.debug_frame'
 	.word	12
-	.word	.L589,.L100,.L129-.L100
+	.word	.L649,.L109,.L143-.L109
 	; Module end

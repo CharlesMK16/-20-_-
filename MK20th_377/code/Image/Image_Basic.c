@@ -79,7 +79,7 @@ void Cal_width(void)
        for(uint8_t i = 0; i < MT9V03X_H; i++)
        {
            Standard_Width[i] = min_width + Basic_gap * (i - 5);
-           Standard_Width[i] = (Standard_Width[i] > 187) ? 187 : Standard_Width[i];
+           Standard_Width[i] = Standard_Width[i] > 187 ? 187 : Standard_Width[i];
        }
 //      ips200_show_int(200,120,Standard_Width[MT9V03X_H - 10],3);
 //      ips200_show_int(240,120,Standard_Width[10],3);

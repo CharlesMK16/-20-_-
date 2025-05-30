@@ -16,7 +16,7 @@ typedef enum
 
 float K_leftside = 0, K_rightside = 0;
 
-void SingleSide_Adding(uint8_t Start_Row, uint8_t End_Row, uint8_t Ref_Dir)
+void SingleSide_Adding(uint8_t Start_Row, uint8_t End_Row, uint8_t Ref_Dir)             //µ¥±ß²¹Ïß£¬²»ÊÇµ¥±ßÇÅ²¹Ïß
 {
     switch(Ref_Dir)
     {
@@ -184,18 +184,28 @@ void Circle_Adding(uint8_t Circle_Type)
         }
 }
 
+void Single_Adding()
+{
+    for(uint8_t i = MT9V03X_H - 5; i > longest_white_col[1]; i --)
+    {
+        if(rightside[i] - leftside[i] < Standard_Width[i] * 3 / 4)
+        {
+            if(leftside[i] < MT9V03X_W - rightside[i])                  //¿¿½ü×ó±ßÔò²¹ÓÒ±ß
+                rightside[i] = leftside[i] + Standard_Width[i];
+            else
+                leftside[i] = rightside[i] - Standard_Width[i];         //¿¿½üÓÒ±ßÔò²¹×ó±ß
+        }
+    }
+}
+
 void adding_line_process(void)
 {
     if(crossflag)
-    {
         Cross_Adding(normal_cross + crossflag - 1);
-    }
     else if(left_ring)
-    {
         Circle_Adding(leftround);
-    }
     else if(right_ring)
-    {
         Circle_Adding(rightround);
-    }
+    else if(singleflag)
+        Single_Adding();
 }

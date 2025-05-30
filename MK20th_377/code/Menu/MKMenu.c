@@ -19,7 +19,7 @@ uint8_t Menu_Flag=1;
 //结构体初始化//菜单定义,在这里将每一个菜单的关联设置好Menu
 
 extern Menu Menu1_1[6];
-extern Menu Menu2_1[4];
+extern Menu Menu2_1[5];
 extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[5];
@@ -35,12 +35,13 @@ Menu Menu1_1[6] = // 第1级 主菜单
 	{6, "Camera", TYPE_SUBMENU, Menu2_5, NULL, NULL},
     {6, "Elements", TYPE_SUBMENU, Menu2_6, NULL, NULL},
 };
-Menu Menu2_1[4] =  // 第2级 转向PID菜单
+Menu Menu2_1[5] =  // 第2级 转向PID菜单
 {
-    {4, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
-    {4, "Kp2_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kpp4},
-    {4, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
-    {4, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
+    {5, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
+    {5, "Kp2_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kpp4},
+    {5, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
+    {5, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
+    {5, "Kp_Marc", TYPE_PARAM, NULL, Menu1_1, &s_KpMarc},
 
 };
 Menu Menu2_2[4] =  // 第2级 直立环PID菜单
