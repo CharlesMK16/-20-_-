@@ -67,7 +67,7 @@ void core1_main(void)
 
             ips200_set_font(IPS200_6X8_FONT);
             ips200_show_float(0,232,eulerAngle.pitch,3,5);
-            ips200_show_float(80,232,icm_data.acc_x,3,5);
+            ips200_show_float(80,232,eulerAngle.yaw,3,5);
             ips200_show_float(160,232,eulerAngle.roll,3,5);
 //           ips200_show_float(0,232,Motor_Speed_L,4,2);
 //            ips200_show_float(80,232,Motor_Speed_R,4,2);

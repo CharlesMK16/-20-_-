@@ -4,9 +4,9 @@
 #include "MyDevice.h"
 #include "MKMath.h"
 
-#define GyroOff_X -0.2774048f
-#define GyroOff_Y -0.1099558f
-#define GyroOff_Z -0.2206420f
+#define GyroOff_X -0.247202f
+#define GyroOff_Y -0.202958f
+#define GyroOff_Z 0.247088f
 
 typedef struct {
     float gyro_x;

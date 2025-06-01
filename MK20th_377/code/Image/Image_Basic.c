@@ -43,6 +43,33 @@ uint8_t leftup_point_flag;
 uint8_t ring_left_point = 0;
 uint8_t ring_right_point = 0;
 
+void CBH_Threshold_Search()
+{
+    int16_t temp1 = 0,temp2 = 0;
+    int16_t temp3[MT9V03X_W] = {0};
+    int16_t Max_Th = 0, Max_X = 0;
+
+    for(uint8_t i = 30; i < MT9V03X_H - 30; i += 30)
+    {
+        for(uint8_t j = MT9V03X_W - CONTRASTOFFSET - 1; j > STOPROW; j -= 1)
+        {
+            temp1 = mt9v03x_image[i][j];
+            temp2 = mt9v03x_image[i][j - CONTRASTOFFSET];
+            temp3[j] = abs(((temp1 - temp2) << 8) / (temp1 + temp2));//起始点搜索细致不采取优化
+
+            if(temp3[j] > Max_Th)
+            {
+                Max_Th =temp3[j];          //记录最大阈值
+                Max_X = j;                 //记录最大差比和坐标
+            }
+        }
+        ips200_show_uint(132, 136 + ((i - 30) / 30) * 16 , temp3[Max_X - 1] , 3);
+        ips200_show_uint(162, 136 + ((i - 30) / 30) * 16, temp3[Max_X]     , 3);
+        ips200_show_uint(192, 136 + ((i - 30) / 30) * 16, temp3[Max_X + 1] , 3);
+        ips200_draw_line(Max_X + 132, 0, Max_X + 132, MT9V03X_H - 1, RGB565_PINK);
+    }
+}
+
 void find_ring_points(uint8_t Dir)
 {
     ring_left_point = 0;

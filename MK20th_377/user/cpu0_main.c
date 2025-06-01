@@ -51,7 +51,6 @@ int core0_main(void)
     Bat_init(ADC0_CH5_A5);
 
     Init_ICM42688();
-    system_delay_ms(500);
     gyroOffset_init();
 
     SERVO_Init();

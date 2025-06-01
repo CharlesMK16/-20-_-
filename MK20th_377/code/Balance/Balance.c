@@ -212,6 +212,8 @@ float Bal_Pitch(float Target_Pitch)
     float Err = Target_Pitch - eulerAngle.pitch, OutPut = 0;
     static float Last_Err = 0;
 
+    LowPassFliter(4000, &Err, Last_Err);
+
     Err /= 1000;
     OutPut = s_Kp1 * Err + s_Kd1 * (Err - Last_Err);
     Last_Err = Err;
@@ -318,7 +320,7 @@ void Bal_Roll(float* LY, float* RY)
     }
     else
     {
-        LowPassFliter(1000, &Acc, Acc_Last);
+        LowPassFliter(500, &Acc, Acc_Last);
         Acc_Last = Acc;
         OutPut = s_KpMarc * Acc;            //根据横向加速度决定压弯程度
 
@@ -329,7 +331,7 @@ void Bal_Roll(float* LY, float* RY)
     *LY = *LY > Max_Roll ? Max_Roll : *LY;
     *LY = *LY < Min_Roll ? Min_Roll : *LY;
     *RY = *RY > Max_Roll ? Max_Roll : *RY;
-    *RY = *RY < Min_Roll ? Min_Roll : *RY;                        //翻滚姿态控制
+    *RY = *RY < Min_Roll ? Min_Roll : *RY;        //翻滚姿态控制
 
 }
 

@@ -6,7 +6,7 @@
 #define SEARCH_IMAGE_W               MT9V03X_W              //搜线宽度
 #define SEARCH_IMAGE_H               MT9V03X_H              //搜线高度
 #define BLACKPOINT                   50                     //黑点值
-#define CBH_Threshold                40                     //差比和阈值
+#define CBH_Threshold                60                     //差比和阈值
 #define WHITEMAXVALUE                15                     //白点最大参考值的放大倍数  10为不放大
 #define WHITEMINVALUE                3                      //白点最大参考值的放大倍数  10为不放大
 
@@ -62,6 +62,7 @@ extern uint8_t left_turn_down[2];
 extern uint8_t left_turn_up[2];
 extern uint8_t right_turn_up[2];
 
+void CBH_Threshold_Search(void);
 void get_white_reference_value(void);                       //找白色参考值
 void find_longest_white_col(void);                          //找最长白列
 void find_first_point(void);                                //找第一行起始点

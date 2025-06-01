@@ -122,7 +122,7 @@ void ring_recognize()
     uint8_t Straight_Line_L = 0, Straight_Line_R = 0;
     float dt = 0;
 //    float K_Left = 0, K_Right = 0;
-
+//
 //    ips200_show_uint(170,120,left_ring,1);
 //    ips200_show_uint(170,136,right_ring,1);
 //
@@ -207,8 +207,8 @@ void ring_recognize()
             break;
         case 5:
             if( leftup_point_flag == 0
-                && lost_leftline < 20
-                && lost_rightline < 20
+                    &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
+                    &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
             )         //抽样几行不丢线
                 left_ring = 0;
             break;
@@ -291,8 +291,8 @@ void ring_recognize()
                 break;
             case 5:
                 if( rightup_point_flag == 0
-                    && lost_leftline < 20
-                    && lost_rightline < 20
+                        &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
+                        &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
                 )         //抽样几行不丢线
                     right_ring = 0;
                 break;
