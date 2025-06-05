@@ -10,18 +10,13 @@
 #define WHITEMAXVALUE                15                     //白点最大参考值的放大倍数  10为不放大
 #define WHITEMINVALUE                3                      //白点最大参考值的放大倍数  10为不放大
 
-#define Min_Width                    25                     //最窄边界（图像最上面）
-#define Max_Width                    180                    //最宽边界（图像最下面）
-#define K_Pitch                      0.007f                 //斜率变化率
-#define K_Zero                       1.33f                  //斜率截距
-
 #define Bias_Max                     110
 #define Bias_Min                     10                      //误差边界范围
 
 #define REFRENCEROW                  10                     //参考点选取范围
 #define SEARCHRANGE                  15                     //搜线半径
-#define STOPROW                      3                      //搜线停止行
-#define CONTRASTOFFSET               3                      //搜线对比距离
+#define STOPROW                      5                      //搜线停止行
+#define CONTRASTOFFSET               5                      //搜线对比距离
 #define longset_white_interval       10                     //长白列间隔距离
 #define mid_line                     94                     //理想中线
 

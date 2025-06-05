@@ -24,7 +24,7 @@ extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[5];
 extern Menu Menu2_5[6];
-extern Menu Menu2_6[4];
+extern Menu Menu2_6[6];
 
 Menu Menu1_1[6] = // 第1级 主菜单
 {
@@ -76,12 +76,14 @@ Menu Menu2_5[6] =  // 第2级 摄像头菜单
     {6, "Inf_Up", TYPE_PARAM, NULL, Menu1_1, &Inf_Up},
     {6, "Inf_Down", TYPE_PARAM, NULL, Menu1_1, &Inf_Down},
 };
-Menu Menu2_6[4] =  // 第2级 特殊元素菜单
+Menu Menu2_6[6] =  // 第2级 特殊元素菜单
 {
-    {4, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Dis},
-    {4, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
-    {4, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
-    {4, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
+    {6, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Dis},
+    {6, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
+    {6, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
+    {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
+    {6, "Kp_Delta", TYPE_PARAM, NULL, Menu1_1, &s_KpD},
+    {6, "Single_H", TYPE_PARAM, NULL, Menu1_1, &Single_Height},
 };
 
 int32_t IntPow(int16_t Num, uint8_t PowTimes)

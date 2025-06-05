@@ -33,7 +33,7 @@
 
 // ICM42688管脚宏定义
 #if ICM42688_HARD_SPI
-#define ICM42688_SPI_SPEED                  (10*1000*1000)                          // 硬件 SPI 速率
+#define ICM42688_SPI_SPEED                  (24 * 1000 * 1000)                          // 硬件 SPI 速率
 #define ICM42688_SPI                        (SPI_0)                                 // 硬件 SPI 号
 #define ICM42688_SPC_PIN                    (SPI0_SCLK_P20_11)                       // 硬件 SPI SCK 引脚
 #define ICM42688_SDI_PIN                    (SPI0_MOSI_P20_14)                      // 硬件 SPI MOSI 引脚

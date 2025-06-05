@@ -63,9 +63,9 @@ void CBH_Threshold_Search()
                 Max_X = j;                 //记录最大差比和坐标
             }
         }
-        ips200_show_uint(132, 136 + ((i - 30) / 30) * 16 , temp3[Max_X - 1] , 3);
+        ips200_show_uint(132, 136 + ((i - 30) / 30) * 16 , temp3[Max_X - 6] , 3);
         ips200_show_uint(162, 136 + ((i - 30) / 30) * 16, temp3[Max_X]     , 3);
-        ips200_show_uint(192, 136 + ((i - 30) / 30) * 16, temp3[Max_X + 1] , 3);
+        ips200_show_uint(192, 136 + ((i - 30) / 30) * 16, temp3[Max_X + 6] , 3);
         ips200_draw_line(Max_X + 132, 0, Max_X + 132, MT9V03X_H - 1, RGB565_PINK);
     }
 }
@@ -100,12 +100,13 @@ void find_ring_points(uint8_t Dir)
 
 void Cal_width(void)
 {
-       float max_width = -1.44 * eulerAngle.pitch + 181.08;
-       float min_width = -3.10 * eulerAngle.pitch + 47.39;
-       Basic_gap = (max_width - min_width) / 110.0;
+       float max_width = -1.84 * eulerAngle.pitch + 159.64;
+       float min_width = -2.8 * eulerAngle.pitch + 57;
+
+       Basic_gap = (max_width - min_width) / 80.0;
        for(uint8_t i = 0; i < MT9V03X_H; i++)
        {
-           Standard_Width[i] = min_width + Basic_gap * (i - 5);
+           Standard_Width[i] = min_width + Basic_gap * (i - 20);
            Standard_Width[i] = Standard_Width[i] > 187 ? 187 : Standard_Width[i];
        }
 //      ips200_show_int(200,120,Standard_Width[MT9V03X_H - 10],3);
@@ -121,7 +122,7 @@ void get_white_reference_value(void)
     temp = REFRENCEROW * 127;                      //计算统计点总数量
     for(int i = SEARCH_IMAGE_H - 1; i > SEARCH_IMAGE_H - REFRENCEROW; i --) 
     {
-        for(int j = 30; j < 157; j ++) 
+        for(int j = 30; j < MT9V03X_W - 30; j ++)
         {
             temp1 += mt9v03x_image[i][j];
         }
@@ -442,8 +443,8 @@ void Bias_Stable(uint8_t* Bias_Up, uint8_t* Bias_Down)
     int8_t Pitch = (int8_t)eulerAngle.pitch;      //获取俯仰角整数
     int8_t Temp_Up=*Bias_Up,Temp_Down=*Bias_Down,Delta=*Bias_Down - *Bias_Up;
 
-    Temp_Up += Pitch > -50 && Pitch <50 ? 1.4*Pitch : 0;
-    Temp_Down += Pitch > -50 && Pitch <50 ? 1.4*Pitch : 0;
+    Temp_Up += Pitch > -50 && Pitch <50 ? 1.1*Pitch : 0;
+    Temp_Down += Pitch > -50 && Pitch <50 ? 1.1*Pitch : 0;
 
     Temp_Up = Temp_Up < longest_white_col[1] ? longest_white_col[1] : Temp_Up;
     Temp_Down = Temp_Down > Bias_Max ? Bias_Max : Temp_Down;
@@ -498,10 +499,8 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 
     Bias_Dis = Bias_Down - Bias_Up;
 
-    for(uint8_t i = MT9V03X_H / 2; i > 5; i --)
+    for(uint8_t i = MT9V03X_H / 2; i > longest_white_col[1]; i --)
     {
-        if(i < longest_white_col[1])break;                  //超过最长白列，直接退出
-
         if(abs(centerline[i - 5] - centerline[i]) > 10
                 && abs(centerline[i - 3] - centerline[i + 2]) > 10
                 && abs(centerline[i - 1] - centerline[i + 4]) > 10)
@@ -525,6 +524,9 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
     Temp_Last = Temp;                                               //误差一阶互补滤波
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
+
+    if(left_ring == 2 || left_ring == 4)Bias = -abs(Bias);
+    else if(right_ring == 2 || right_ring == 4)Bias = abs(Bias);
 
 }
 

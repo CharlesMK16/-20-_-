@@ -55,7 +55,7 @@ void core2_main(void)
         {
             Limit_Flag = 0;
         }
-        else if(fabs(eulerAngle.pitch)>45||fabs(eulerAngle.roll)>45)
+        else if(fabs(eulerAngle.pitch)>55||fabs(eulerAngle.roll)>55)
         {
             Limit_Flag = 1;
         }

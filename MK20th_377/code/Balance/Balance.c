@@ -11,6 +11,7 @@ float s_Kp3=0,s_Ki3=0,s_Kd3=0;       //速度环
 float s_Kp4=0,s_Kpp4=0,s_Kd4=0,s_KdG=0;       //方向环
 
 float s_KpS=0,s_KdS=0,s_KpMarc = 0;              //舵机控制,翻滚
+float s_KpD=0,Single_Height=40;                  //单边桥差速比例和升高高度
 float s_KpJ=0;                      //跳跃收腿比例系数
 
 float TorqueL=0,TorqueR=0;          //输出力矩
@@ -212,9 +213,7 @@ float Bal_Pitch(float Target_Pitch)
     float Err = Target_Pitch - eulerAngle.pitch, OutPut = 0;
     static float Last_Err = 0;
 
-    LowPassFliter(4000, &Err, Last_Err);
-
-    Err /= 1000;
+    Err /= 100;
     OutPut = s_Kp1 * Err + s_Kd1 * (Err - Last_Err);
     Last_Err = Err;
 
@@ -266,9 +265,13 @@ float Bal_VMC_Vel(float Target_Vel)
 {
     float SpeedL = - Motor_Speed_L, SpeedR = - Motor_Speed_R;
     float Vel = 0;//-(Motor_Speed_L + Motor_Speed_R)/2;
+    static float Vel_Last = 0;
 
     if(!singleflag)Vel = SpeedL > SpeedR ? SpeedL : SpeedR;   //普通情况信任最大速度
     else Vel = SpeedL < SpeedR ? SpeedL : SpeedR;             //单边桥信任最小速度
+
+    LowPassFliter(500, &Vel, Vel_Last);                   //速度低通滤波
+    Vel_Last = Vel;
 
     float Err = -(Target_Vel - Vel), OutPut = 0;
     static float Last_Err = 0, Err_Sum = 0;
@@ -304,7 +307,7 @@ float Bal_Turn(float Bias)
 
 void Bal_Roll(float* LY, float* RY)
 {
-    float Err = eulerAngle.roll;
+    float Err = - eulerAngle.roll;
     float Acc = icm_data.acc_x;
     static float Acc_Last = 0, Err_Last = 0;
     static float OutPut = 0;                    //Output是两腿高度差递增值
@@ -315,8 +318,8 @@ void Bal_Roll(float* LY, float* RY)
         OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;
         Err_Last = Err;
 
-        *LY = Min_Roll + fabs(OutPut) + OutPut;
-        *RY = Min_Roll + fabs(OutPut) - OutPut;
+        *LY = Single_Height + OutPut;
+        *RY = Single_Height - OutPut;
     }
     else
     {
@@ -333,6 +336,37 @@ void Bal_Roll(float* LY, float* RY)
     *RY = *RY > Max_Roll ? Max_Roll : *RY;
     *RY = *RY < Min_Roll ? Min_Roll : *RY;        //翻滚姿态控制
 
+}
+
+void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float RY)
+{
+    float L_Temp = 0,R_Temp = 0;
+    L_Temp = Target_Torque * (1 - Target_Delta);
+    R_Temp = Target_Torque * (1 + Target_Delta);
+
+    if(singleflag)
+    {
+        if(LY < RY)
+        {
+            TorqueL = (s_KpD * (RY - LY) + 1) * L_Temp;
+            TorqueR = R_Temp;
+        }
+        else if(LY > RY)
+        {
+            TorqueL = L_Temp;
+            TorqueR = (s_KpD * (LY - RY) + 1) * R_Temp;
+        }
+        else
+        {
+            TorqueL = L_Temp;
+            TorqueR = R_Temp;
+        }
+    }
+    else
+    {
+        TorqueL = L_Temp;
+        TorqueR = R_Temp;
+    }
 }
 
 void MK_Balance(float Target_Vel,float Bias,float Target_Height)
@@ -355,15 +389,10 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
     }
     Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期
 
-    TorqueL = Target_Torque - Target_Delta;
-    TorqueR = Target_Torque + Target_Delta;
-
-    if(singleflag && LY < RY)   TorqueL *= 1.4;
-    else if(singleflag && LY > RY) TorqueR *= 1.4;
-
-    Time = Time > 16000 ? 0 : Time + 1;
-
+    Bal_Torque_Delta(Target_Torque, Target_Delta, LY, RY);  //差速输出
     if(!Limit_Flag && !Jump_Flag)Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
+
+    Time = Time > 16000 ? 0 : Time + 1;                         //计时限幅
 }
 
 void SERVO_Init()

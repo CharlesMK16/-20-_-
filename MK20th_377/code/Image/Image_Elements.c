@@ -1,11 +1,11 @@
 #include "Image_Elements.h"
 
 
-//Ö±µÀÅĞ¶Ï
+//ç›´é“åˆ¤æ–­
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êı¹¦ÄÜ£ºÅĞ¶ÏÖ±µÀ
-//  ²ÎÊı£º´Órow¿ªÊ¼ÏòÉÏÅĞ¶Ï£¬dirÎª0Ê±ÊÇ×ó±ß½ç£¬1ÊÇÓÒ±ß½ç
-//  ·µ»ØÖµ£º1ÎªÖ±µÀ
+//  å‡½æ•°åŠŸèƒ½ï¼šåˆ¤æ–­ç›´é“
+//  å‚æ•°ï¼šä»rowå¼€å§‹å‘ä¸Šåˆ¤æ–­ï¼Œdirä¸º0æ—¶æ˜¯å·¦è¾¹ç•Œï¼Œ1æ˜¯å³è¾¹ç•Œ
+//  è¿”å›å€¼ï¼š1ä¸ºç›´é“
 //------------------------
 uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
 {
@@ -19,13 +19,13 @@ uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
     left_straight_line = 0;
 
     row = row < longest_white_col[1] + 5 ? longest_white_col[1] + 5 : row;
-    row = row > MT9V03X_H - 5 ? MT9V03X_H - 5 : row;                                //ÏŞÖÆrow·¶Î§£¬·ÀÖ¹È¡µ½×îÏÂ·½ºÍ°×ÁĞÖ®ÉÏ
-//--------------------------------------------------------------------------------------------×óÖ±Ïß
+    row = row > MT9V03X_H - 5 ? MT9V03X_H - 5 : row;                                //é™åˆ¶rowèŒƒå›´ï¼Œé˜²æ­¢å–åˆ°æœ€ä¸‹æ–¹å’Œç™½åˆ—ä¹‹ä¸Š
+//--------------------------------------------------------------------------------------------å·¦ç›´çº¿
     if(!dir)
     {
         for(i = row; i >= maxh; i--)
         {
-            minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //»ñµÃ×î×óµã
+            minweight = leftside[i] >= minweight ? leftside[i] : minweight;         //è·å¾—æœ€å·¦ç‚¹
             if(((leftside[i] - leftside[i + 1]) <= 2) && (leftside[i + 1] - leftside[i]) <= 4 && leftside[i] != 0) zcount++;
         }
 
@@ -36,36 +36,36 @@ uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
         {
             if((longest_white_col[1] + 5 - row) != 0 && K != NULL)
                 *K = (leftside[longest_white_col[1] + 5] - leftside[row])
-                    / (1.0*(longest_white_col[1] + 5 - row));           //¼ÆËã×î³¤°×ÁĞµ½²»¶ªÏß´¦µÄĞ±ÂÊ
+                    / (1.0*(longest_white_col[1] + 5 - row));           //è®¡ç®—æœ€é•¿ç™½åˆ—åˆ°ä¸ä¸¢çº¿å¤„çš„æ–œç‡
             else if(K != NULL)
                 *K = (leftside[longest_white_col[1]] - leftside[row])
-                    / (1.0*(longest_white_col[1] - row));           //·ÀÖ¹³ıÁã
+                    / (1.0*(longest_white_col[1] - row));           //é˜²æ­¢é™¤é›¶
             return 1;
         }
         else return 0;
     }
 //----------------------------------------------------------------------------------------------------
 
-//-----------------------------------------------------------------------------------------------------ÓÒÖ±Ïß
+//-----------------------------------------------------------------------------------------------------å³ç›´çº¿
     else
     {
         for(i = row; i >= maxh; i--)
         {
-            maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //»ñµÃ×îÓÒµã
+            maxweight = rightside[i] <= maxweight ? rightside[i] : maxweight;           //è·å¾—æœ€å³ç‚¹
             if(((rightside[i] - rightside[i + 1]) <= 2) && (rightside[i + 1] - rightside[i]) <= 4 && rightside[i] != MT9V03X_W - 1) ycount++;
         }
 
         if(ycount > (row - maxh) * 0.9
                 && maxh < 20
-                && abs(rightside[maxh + 12] - rightside[maxh + 2]) - (rightside[maxh + 22] - rightside[maxh + 12]) <= 2      //¼ÆËã²»Í¬¶ÎĞ±ÂÊ
+                && abs(rightside[maxh + 12] - rightside[maxh + 2]) - (rightside[maxh + 22] - rightside[maxh + 12]) <= 2      //è®¡ç®—ä¸åŒæ®µæ–œç‡
                 && abs(rightside[maxh + 22] - rightside[maxh + 12]) - (rightside[maxh + 32] - rightside[maxh + 22]) <= 2)
         {
             if((longest_white_col[1] + 5 - row) != 0 && K != NULL)
                 *K = (rightside[longest_white_col[1] + 5] - rightside[row])
-                        / (1.0*(longest_white_col[1] + 5 - row));           //¼ÆËã×î³¤°×ÁĞµ½²»¶ªÏß´¦µÄĞ±ÂÊ
+                        / (1.0*(longest_white_col[1] + 5 - row));           //è®¡ç®—æœ€é•¿ç™½åˆ—åˆ°ä¸ä¸¢çº¿å¤„çš„æ–œç‡
             else if(K != NULL)
                 *K = (rightside[longest_white_col[1]] - rightside[row])
-                        / (1.0*(longest_white_col[1] - row));           //·ÀÖ¹³ıÁã
+                        / (1.0*(longest_white_col[1] - row));           //é˜²æ­¢é™¤é›¶
             return 1;
         }
         else return 0;
@@ -75,9 +75,9 @@ uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K)
 }
 
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êı¹¦ÄÜ£ºÊ®×ÖÅĞ¶Ï
-//  ²ÎÊı£ºÎŞ
-//  ·µ»ØÖµ£ºÎŞ
+//  å‡½æ•°åŠŸèƒ½ï¼šåå­—åˆ¤æ–­
+//  å‚æ•°ï¼šæ— 
+//  è¿”å›å€¼ï¼šæ— 
 //------------------------
 void cross_recognize(void)
 {
@@ -88,21 +88,21 @@ void cross_recognize(void)
             && lost_leftline >= 20
             && lost_rightline >= 20)
     {
-        crossflag = 1;//ÕıÊ®×Ö
+        crossflag = 1;//æ­£åå­—
     }
     else if(!left_ring && !right_ring && !singleflag
             && leftdown_point_flag == 1
             && lost_rightline >= 60
             && longest_white_col[1] < 30)
     {
-        crossflag = 2;//×óĞ±Ê®
+        crossflag = 2;//å·¦æ–œå
     }
     else if(!left_ring && !right_ring && !singleflag
             && rightdown_point_flag==1
             && lost_leftline >= 60
             && longest_white_col[1] < 30)
     {
-        crossflag = 3;//ÓÒĞ±Ê®
+        crossflag = 3;//å³æ–œå
     }
     else
     {
@@ -112,9 +112,9 @@ void cross_recognize(void)
 
 }
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êı¹¦ÄÜ£ºÔ²»·ÅĞ¶Ï
-//  ²ÎÊı£ºÎŞ
-//  ·µ»ØÖµ£ºÎŞ
+//  å‡½æ•°åŠŸèƒ½ï¼šåœ†ç¯åˆ¤æ–­
+//  å‚æ•°ï¼šæ— 
+//  è¿”å›å€¼ï¼šæ— 
 //------------------------
 void ring_recognize()
 {
@@ -135,146 +135,64 @@ void ring_recognize()
 //    ips200_show_float(280,120,Now_Yaw,2,1);
 
     switch(left_ring)
-    {
-        case 0 :
-            if(!crossflag && !right_ring && !blockflag && !singleflag
-                && leftdown_point_flag &&!rightdown_point_flag
-                && lost_leftline > 30 && lost_leftline < 100                //Ô²»·²à¶ªÏß½Ï¶à£¬²»Í³¼ÆÁíÒ»²àÊÇÒòÎªÍä½ÓÔ²»·¿ÉÄÜ¿¿½ü³ö¿Úµ¼ÖÂÁíÒ»²à¶ªÏßÊıÁ¿¸ü¶à
-                && longest_white_col[1] <= 8)
-            {
-                Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
-                Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
-                if(Straight_Line_L == 0 && Straight_Line_R == 1)
-                    left_ring += 1;                                         //×ó±ß²»ÊÇÖ±Ïß£¬ÓÒ±ßÊÇÖ±Ïß
-            }
-            break;
-        case 1:
-            if(ring_left_point > 35 && ring_left_point < 60
-                    && !leftdown_point_flag)                                   //µ½´ïÈë¿Ú
-            {
-                Now_Yaw = 0;
-                system_start();                 //ÎªÏÂ¸ö×´Ì¬¿ªÊ¼¼ÆÊ±
-                left_ring += 1;
-            }
-            break;
-        case 2:
-            dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
-            Now_Yaw += icm_data.gyro_z * dt;         //Æ«º½½Ç»ı·Ö»ñµÃ
-            system_start();
-            if(Now_Yaw >= 60 && Bias < 0)  //»ı·Öµ½Ò»¶¨Öµ ²¢ÇÒÂú×ã×ó×ªÎó²î
-            {
-                system_getval();                //Í£Ö¹¼ÆÊı
-                Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                system_start();                 //ÎªÏÂ¸ö×´Ì¬¿ªÊ¼¼ÆÊ±
-                left_ring += 1;                 //½øÈëÂ·¿Ú²¢×ªÁË40¶È£¬Í£Ö¹²¹Ïß²¢½øÈëÔ²»·ÖĞÑ­¼£
-            }
-            else if(Now_Yaw <= -20)
-            {
-                system_getval();                //Í£Ö¹¼ÆÊı
-                Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                left_ring = 0;                  //·´×Å¹ÕÍä£¬ÍË³ö×´Ì¬»ú
-            }
-            break;
-        case 3:
-            dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
-            Now_Yaw += icm_data.gyro_z * dt;    //Æ«º½½Ç»ı·Ö»ñµÃ
-            system_start();
-            if(Now_Yaw > 100 && rightdown_point_flag == 1)
-            {
-                system_getval();                //Í£Ö¹¼ÆÊ±
-                Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                system_start();                 //¿ªÊ¼¼ÆÊ±
-                left_ring += 1;                 //×ªÁË180¶È²¢ÇÒÓÒÏÂ³öÏÖ¹Õµã
-            }
-            break;
-        case 4:
-            dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
-            system_start();
-            Now_Yaw += icm_data.gyro_z * dt;    //Æ«º½½Ç»ı·Ö»ñµÃ
-
-            if(Now_Yaw > 60 //leftup_point_flag == 1 &&
-//                && (lost_rightline <= 75 || leftup_point_flag == 1)
-//                && lost_leftline  >= 25
-//                && lost_leftline  <= 50
-//                && decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
-//                && !rightdown_point_flag
-            )
-            {
-                system_getval();                //Í£Ö¹¼ÆÊ±
-                Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                left_ring += 1;
-            }
-            break;
-        case 5:
-            if( leftup_point_flag == 0
-                    &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
-                    &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
-            )         //³éÑù¼¸ĞĞ²»¶ªÏß
-                left_ring = 0;
-            break;
-        default:
-            left_ring = 0;
-            break;
-    }
-
-    switch(right_ring)
         {
             case 0 :
-                if(!crossflag && !left_ring && !blockflag && !singleflag
-                    && rightdown_point_flag &&!leftdown_point_flag
-                    && lost_rightline > 30 && lost_rightline < 100               //Ô²»·²à¶ªÏß½Ï¶à£¬²»Í³¼ÆÁíÒ»²àÊÇÒòÎªÍä½ÓÔ²»·¿ÉÄÜ¿¿½ü³ö¿Úµ¼ÖÂÁíÒ»²à¶ªÏßÊıÁ¿¸ü¶à
+                if(!crossflag && !right_ring && !blockflag && !singleflag
+                    && leftdown_point_flag &&!rightdown_point_flag
+                    && leftside[left_turn_down[0] - 5] == 0
+                    && leftside[left_turn_down[0] - 10] == 0                     //æ‹ç‚¹ä¸Šé¢å‡ ä¸ªç‚¹è‚¯å®šä¸¢çº¿
+                    && lost_leftline > 30 && lost_leftline < 100                //åœ†ç¯ä¾§ä¸¢çº¿è¾ƒå¤šï¼Œä¸ç»Ÿè®¡å¦ä¸€ä¾§æ˜¯å› ä¸ºå¼¯æ¥åœ†ç¯å¯èƒ½é è¿‘å‡ºå£å¯¼è‡´å¦ä¸€ä¾§ä¸¢çº¿æ•°é‡æ›´å¤š
                     && longest_white_col[1] <= 8)
-
                 {
                     Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
                     Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
-                    if(Straight_Line_R == 0 && Straight_Line_L == 1)
-                        right_ring += 1;                                         //Íâ²àÊÇÖ±Ïß
+                    if(Straight_Line_L == 0 && Straight_Line_R == 1)
+                        left_ring += 1;                                         //å·¦è¾¹ä¸æ˜¯ç›´çº¿ï¼Œå³è¾¹æ˜¯ç›´çº¿
                 }
                 break;
             case 1:
-                if(ring_right_point > 35 && ring_right_point < 60
-                        && !rightdown_point_flag)                                   //µ½´ïÈë¿Ú
+                if(ring_left_point > 25 && ring_left_point < 50
+                        && !leftdown_point_flag)                                   //åˆ°è¾¾å…¥å£
                 {
                     Now_Yaw = 0;
-                    system_start();                 //ÎªÏÂ¸ö×´Ì¬¿ªÊ¼¼ÆÊ±
-                    right_ring += 1;
+                    system_start();                 //ä¸ºä¸‹ä¸ªçŠ¶æ€å¼€å§‹è®¡æ—¶
+                    left_ring += 1;
                 }
                 break;
             case 2:
-                dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
-                Now_Yaw -= icm_data.gyro_z * dt;         //Æ«º½½Ç»ı·Ö»ñµÃ
+                dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
+                Now_Yaw += icm_data.gyro_z * dt * 0.057;         //åèˆªè§’ç§¯åˆ†è·å¾—,è½¬åŒ–ä¸ºè§’åº¦å’Œsçš„ç³»æ•°
                 system_start();
-                if(Now_Yaw >= 60 && Bias > 0)  //»ı·Öµ½Ò»¶¨Öµ ²¢ÇÒÂú×ãÓÒ×ªÎó²î
+                if(Now_Yaw >= 60 && Bias < 0)  //ç§¯åˆ†åˆ°ä¸€å®šå€¼ å¹¶ä¸”æ»¡è¶³å·¦è½¬è¯¯å·®
                 {
-                    system_getval();                //Í£Ö¹¼ÆÊı
-                    Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                    system_start();                 //ÎªÏÂ¸ö×´Ì¬¿ªÊ¼¼ÆÊ±
-                    right_ring += 1;                 //½øÈëÂ·¿Ú²¢×ªÁË40¶È£¬Í£Ö¹²¹Ïß²¢½øÈëÔ²»·ÖĞÑ­¼£
+                    system_getval();                //åœæ­¢è®¡æ•°
+                    Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                    system_start();                 //ä¸ºä¸‹ä¸ªçŠ¶æ€å¼€å§‹è®¡æ—¶
+                    left_ring += 1;                 //è¿›å…¥è·¯å£å¹¶è½¬äº†40åº¦ï¼Œåœæ­¢è¡¥çº¿å¹¶è¿›å…¥åœ†ç¯ä¸­å¾ªè¿¹
                 }
                 else if(Now_Yaw <= -20)
                 {
-                    system_getval();                //Í£Ö¹¼ÆÊı
-                    Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                    right_ring = 0;                  //·´×Å¹ÕÍä£¬ÍË³ö×´Ì¬»ú
+                    system_getval();                //åœæ­¢è®¡æ•°
+                    Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                    left_ring = 0;                  //åç€æ‹å¼¯ï¼Œé€€å‡ºçŠ¶æ€æœº
                 }
                 break;
             case 3:
-                dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
-                Now_Yaw -= icm_data.gyro_z * dt;    //Æ«º½½Ç»ı·Ö»ñµÃ
+                dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
+                Now_Yaw += icm_data.gyro_z * dt * 0.057;    //åèˆªè§’ç§¯åˆ†è·å¾—
                 system_start();
-                if(Now_Yaw > 100 && leftdown_point_flag == 1)
+                if(Now_Yaw > 100 && rightdown_point_flag == 1)
                 {
-                    system_getval();                //Í£Ö¹¼ÆÊ±
-                    Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                    system_start();                 //¿ªÊ¼¼ÆÊ±
-                    right_ring += 1;                 //×ªÁË180¶È²¢ÇÒ×óÏÂ³öÏÖ¹Õµã
+                    system_getval();                //åœæ­¢è®¡æ—¶
+                    Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                    system_start();                 //å¼€å§‹è®¡æ—¶
+                    left_ring += 1;                 //è½¬äº†180åº¦å¹¶ä¸”å³ä¸‹å‡ºç°æ‹ç‚¹
                 }
                 break;
             case 4:
-                dt = system_getval_ms();            //ÔÙ´Î½øÈëµÄÊ±¼ä
+                dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
                 system_start();
-                Now_Yaw -= icm_data.gyro_z * dt;    //Æ«º½½Ç»ı·Ö»ñµÃ
+                Now_Yaw += icm_data.gyro_z * dt * 0.057;    //åèˆªè§’ç§¯åˆ†è·å¾—
 
                 if(Now_Yaw > 60 //leftup_point_flag == 1 &&
     //                && (lost_rightline <= 75 || leftup_point_flag == 1)
@@ -284,122 +202,169 @@ void ring_recognize()
     //                && !rightdown_point_flag
                 )
                 {
-                    system_getval();                //Í£Ö¹¼ÆÊ±
-                    Now_Yaw = 0;                    //»ı·ÖÇåÁã
-                    right_ring += 1;
+                    system_getval();                //åœæ­¢è®¡æ—¶
+                    Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                    left_ring += 1;
                 }
                 break;
             case 5:
-                if( rightup_point_flag == 0
+                if( leftup_point_flag == 0
                         &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
                         &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
-                )         //³éÑù¼¸ĞĞ²»¶ªÏß
-                    right_ring = 0;
+                )         //æŠ½æ ·å‡ è¡Œä¸ä¸¢çº¿
+                    left_ring = 0;
                 break;
             default:
-                right_ring = 0;
+                left_ring = 0;
                 break;
         }
+
+        switch(right_ring)
+            {
+                case 0 :
+                    if(!crossflag && !left_ring && !blockflag && !singleflag
+                        && rightdown_point_flag &&!leftdown_point_flag
+                        && rightside[right_turn_down[0] - 5] == MT9V03X_W - 1
+                        && rightside[right_turn_down[0] - 10] == MT9V03X_W  - 1      //æ‹ç‚¹ä¸Šé¢å‡ ä¸ªç‚¹è‚¯å®šä¸¢çº¿
+                        && lost_rightline > 30 && lost_rightline < 100               //åœ†ç¯ä¾§ä¸¢çº¿è¾ƒå¤šï¼Œä¸ç»Ÿè®¡å¦ä¸€ä¾§æ˜¯å› ä¸ºå¼¯æ¥åœ†ç¯å¯èƒ½é è¿‘å‡ºå£å¯¼è‡´å¦ä¸€ä¾§ä¸¢çº¿æ•°é‡æ›´å¤š
+                        && longest_white_col[1] <= 8)
+
+                    {
+                        Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
+                        Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
+                        if(Straight_Line_R == 0 && Straight_Line_L == 1)
+                            right_ring += 1;                                         //å¤–ä¾§æ˜¯ç›´çº¿
+                    }
+                    break;
+                case 1:
+                    if(ring_right_point > 35 && ring_right_point < 60
+                            && !rightdown_point_flag)                                   //åˆ°è¾¾å…¥å£
+                    {
+                        Now_Yaw = 0;
+                        system_start();                 //ä¸ºä¸‹ä¸ªçŠ¶æ€å¼€å§‹è®¡æ—¶
+                        right_ring += 1;
+                    }
+                    break;
+                case 2:
+                    dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
+                    Now_Yaw -= icm_data.gyro_z * dt * 0.057;         //åèˆªè§’ç§¯åˆ†è·å¾—
+                    system_start();
+                    if(Now_Yaw >= 60 && Bias > 0)  //ç§¯åˆ†åˆ°ä¸€å®šå€¼ å¹¶ä¸”æ»¡è¶³å³è½¬è¯¯å·®
+                    {
+                        system_getval();                //åœæ­¢è®¡æ•°
+                        Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                        system_start();                 //ä¸ºä¸‹ä¸ªçŠ¶æ€å¼€å§‹è®¡æ—¶
+                        right_ring += 1;                 //è¿›å…¥è·¯å£å¹¶è½¬äº†40åº¦ï¼Œåœæ­¢è¡¥çº¿å¹¶è¿›å…¥åœ†ç¯ä¸­å¾ªè¿¹
+                    }
+                    else if(Now_Yaw <= -20)
+                    {
+                        system_getval();                //åœæ­¢è®¡æ•°
+                        Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                        right_ring = 0;                  //åç€æ‹å¼¯ï¼Œé€€å‡ºçŠ¶æ€æœº
+                    }
+                    break;
+                case 3:
+                    dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
+                    Now_Yaw -= icm_data.gyro_z * dt * 0.057;    //åèˆªè§’ç§¯åˆ†è·å¾—
+                    system_start();
+                    if(Now_Yaw > 100 && leftdown_point_flag == 1)
+                    {
+                        system_getval();                //åœæ­¢è®¡æ—¶
+                        Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                        system_start();                 //å¼€å§‹è®¡æ—¶
+                        right_ring += 1;                 //è½¬äº†180åº¦å¹¶ä¸”å·¦ä¸‹å‡ºç°æ‹ç‚¹
+                    }
+                    break;
+                case 4:
+                    dt = system_getval_ms();            //å†æ¬¡è¿›å…¥çš„æ—¶é—´
+                    system_start();
+                    Now_Yaw -= icm_data.gyro_z * dt * 0.057;    //åèˆªè§’ç§¯åˆ†è·å¾—
+
+                    if(Now_Yaw > 60 //leftup_point_flag == 1 &&
+        //                && (lost_rightline <= 75 || leftup_point_flag == 1)
+        //                && lost_leftline  >= 25
+        //                && lost_leftline  <= 50
+        //                && decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
+        //                && !rightdown_point_flag
+                    )
+                    {
+                        system_getval();                //åœæ­¢è®¡æ—¶
+                        Now_Yaw = 0;                    //ç§¯åˆ†æ¸…é›¶
+                        right_ring += 1;
+                    }
+                    break;
+                case 5:
+                    if( rightup_point_flag == 0
+                            &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
+                            &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
+                    )         //æŠ½æ ·å‡ è¡Œä¸ä¸¢çº¿
+                        right_ring = 0;
+                    break;
+                default:
+                    right_ring = 0;
+                    break;
+            }
 }
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êı¹¦ÄÜ£ºµ¥±ßÇÅÅĞ¶Ï
-//  ²ÎÊı£ºÎŞ
-//  ·µ»ØÖµ£ºÎŞ
+//  å‡½æ•°åŠŸèƒ½ï¼šå•è¾¹æ¡¥åˆ¤æ–­
+//  å‚æ•°ï¼šæ— 
+//  è¿”å›å€¼ï¼šæ— 
 //------------------------
 void single_bridge_recognize()
 {
-    uint8_t L_Cnt = 0, R_Cnt = 0;
-    uint8_t X_Left = 0, X_Right = 0;                 //ËÑË÷ÁĞ¿ªÊ¼½áÊø
-    uint8_t Y_Up = 0, Y_Down = 0;                 //ËÑË÷ĞĞ¿ªÊ¼½áÊø
-    float L_W = 0;
+    uint8_t X = 0, Y = 0;                 //æ‰¾åˆ°çš„è·³å˜ç‚¹åæ ‡
     static float Target_Origin = 0;
     static uint16_t Cnt = 0;
-//    ips200_show_uint(170, 152, singleflag, 2);
+    uint8_t Count = 0,Count_Sin = 0;                      //ä¸æ»¡è¶³èµ›å®½çš„ç‚¹æ•°é‡
+    ips200_show_uint(170, 152, singleflag, 2);
     switch(singleflag)
     {
         case 0:
             if(!left_ring && !right_ring && !crossflag && !blockflag && !zebra_flag
-                    &&longest_white_col[1] > 10)
+                    && lost_leftline + lost_rightline < 40 && longest_white_col[1] > 5)
             {
-                for(uint8_t i = longest_white_col[1] + 5; i < MT9V03X_H - 5; i ++)
+                for(uint8_t i = MT9V03X_H / 2; i > longest_white_col[1] && i > 5; i --)
                 {
-                    if(abs(leftside[i] - leftside[i - 5]) < 8
-                            && abs(leftside[i + 10] - leftside[i + 5]) < 8
-                            && abs(leftside[i] - leftside[i + 5]) > 10 && !R_Cnt)                //Ñ°ÕÒÍ»±äµã
+                    if((leftside[i + 5] - leftside[i + 10]) * 6 < leftside[i] - leftside[i + 5] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i])                //å¯»æ‰¾çªå˜ç‚¹
                     {
-                        L_Cnt += 1;
-                        if(L_Cnt == 1)
-                        {
-                            X_Left = leftside[i];
-                            Y_Up = i;
-                        }
-                        else if(L_Cnt == 2)
-                        {
-                            X_Right = leftside[i];         //¼ÇÂ¼Á½µãÁĞ
-                            Y_Down = i;
-                        }
-                        i += 5;                             //¼ÇÂ¼µ½ºó¾ÍÖ±½ÓÌø×ª5ĞĞ½Ó×ÅËÑË÷
+                        X = leftside[i];
+                        Y = i;
+                        singleflag += 1;
+                        break;
                     }
-                    if(abs(rightside[i] - rightside[i - 5]) < 8
-                            && abs(rightside[i + 10] - rightside[i + 5]) < 8
-                            && abs(rightside[i] - rightside[i + 5]) > 10 && !L_Cnt)
+                    if((rightside[i + 10] - rightside[i + 5]) * 6 < rightside[i + 5] - rightside[i] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i])
                     {
-                        R_Cnt += 1;
-                        if(R_Cnt == 1)
-                        {
-                            X_Right = rightside[i];
-                            Y_Up = i;
-                        }
-                        else if(R_Cnt == 2)
-                        {
-                            X_Left = rightside[i];         //¼ÇÂ¼Á½µãÁĞ
-                            Y_Down = i;
-                        }
-                        i += 5;
-                    }
-                    if(L_Cnt >= 2 || R_Cnt >= 2)
-                    {
-//                        ips200_draw_line(132, Y_Up, 239, Y_Up, RGB565_PINK);
-//                        ips200_draw_line(132 + X_Left, 0, 132 + X_Left, MT9V03X_H, RGB565_PINK);
-//                        ips200_draw_line(132, Y_Down, 239, Y_Down, RGB565_PINK);
-//                        ips200_draw_line(132 + X_Right, 0, 132 + X_Right, MT9V03X_H, RGB565_PINK);
-
-                        L_W = (X_Right - X_Left)/((Y_Down - Y_Up) * 1.0);
-//                        ips200_show_float(200, 152, L_W, 3, 3);
-                        if(L_W > 0 && L_W < 4)singleflag += 1;
+                        X = rightside[i];
+                        Y = i;
+                        singleflag += 1;
                         break;
                     }
                 }
+//                ips200_draw_line(132, Y, 239, Y, RGB565_PINK);
+//                ips200_draw_line(132 + X, 0, 132 + X, MT9V03X_H, RGB565_PINK);
             }
             break;
         case 1:
-            Target_Origin = Target;                 //¼ÇÂ¼Ô­Ê¼Öµ
-//            Target *= 0.8;                          //¼õËÙÂıĞĞ
+            Target_Origin = Target;                 //è®°å½•åŸå§‹å€¼
+            Target = 80;                          //å‡é€Ÿæ…¢è¡Œ
             singleflag += 1;
             break;
         case 2:
-            if(longest_white_col[1] < 10 && decide_straight_line(100, 0, NULL) && decide_straight_line(100, 1, NULL)
-                    && fabs(eulerAngle.roll) < 3)
+            if(longest_white_col[1] < 10 //&& decide_straight_line(100, 0, NULL) && decide_straight_line(100, 1, NULL)
+                    && fabs(eulerAngle.roll) < 3 && lost_leftline < 20 && lost_rightline < 20 && !rightdown_point_flag)
             {
-                for(uint8_t i = 40; i < MT9V03X_H - 5; i ++)
+                for(uint8_t i = MT9V03X_H - 5; i > longest_white_col[1]; i -= 5)
                 {
-                    if((leftside[i + 1] - leftside[i + 2]) < 5 && (leftside[i + 2] - leftside[i + 3]) < 5
-                            && (leftside[i] - leftside[i + 1]) > 10)                //Ñ°ÕÒÍ»±äµã
-                    {
-                        L_Cnt += 1;
-                    }
-                    if((rightside[i + 2] - rightside[i + 1]) < 5 && (rightside[i + 3] - rightside[i + 2]) < 5
-                            && (rightside[i + 1] - rightside[i]) > 10)
-                    {
-                        R_Cnt += 1;
-                    }
-                    if(L_Cnt == 0 && R_Cnt == 0)        //×óÓÒ¶¼Ã»ÓĞÍ»±äµã
-                    {
-                        singleflag += 1;
-                        system_start();
-                        break;
-                    }
+                    Count ++;
+                    if((rightside[i] - leftside[i]) < 0.8 * Standard_Width[i])
+                        Count_Sin ++;
                 }
+                if((Count_Sin / (Count * 1.0)) < 0.1)
+                {
+                    singleflag += 1;
+                    system_start();
+                }
+                break;
             }
             break;
         case 3:
@@ -422,19 +387,19 @@ void single_bridge_recognize()
 
 }
 //-------------------------------------------------------------------------------------------------------------------
-//  º¯Êı¹¦ÄÜ£ººá¶ÏÅĞ¶Ï
-//  ²ÎÊı£ºÎŞ
-//  ·µ»ØÖµ£ºÎŞ
+//  å‡½æ•°åŠŸèƒ½ï¼šæ¨ªæ–­åˆ¤æ–­
+//  å‚æ•°ï¼šæ— 
+//  è¿”å›å€¼ï¼šæ— 
 //------------------------
 void block_recognize()
 {
     uint8_t Search_Y = longest_white_col[1] + 10, Start_X = 0, End_X = 0,Mid_X = 0;
-    float K = 0;               //×óÓÒ×î³¤°×ÁĞĞ±ÂÊ
-    uint8_t Count_All = 0,Count_Satis = 0;  //×óÓÒ±ßÏßÖĞ²ÉÑùÊı¼°×î³¤°×ÁĞ²»Í»±äÊı
+    float K = 0;               //å·¦å³æœ€é•¿ç™½åˆ—æ–œç‡
+    uint8_t Count_All = 0,Count_Satis = 0;  //å·¦å³è¾¹çº¿ä¸­é‡‡æ ·æ•°åŠæœ€é•¿ç™½åˆ—ä¸çªå˜æ•°
     static uint8_t Jump_Times = 0;
-    uint8_t Black_Width = 0,Black_Length = 0;    //ºÚ¿é¿í¶È ³¤¶È
-    float L_W = 0;                               //ºÚ¿é³¤¿í±È
-    int16_t temp1 = 0,temp2 = 0,temp3 = 0;       //²î±ÈºÍÔİ´æ
+    uint8_t Black_Width = 0,Black_Length = 0;    //é»‘å—å®½åº¦ é•¿åº¦
+    float L_W = 0;                               //é»‘å—é•¿å®½æ¯”
+    int16_t temp1 = 0,temp2 = 0,temp3 = 0;       //å·®æ¯”å’Œæš‚å­˜
 
 //    ips200_show_int(170,152,blockflag,1);
 //    ips200_show_int(200,152,lost_leftline + lost_rightline,3);
@@ -443,16 +408,17 @@ void block_recognize()
     switch (blockflag)
     {
         case 0:
-            if( //!crossflag && !left_ring && !right_ring && !singleflag && !ramp_flag &&
-//                    Start_Flag == 2       //ÔªËØ»¥³â
-                lost_leftline + lost_rightline > 40              //¶ªÏßÔÚÒ»¶¨Çø¼ä
+            if( //!crossflag && !left_ring && !right_ring &&  && !ramp_flag &&
+//                    Start_Flag == 2       //å…ƒç´ äº’æ–¥
+                    !singleflag &&
+                lost_leftline + lost_rightline > 2 * Jump_Dis              //ä¸¢çº¿åœ¨ä¸€å®šåŒºé—´
                 && lost_leftline + lost_rightline < 120
                 && longest_white_col[1] > Jump_Dis
-//                && find_jump_point(Jump_Dis, Jump_Dis + 20) >= 2       //ĞèÒªµ÷Õû£¬×óÓÒÌø±äµãÊı
-                && Jump_Times < Max_Jump_Times)                       //»ù´¡Ìõ¼ş£¬ÅĞ¶Ï¶ªÏßÊıÔÚÒ»¸öÇø¼ä£¬×î³¤°×ÁĞ²»ÊÇÒ»ÍûÎŞ¼Ê
+//                && find_jump_point(Jump_Dis, Jump_Dis + 20) >= 2       //éœ€è¦è°ƒæ•´ï¼Œå·¦å³è·³å˜ç‚¹æ•°
+                && Jump_Times < Max_Jump_Times)                       //åŸºç¡€æ¡ä»¶ï¼Œåˆ¤æ–­ä¸¢çº¿æ•°åœ¨ä¸€ä¸ªåŒºé—´ï¼Œæœ€é•¿ç™½åˆ—ä¸æ˜¯ä¸€æœ›æ— é™…
             {
                 Start_X = (leftside[Search_Y] + 5) / 5;
-                End_X   = (rightside[Search_Y] - 5) / 5 > Start_X ? (rightside[Search_Y] - 5) / 5 : Start_X + 1;    //×î³¤°×ÁĞÅĞ¶Ï·¶Î§
+                End_X   = (rightside[Search_Y] - 5) / 5 > Start_X ? (rightside[Search_Y] - 5) / 5 : Start_X + 1;    //æœ€é•¿ç™½åˆ—åˆ¤æ–­èŒƒå›´
 
                 for(uint8_t i = Start_X; i < End_X; i ++)
                 {
@@ -462,10 +428,10 @@ void block_recognize()
 
                 K = (every_longest_white_col[End_X] - every_longest_white_col[Start_X]) / ((End_X - Start_X) * 1.0);
 
-                Black_Length = rightside[Search_Y] - leftside[Search_Y];                                    //ºÚ¿é³¤¶È
+                Black_Length = rightside[Search_Y] - leftside[Search_Y];                                    //é»‘å—é•¿åº¦
 
-                Mid_X = (Start_X + End_X) / 2;                                                              //ÇóºÚ¿éÖĞĞÄX
-                for(uint8_t i = every_longest_white_col[Mid_X] - 3; i > 0; i --)                            //´ÓÖĞĞÄX¶ÔÓ¦×î³¤°×ÁĞÏòÉÏ±éÀú£¬Ñ°ÕÒºÚ°×Ìø±ä
+                Mid_X = (Start_X + End_X) / 2;                                                              //æ±‚é»‘å—ä¸­å¿ƒX
+                for(uint8_t i = every_longest_white_col[Mid_X] - 3; i > 0; i --)                            //ä»ä¸­å¿ƒXå¯¹åº”æœ€é•¿ç™½åˆ—å‘ä¸Šéå†ï¼Œå¯»æ‰¾é»‘ç™½è·³å˜
                 {
                     temp1 = mt9v03x_image[i][Mid_X * 5];
                     temp2 = mt9v03x_image[i - 5][Mid_X * 5];
@@ -474,46 +440,46 @@ void block_recognize()
                     if((temp3 < -CBH_Threshold || temp2 > white_max_point))
                     {
                         Black_Width = every_longest_white_col[Mid_X] - i;
-                        if(Black_Width < 15 && every_longest_white_col[Mid_X] > 20)                         //Îó²î½ÏĞ¡£¬ÇÒ¾àÀë²»Ô¶£¬ËµÃ÷É¨µ½ÁËºá¶ÏµÄµÚÒ»¸öÀâ
+                        if(Black_Width < 15 && every_longest_white_col[Mid_X] > 20)                         //è¯¯å·®è¾ƒå°ï¼Œä¸”è·ç¦»ä¸è¿œï¼Œè¯´æ˜æ‰«åˆ°äº†æ¨ªæ–­çš„ç¬¬ä¸€ä¸ªæ£±
                         {
-//                            ips200_draw_line(132, i, 319, i, RGB565_PURPLE);                                    //ÕÒµ½µÚÒ»¸öÌø±äµã
+//                            ips200_draw_line(132, i, 319, i, RGB565_PURPLE);                                    //æ‰¾åˆ°ç¬¬ä¸€ä¸ªè·³å˜ç‚¹
                             for(uint8_t j = i - 5; j > 0; j --)
                             {
                                 temp1 = mt9v03x_image[j][Mid_X * 5];
                                 temp2 = mt9v03x_image[j - 5][Mid_X * 5];
                                 temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
-                                if((temp3 < -CBH_Threshold && temp2 > white_min_point) || temp2 > white_max_point)                               //ÕÒµ½µÚ¶ş¸öÌø±äµã
+                                if((temp3 < -CBH_Threshold && temp2 > white_min_point) || temp2 > white_max_point)                               //æ‰¾åˆ°ç¬¬äºŒä¸ªè·³å˜ç‚¹
                                 {
-                                    Black_Width = every_longest_white_col[Mid_X] - j;                                                        //ÕÒµ½µÚ¶ş¸öÌø±äµã£¬¼ÇÂ¼¿í¶È
-//                                    ips200_draw_line(132, j, 319, j, RGB565_PINK);                              //×îºóÒ»ĞĞ
+                                    Black_Width = every_longest_white_col[Mid_X] - j;                                                        //æ‰¾åˆ°ç¬¬äºŒä¸ªè·³å˜ç‚¹ï¼Œè®°å½•å®½åº¦
+//                                    ips200_draw_line(132, j, 319, j, RGB565_PINK);                              //æœ€åä¸€è¡Œ
                                     break;
                                 }
                             }
                         }
                         else
                         {
-//                            ips200_draw_line(132, every_longest_white_col[Mid_X] - 2, 319, every_longest_white_col[Mid_X] - 2, RGB565_PURPLE);                                    //ÕÒµ½µÚÒ»¸öÌø±äµã
-//                            ips200_draw_line(132, i, 319, i, RGB565_PINK);                              //×îºóÒ»ĞĞ
+//                            ips200_draw_line(132, every_longest_white_col[Mid_X] - 2, 319, every_longest_white_col[Mid_X] - 2, RGB565_PURPLE);                                    //æ‰¾åˆ°ç¬¬ä¸€ä¸ªè·³å˜ç‚¹
+//                            ips200_draw_line(132, i, 319, i, RGB565_PINK);                              //æœ€åä¸€è¡Œ
                             break;
                         }
                         break;
-                    }                                          //¼ÆËã³¤¿í±È
+                    }                                          //è®¡ç®—é•¿å®½æ¯”
                 }
 
                 L_W = Black_Length / ((Black_Width + 1) * 1.0);
 
-                if(fabs(K) < 0.4 && L_W > 3.5 && L_W < 8)                                                 //¼ÆËã³¤¿í±ÈºÍ×î³¤°×ÁĞĞ±ÂÊ
-                    blockflag += 1;          //Âú×ãÆğÌø¾àÀëµÄ×î³¤°×ÁĞ³¬¹ı×ÜÊıÁ¿µÄ0.8 &&  Count_Satis > 0.8 * Count_All && Path_Width > 70
+                if(fabs(K) < 0.4 && L_W > 3.5 && L_W < 8)                                                 //è®¡ç®—é•¿å®½æ¯”å’Œæœ€é•¿ç™½åˆ—æ–œç‡
+                    blockflag += 1;          //æ»¡è¶³èµ·è·³è·ç¦»çš„æœ€é•¿ç™½åˆ—è¶…è¿‡æ€»æ•°é‡çš„0.8 &&  Count_Satis > 0.8 * Count_All && Path_Width > 70
             }
         break;
         case 1:
             Bias /= 8;
             Jump_Times += 1;
-            if(Jump_Flag) blockflag += 1;   //ÒÑ¾­ÆğÌø
+            if(Jump_Flag) blockflag += 1;   //å·²ç»èµ·è·³
             break;
         case 2:
             Bias /= 8;
-            if(!Jump_Flag)blockflag = 0;    //ÌøÔ¾½áÊø
+            if(!Jump_Flag)blockflag = 0;    //è·³è·ƒç»“æŸ
             break;
 //        case 3:
 //            Tim = system_getval_ms();
@@ -545,14 +511,14 @@ void zebra_line_recognize(const uint8_t Row_Start, const uint8_t Row_End)
     switch(Status_Flag)
     {
         case 0:
-            if (longest_white_col[1] < 10 && Bias < 10)           //×î³¤°×ÁĞĞ¡£¬Îó²îĞ¡
+            if (longest_white_col[1] < 10 && Bias < 10)           //æœ€é•¿ç™½åˆ—å°ï¼Œè¯¯å·®å°
             {
                 for(uint8_t i = Row_Start; i > Row_End; i--)
                 {
                     if(leftside[i] != 0 && rightside[i] != MT9V03X_W - 1
-                            && rightside[i] - leftside[i] < Standard_Width[i] / 3)  //¿í¶ÈÔ¶Ğ¡ÓÚ±ê×¼¿í¶ÈµÄµãÊı
+                            && rightside[i] - leftside[i] < Standard_Width[i] / 3)  //å®½åº¦è¿œå°äºæ ‡å‡†å®½åº¦çš„ç‚¹æ•°
                         Zebra_Num += 1;
-                    if(Zebra_Num > 0.8 * (Row_Start - Row_End + 1))                //0.8µÄĞĞÔ¶Ğ¡ÓÚ±ê×¼¿í¶È
+                    if(Zebra_Num > 0.8 * (Row_Start - Row_End + 1))                //0.8çš„è¡Œè¿œå°äºæ ‡å‡†å®½åº¦
                     {
                         Status_Flag += 1;
                         break;
@@ -567,7 +533,7 @@ void zebra_line_recognize(const uint8_t Row_Start, const uint8_t Row_End)
                     Zebra_Num += 1;
                 if(Zebra_Num < 0.2 * (Row_Start - Row_End + 1))
                 {
-                    Round += 1;                                                     //Ô¶Ğ¡ÓÚ±ê×¼ĞĞµÄĞĞÊı±äÉÙ
+                    Round += 1;                                                     //è¿œå°äºæ ‡å‡†è¡Œçš„è¡Œæ•°å˜å°‘
                     system_start();
                     Status_Flag += 1;
                     break;
@@ -575,7 +541,7 @@ void zebra_line_recognize(const uint8_t Row_Start, const uint8_t Row_End)
             }
             break;
         case 2:
-            if(Round >= Round_Times + 1)                                            //ÅĞ¶ÏÈ¦Êı
+            if(Round >= Round_Times + 1)                                            //åˆ¤æ–­åœˆæ•°
             {
                 Status_Flag = 0;
                 Round = 0;
@@ -584,12 +550,12 @@ void zebra_line_recognize(const uint8_t Row_Start, const uint8_t Row_End)
             else
             {
                 Time += system_getval_ms();
-                system_start();                                                         //¼ÇÂ¼×¼È·Ê±¼ä
+                system_start();                                                         //è®°å½•å‡†ç¡®æ—¶é—´
                 if(Time > 2000)
                 {
-                    system_getval();                                                    //¹Ø±Õ¼ÆÊ±Æ÷
-                    Status_Flag = 0;                                                   //¼ÆÊ±Íê±Ï
-                    Time = 0;                                                           //ÑÓÊ±Ò»¶ÎÊ±¼äÖØĞÂÅĞ¶Ï
+                    system_getval();                                                    //å…³é—­è®¡æ—¶å™¨
+                    Status_Flag = 0;                                                   //è®¡æ—¶å®Œæ¯•
+                    Time = 0;                                                           //å»¶æ—¶ä¸€æ®µæ—¶é—´é‡æ–°åˆ¤æ–­
                     break;
                 }
             }

@@ -50,7 +50,6 @@ void core1_main(void)
     ips200_init(IPS200_TYPE_SPI);
     while(mt9v03x_init());
     Menu_Init();
-
     // 此处编写用户代码 例如外设初始化代码等
     cpu_wait_event_ready();                 // 等待所有核心初始化完毕
     while (TRUE)
@@ -83,8 +82,7 @@ void core1_main(void)
                 ips200_draw_point(leftside[i]+Show_X, i+Show_Y, RGB565_GREEN);//显示起点 显示左边线
                 ips200_draw_point(rightside[i]+Show_X, i+Show_Y, RGB565_BLUE);//显示起点 显示右边线
             }
-//            vofa_Send_4(0,Now_Angle_L , Now_Angle_R, Motor_Speed_L, Motor_Speed_R);
-//            vofa_Send_4(0, eulerAngle.pitch, eulerAngle.roll, eulerAngle.yaw, 0);
+            vofa_Send_4(0, eulerAngle.pitch, eulerAngle.yaw, eulerAngle.roll, 0);
         }
         MKMenu();
 //         //此处编写需要循环执行的代码

@@ -149,6 +149,9 @@ float32 Ifx_LutAtan2F32_float32(float32 y, float32 x)
 {
     float32 angle;
 
+    if(x == 0 || y == 0)
+        return 0;           //小小英飞凌居然想坑MK，不给我判断除零是什么意思
+
     if (y < 0)
     {
         if (x < 0)

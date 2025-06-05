@@ -290,12 +290,12 @@ Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_componen
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant_interface.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant_interface.h" :
-Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\AttitudeSolve.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\AttitudeSolve.h" :
-Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
-Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MKMath.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MKMath.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MahonyAHRS.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MahonyAHRS.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_LutAtan2F32.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_LutAtan2F32.h" :
+Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_Lut.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_Lut.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Balance\Balance.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Balance\Balance.h" :
 Bat.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

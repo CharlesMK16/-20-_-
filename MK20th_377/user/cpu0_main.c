@@ -51,7 +51,7 @@ int core0_main(void)
     Bat_init(ADC0_CH5_A5);
 
     Init_ICM42688();
-    gyroOffset_init();
+    Mahony_Init(1000);
 
     SERVO_Init();
     pit_ms_init(CCU60_CH0,1);
@@ -63,7 +63,7 @@ int core0_main(void)
         if(IMU_Flag)
         {
             IMU_Flag=0;
-            ICM_getEulerianAngles();
+            Mahony_GetAngles();
             if(Start_Flag == 2 && !zebra_flag)
                 MK_Balance(Target*20,Bias,40);
             else

@@ -286,14 +286,14 @@ dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant_interface.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_components\seekfree_assistant_interface.h" :
-dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\AttitudeSolve.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\AttitudeSolve.h" :
-dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MahonyAHRS.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MahonyAHRS.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\zf_common\zf_common_headfile.h" :
-dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MKMath.h"
-"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\IMU\MKMath.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_LutAtan2F32.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_LutAtan2F32.h" :
+dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_Lut.h"
+"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\libraries\\infineon_libraries\\Service\\CpuGeneric\\SysSe\\Math\Ifx_Lut.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Balance\Balance.h"
 "D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\\Balance\Balance.h" :
 dmx_icm42688.o :	"D:\\MK\\Competition\\car\\workplace\\MK20th_377\\code\MyDevice.h"

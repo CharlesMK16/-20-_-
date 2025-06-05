@@ -17,6 +17,7 @@ float Jump_Dis = 0;
 
 void imageGrey_process(void)
 {
+//    CBH_Threshold_Search();
     get_white_reference_value();          //计算白点参考范围
     find_longest_white_col();             //寻找最长白列
     find_first_point();                   //搜索左右边界搜线起始点
@@ -29,7 +30,7 @@ void imageGrey_process(void)
     block_recognize();                    //横断判断
     ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
-    single_bridge_recognize();            //单边桥判断
+//    single_bridge_recognize();            //单边桥判断
 
     adding_line_process();                //补线处理
     CenterLine_Calculate();                 //计算中线
