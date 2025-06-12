@@ -69,29 +69,38 @@ float CenterWeightedAvgFilter(float Data, uint8_t Dir, uint8_t window_size)
     return sum / weight_sum;
 }
 
-void IIR2_Init(IIR2_Filter_t* filter)
+// 初始化二阶巴特沃斯低通滤波器
+void butterworth_init(ButterworthFilter *filter, float cutoff_freq, float sample_freq)
 {
-    // 这里示例系数是 Fs=1kHz，Fc=50Hz 的设计结果
-    filter->a1 = -1.5610180758007182f;
-    filter->a2 = 0.6413515380575631f;
-    filter->b0 = 0.020083365564211235f;
-    filter->b1 = 0.04016673112842247f;
-    filter->b2 = 0.020083365564211235f;
+    float wc = 2 * M_PI * cutoff_freq / sample_freq;
+    float k = tan(wc / 2);
+    float k_squared = k * k;
+    float sqrt2 = sqrt(2.0);
 
-    filter->x1 = 0.0f;
-    filter->x2 = 0.0f;
-    filter->y1 = 0.0f;
-    filter->y2 = 0.0f;
+    // 计算滤波器系数
+    float denominator = 1 + sqrt2 * k + k_squared;
+    filter->b0 = k_squared / denominator;
+    filter->b1 = 2 * filter->b0;
+    filter->b2 = filter->b0;
+    filter->a1 = 2 * (k_squared - 1) / denominator;
+    filter->a2 = (1 - sqrt2 * k + k_squared) / denominator;
+
+    // 初始化输入输出历史值
+    filter->x1 = 0;
+    filter->x2 = 0;
+    filter->y1 = 0;
+    filter->y2 = 0;
 }
 
-float IIR2_Filter_Calc(IIR2_Filter_t* filter, float input)
+// 应用二阶巴特沃斯低通滤波器
+float butterworth_filter(ButterworthFilter *filter, float input)
 {
     float output = filter->b0 * input + filter->b1 * filter->x1 + filter->b2 * filter->x2
                    - filter->a1 * filter->y1 - filter->a2 * filter->y2;
 
+//    // 更新输入输出历史值
     filter->x2 = filter->x1;
     filter->x1 = input;
-
     filter->y2 = filter->y1;
     filter->y1 = output;
 

@@ -70,7 +70,7 @@ int core0_main(void)
             {
                 TorqueL = 0;
                 TorqueR = 0;                        //左右电机补药再转了
-                Set_SERVO_Polar(40, 90, 40, 90);    //电机也回去吧
+                Set_SERVO_Rectangular(X_Init,Y_Init,X_Init,Y_Init);                     //初始化到对应腿状态
             }
         }
         if(Bat_Flag)          //2s一次

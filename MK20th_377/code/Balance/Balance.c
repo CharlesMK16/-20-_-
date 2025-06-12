@@ -126,68 +126,88 @@ void Set_SERVO_Rectangular(float L_X,float L_Y,float R_X,float R_Y)
 
 void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 {
-    static uint8_t Count = 0;
+    static float Count = 0;
+    static uint16_t Start_Time = 0;
     static float Length = 140;
     static uint8_t Jump_Times = 0;
 
-    Count += 1;                     //计数
     if(Limit_Flag)  Jump_Flag = 0;
+    if(!Jump_Flag)  Start_Time += 1;
+
     switch (Jump_Flag)
     {
         case 0:                     //保持为0，不跳等待指令
-//            if(Count >= 150)        //自己跳那就从0自己进入喔
+
+//            if(Start_Time >= 600)        //自己跳那就从0自己进入喔
 //            {
-//                Count = 0;
+//                Start_Time = 0;
 //                if(!Limit_Flag)  Jump_Flag += 1;
+//                system_start();
 //            }
-            if(blockflag == 1)
+            if(blockflag)
             {
                 Jump_Flag += 1;
+                system_start();
             }
             break;
         case 1:                     //收腿到最低
             if(Jump_Times < Max_Jump_Times)
             {
-                Jump_Times += 1;
                 Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
-                if(Count >= 2)          //收腿等一会
+                Count += system_getval_ms();
+                system_start();
+                if(Count >= 20)          //收腿等一会
                 {
+                    Jump_Times += 1;
                     Count = 0;
                     Jump_Flag += 1;
                 }
+                break;
             }
             else
             {
-                if(Count >= 4)          //状态保持1等一会图像判断
+                Count += system_getval_ms();
+                system_start();
+                if(Count >= 40)          //状态保持1等一会图像判断
                 {
                     Count = 0;
                     Jump_Flag = 0;
                 }
+                break;
             }
             break;
         case 2:                     //伸腿
             Set_SERVO_Rectangular(X,Length_Jump, X, Length_Jump);
             Length = Length_Jump;
-            if(Count >= 10)         //伸腿后等一会
+            Count += system_getval_ms();
+            system_start();
+            if(Count >= 100)         //伸腿后等一会
             {
                 Count = 0;
                 Jump_Flag += 1;
+                system_getval();
             }
             break;
         case 3:                     //收腿
             Length -= s_KpJ * (Length - Length_End);
-            if((Length - Length_End) < 2 || Length < Length_End)Length = Length_End;
+            if(Length - Length_End < 2) Length = Length_End;
 
             Set_SERVO_Rectangular(X,Length, X, Length);
             if(Length == Length_End)
             {
                 Count = 0;
+                system_start();
                 Jump_Flag += 1;
             }
             break;
         case 4:
-            Count = 0;
-            Jump_Flag = 0;
+            Count += system_getval_ms();
+            system_start();
+            if(Count >= 2000)
+            {
+                Jump_Flag = 0;
+                system_getval();
+            }
             break;
         default:
             break;
@@ -267,8 +287,8 @@ float Bal_VMC_Vel(float Target_Vel)
     float Vel = 0;//-(Motor_Speed_L + Motor_Speed_R)/2;
     static float Vel_Last = 0;
 
-    if(!singleflag)Vel = SpeedL > SpeedR ? SpeedL : SpeedR;   //普通情况信任最大速度
-    else Vel = SpeedL < SpeedR ? SpeedL : SpeedR;             //单边桥信任最小速度
+    if(!singleflag)Vel = fabs(SpeedL) > fabs(SpeedR) ? SpeedL : SpeedR;   //普通情况信任最大速度
+    else Vel = fabs(SpeedL) < fabs(SpeedR) ? SpeedL : SpeedR;             //单边桥信任最小速度
 
     LowPassFliter(500, &Vel, Vel_Last);                   //速度低通滤波
     Vel_Last = Vel;
@@ -305,14 +325,27 @@ float Bal_Turn(float Bias)
     return OutPut;
 }
 
+float Bal_Marc()
+{
+    float DeltaV = - icm_data.gyro_z * 2.8;                        //根据角速度推算左右轮速度差
+//    float DeltaV = - Motor_Speed_L / 60 + Motor_Speed_R / 60;    //左右轮速度差，左减右
+    static float DeltaV_Last = 0;
+    float OutPut = 0;
+
+    LowPassFliter(500, &DeltaV, DeltaV_Last);
+
+    OutPut = 2.318 * DeltaV;        //线性拟合出的高度差,单位是mm，别几把算半天不对劲
+
+    return OutPut;
+}
+
 void Bal_Roll(float* LY, float* RY)
 {
     float Err = - eulerAngle.roll;
-    float Acc = icm_data.acc_x;
-    static float Acc_Last = 0, Err_Last = 0;
+    static float Err_Last = 0;
     static float OutPut = 0;                    //Output是两腿高度差递增值
 
-    if(singleflag)
+    if(singleflag >= 3)
     {
         LowPassFliter(2000, &Err, Err_Last);
         OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;
@@ -321,14 +354,12 @@ void Bal_Roll(float* LY, float* RY)
         *LY = Single_Height + OutPut;
         *RY = Single_Height - OutPut;
     }
-    else
+    else if(!singleflag)
     {
-        LowPassFliter(500, &Acc, Acc_Last);
-        Acc_Last = Acc;
-        OutPut = s_KpMarc * Acc;            //根据横向加速度决定压弯程度
+//        OutPut = Bal_Marc();
 
-        *LY = Min_Roll + OutPut;
-        *RY = Min_Roll - OutPut;
+        *LY = Y_Init + fabs(OutPut) + OutPut;
+        *RY = Y_Init + fabs(OutPut) - OutPut;
     }
 
     *LY = *LY > Max_Roll ? Max_Roll : *LY;
@@ -341,8 +372,9 @@ void Bal_Roll(float* LY, float* RY)
 void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float RY)
 {
     float L_Temp = 0,R_Temp = 0;
-    L_Temp = Target_Torque * (1 - Target_Delta);
-    R_Temp = Target_Torque * (1 + Target_Delta);
+    float SpeedL = - Motor_Speed_L, SpeedR = - Motor_Speed_R;
+    L_Temp = SpeedL > 0 ? Target_Torque * (1 - Target_Delta) : Target_Torque * (1 + Target_Delta);       //前进时外侧加速，内侧减速；后退时候内侧加速，外侧减速
+    R_Temp = SpeedR > 0 ? Target_Torque * (1 + Target_Delta) : Target_Torque * (1 - Target_Delta);
 
     if(singleflag)
     {
@@ -379,17 +411,19 @@ void MK_Balance(float Target_Vel,float Bias,float Target_Height)
     {
         if(Time % 10 == 0)                      //十分频，速度10ms周期
         {
-            MK_Jump(Target_X, 30, 140, 40);         //20ms跳跃周期
             Target_Delta = Bal_Turn(Bias);                  //转向差速
             Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
         Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
 //        Target_X = Bal_ACC(Target_Acc);                     //加速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
+
+//        MK_Jump(Target_X, 30, 140, 40);         //跳跃！
     }
     Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期
 
     Bal_Torque_Delta(Target_Torque, Target_Delta, LY, RY);  //差速输出
+
     if(!Limit_Flag && !Jump_Flag)Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
 
     Time = Time > 16000 ? 0 : Time + 1;                         //计时限幅

@@ -11,6 +11,7 @@ float roll_mahony, pitch_mahony, yaw_mahony;
 
 icm_param_t icm_data;
 euler_param_t eulerAngle;
+ButterworthFilter Butter_GyroX,Butter_GyroY,Butter_GyroZ;
 //*-*-*-**-----------------------------------------------------------------------------
 
 #define twoKpDef	(2.0f * 1.0f)	// 2 * proportional gain

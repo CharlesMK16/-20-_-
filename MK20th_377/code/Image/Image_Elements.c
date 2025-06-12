@@ -119,6 +119,7 @@ void cross_recognize(void)
 void ring_recognize()
 {
     static float Now_Yaw = 0;
+    static float Bias_Up_Ori = 0, Bias_Down_Ori = 0;
     uint8_t Straight_Line_L = 0, Straight_Line_R = 0;
     float dt = 0;
 //    float K_Left = 0, K_Right = 0;
@@ -148,10 +149,14 @@ void ring_recognize()
                     Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
                     if(Straight_Line_L == 0 && Straight_Line_R == 1)
                         left_ring += 1;                                         //左边不是直线，右边是直线
+                    Bias_Up_Ori = Bias_Up;
+                    Bias_Down_Ori = Bias_Down;                                  //进入圆环后把前瞻拉低，防止误差突变
                 }
                 break;
             case 1:
-                if(ring_left_point > 25 && ring_left_point < 50
+                Bias_Up = 45;
+                Bias_Down = 50;
+                if(ring_left_point > 35 && ring_left_point < 60
                         && !leftdown_point_flag)                                   //到达入口
                 {
                     Now_Yaw = 0;
@@ -212,7 +217,11 @@ void ring_recognize()
                         &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
                         &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
                 )         //抽样几行不丢线
+                {
+                    Bias_Up = Bias_Up_Ori;
+                    Bias_Down = Bias_Down_Ori;
                     left_ring = 0;
+                }
                 break;
             default:
                 left_ring = 0;
@@ -234,9 +243,13 @@ void ring_recognize()
                         Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
                         if(Straight_Line_R == 0 && Straight_Line_L == 1)
                             right_ring += 1;                                         //外侧是直线
+                        Bias_Up_Ori = Bias_Up;
+                        Bias_Down_Ori = Bias_Down;                                  //进入圆环后把前瞻拉低，防止误差突变
                     }
                     break;
                 case 1:
+                    Bias_Up = 45;
+                    Bias_Down = 50;
                     if(ring_right_point > 35 && ring_right_point < 60
                             && !rightdown_point_flag)                                   //到达入口
                     {
@@ -298,7 +311,11 @@ void ring_recognize()
                             &&decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL)
                             &&decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL)
                     )         //抽样几行不丢线
+                    {
+                        Bias_Up = Bias_Up_Ori;
+                        Bias_Down = Bias_Down_Ori;
                         right_ring = 0;
+                    }
                     break;
                 default:
                     right_ring = 0;
@@ -316,23 +333,24 @@ void single_bridge_recognize()
     static float Target_Origin = 0;
     static uint16_t Cnt = 0;
     uint8_t Count = 0,Count_Sin = 0;                      //不满足赛宽的点数量
-    ips200_show_uint(170, 152, singleflag, 2);
+    float Speed = - Motor_Speed_L - Motor_Speed_R;      //总速度
+//    ips200_show_uint(170, 152, singleflag, 2);
     switch(singleflag)
     {
         case 0:
-            if(!left_ring && !right_ring && !crossflag && !blockflag && !zebra_flag
+            if(!left_ring && !right_ring && !crossflag && !blockflag && !zebra_flag && Start_Flag == 2
                     && lost_leftline + lost_rightline < 40 && longest_white_col[1] > 5)
             {
                 for(uint8_t i = MT9V03X_H / 2; i > longest_white_col[1] && i > 5; i --)
                 {
-                    if((leftside[i + 5] - leftside[i + 10]) * 6 < leftside[i] - leftside[i + 5] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i])                //寻找突变点
+                    if((leftside[i + 5] - leftside[i + 10]) * 6 < leftside[i] - leftside[i + 5] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i] && decide_straight_line(MT9V03X_H - 1, 1 , NULL))                //寻找突变点
                     {
                         X = leftside[i];
                         Y = i;
                         singleflag += 1;
                         break;
                     }
-                    if((rightside[i + 10] - rightside[i + 5]) * 6 < rightside[i + 5] - rightside[i] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i])
+                    if((rightside[i + 10] - rightside[i + 5]) * 6 < rightside[i + 5] - rightside[i] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i] && decide_straight_line(MT9V03X_H - 1, 0 , NULL))
                     {
                         X = rightside[i];
                         Y = i;
@@ -346,17 +364,31 @@ void single_bridge_recognize()
             break;
         case 1:
             Target_Origin = Target;                 //记录原始值
-            Target = 80;                          //减速慢行
+            Target = -80;                          //直接刹停下来
             singleflag += 1;
             break;
         case 2:
+            if(Speed <= 2 * 800)
+            {
+                singleflag += 1;
+                Target = 80;                    //确认停下来以后再加速到单边桥速度
+            }
+            break;
+        case 3:
+            if(fabs(eulerAngle.roll) >= 10)      //已经上了第一个单边桥之后开始判断退出
+            {
+                singleflag += 1;
+                break;
+            }
+            break;
+        case 4:
             if(longest_white_col[1] < 10 //&& decide_straight_line(100, 0, NULL) && decide_straight_line(100, 1, NULL)
-                    && fabs(eulerAngle.roll) < 3 && lost_leftline < 20 && lost_rightline < 20 && !rightdown_point_flag)
+                    && lost_leftline < 20 && lost_rightline < 20)
             {
                 for(uint8_t i = MT9V03X_H - 5; i > longest_white_col[1]; i -= 5)
                 {
                     Count ++;
-                    if((rightside[i] - leftside[i]) < 0.8 * Standard_Width[i])
+                    if((rightside[i] - leftside[i]) < 0.6 * Standard_Width[i])
                         Count_Sin ++;
                 }
                 if((Count_Sin / (Count * 1.0)) < 0.1)
@@ -367,7 +399,7 @@ void single_bridge_recognize()
                 break;
             }
             break;
-        case 3:
+        case 5:
             Cnt += system_getval_ms();
             system_start();
             if(Cnt > 400)
@@ -377,7 +409,7 @@ void single_bridge_recognize()
                 Cnt = 0;
             }
             break;
-        case 4:
+        case 6:
             Target = Target_Origin;
             singleflag = 0;
             break;
@@ -401,7 +433,7 @@ void block_recognize()
     float L_W = 0;                               //黑块长宽比
     int16_t temp1 = 0,temp2 = 0,temp3 = 0;       //差比和暂存
 
-//    ips200_show_int(170,152,blockflag,1);
+//    ips200_show_int(170,152,Jump_Flag,1);
 //    ips200_show_int(200,152,lost_leftline + lost_rightline,3);
 //    ips200_show_int(270,152,longest_white_col[1],3);
 
@@ -410,7 +442,6 @@ void block_recognize()
         case 0:
             if( //!crossflag && !left_ring && !right_ring &&  && !ramp_flag &&
 //                    Start_Flag == 2       //元素互斥
-                    !singleflag &&
                 lost_leftline + lost_rightline > 2 * Jump_Dis              //丢线在一定区间
                 && lost_leftline + lost_rightline < 120
                 && longest_white_col[1] > Jump_Dis
@@ -431,13 +462,13 @@ void block_recognize()
                 Black_Length = rightside[Search_Y] - leftside[Search_Y];                                    //黑块长度
 
                 Mid_X = (Start_X + End_X) / 2;                                                              //求黑块中心X
-                for(uint8_t i = every_longest_white_col[Mid_X] - 3; i > 0; i --)                            //从中心X对应最长白列向上遍历，寻找黑白跳变
+                for(uint8_t i = every_longest_white_col[Mid_X] - 3; i > 5; i --)                            //从中心X对应最长白列向上遍历，寻找黑白跳变
                 {
                     temp1 = mt9v03x_image[i][Mid_X * 5];
                     temp2 = mt9v03x_image[i - 5][Mid_X * 5];
                     temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
 
-                    if((temp3 < -CBH_Threshold || temp2 > white_max_point))
+                    if((temp3 < -CBH_Threshold || temp2 > white_max_point || i == 5))                        //差比和满足跳变，快速搜索到白色，到达最上边
                     {
                         Black_Width = every_longest_white_col[Mid_X] - i;
                         if(Black_Width < 15 && every_longest_white_col[Mid_X] > 20)                         //误差较小，且距离不远，说明扫到了横断的第一个棱
@@ -468,9 +499,10 @@ void block_recognize()
 
                 L_W = Black_Length / ((Black_Width + 1) * 1.0);
 
-                if(fabs(K) < 0.4 && L_W > 3.5 && L_W < 8)                                                 //计算长宽比和最长白列斜率
+                if(fabs(K) < 0.4 && ((L_W > 3 && L_W < 6) || (L_W > 9 && L_W < 11)))                                                 //计算长宽比和最长白列斜率
                     blockflag += 1;          //满足起跳距离的最长白列超过总数量的0.8 &&  Count_Satis > 0.8 * Count_All && Path_Width > 70
             }
+//            ips200_show_float(132, 136, L_W, 3,3);
         break;
         case 1:
             Bias /= 8;

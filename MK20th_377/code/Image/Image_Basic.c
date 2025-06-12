@@ -491,6 +491,25 @@ void offset_process(void)
     Offset_Last = Offset;                                               //Îó²îÒ»½×»¥²¹ÂË²¨
 }
 
+void Special_Bias()
+{
+//    static int16_t Last_Bias = 0;
+
+    if(left_ring == 2 || right_ring == 2
+            || left_ring == 4 || right_ring == 4)
+    {
+        Bias = left_ring ? -abs(Bias) : abs(Bias);
+//        Bias = 0.2 * Bias + 0.8 * Last_Bias;
+//        Last_Bias = Bias;
+    }
+    else if(left_ring == 5 || right_ring == 5)
+    {
+//        Bias = 0.2 * Bias + 0.8 * Last_Bias;
+//        Last_Bias = Bias;
+    }
+}
+
+
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 {
     static int32_t Temp_Last = 0;
@@ -525,9 +544,7 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
 
-    if(left_ring == 2 || left_ring == 4)Bias = -abs(Bias);
-    else if(right_ring == 2 || right_ring == 4)Bias = abs(Bias);
-
+    Special_Bias();
 }
 
 //¹Õµã

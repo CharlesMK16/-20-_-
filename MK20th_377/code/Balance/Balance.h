@@ -25,7 +25,7 @@
 
 #define Max_VMC     30                  //vmc加速度环输出x限制
 #define Max_ACC     400                //加速度环输出最大加速度
-#define Max_Roll    90
+#define Max_Roll    120
 #define Min_Roll    40                  //翻滚姿态控制限制
 
 #define SERVO_FREQ 300
@@ -34,13 +34,12 @@
 #define SERVO_MID  90
 #define A_Bias      0                   //舵机偏差（安装误差导致的）
 #define B_Bias      0
-#define C_Bias      2
+#define C_Bias      -5
 #define D_Bias      0
 #define SERVO_DUTY(x)         ((float)PWM_DUTY_MAX/(1000.0/(float)SERVO_FREQ)*(0.5+(float)(x)/90.0))
 
 extern uint8_t Jump_Flag;
 extern float K_Up,K_Down,Area_Up,Area_Down;
-extern float Delta_V;
 extern float s_Kp0,s_Kd0,s_Kp1,s_Kd1,s_Kp2,s_Kd2,s_Kp3,s_Ki3,s_Kd3,s_Kp4,s_Kpp4,s_Kd4,s_KdG,s_KpS,s_KdS,s_KpMarc,s_KpJ,TorqueL,TorqueR;
 extern float s_KpD,Single_Height;
 extern float Now_X,Now_Y;

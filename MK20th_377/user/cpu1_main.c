@@ -37,6 +37,7 @@
 #pragma section all "cpu1_dsram"
 // 将本语句与#pragma section all restore语句之间的全局变量都放在CPU1的RAM中
 uint16_t tim = 0;
+uint8_t Send_Flag = 0;
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
@@ -82,10 +83,11 @@ void core1_main(void)
                 ips200_draw_point(leftside[i]+Show_X, i+Show_Y, RGB565_GREEN);//显示起点 显示左边线
                 ips200_draw_point(rightside[i]+Show_X, i+Show_Y, RGB565_BLUE);//显示起点 显示右边线
             }
-            vofa_Send_4(0, eulerAngle.pitch, eulerAngle.yaw, eulerAngle.roll, 0);
+//            vofa_Send_4(0, icm_data.gyro_x * 1000, icm_data.gyro_y * 1000, icm_data.gyro_z * 1000, 0);
+//            vofa_Send_4(0, eulerAngle.yaw, eulerAngle.pitch, eulerAngle.roll, 0);
         }
         MKMenu();
-//         //此处编写需要循环执行的代码
+         //此处编写需要循环执行的代码
     }
 }
 #pragma section all restore

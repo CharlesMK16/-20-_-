@@ -14,16 +14,17 @@ typedef struct
     float R;//观测噪声协方差
 }KFP;
 
-typedef struct {
-    float a1, a2;    // 反馈系数
-    float b0, b1, b2; // 前向系数
-    float x1, x2;     // 上一次的输入
-    float y1, y2;     // 上一次的输出
-} IIR2_Filter_t;
+// 二阶巴特沃斯低通滤波器结构体
+typedef struct
+{
+    float b0, b1, b2;  // 分子系数
+    float a1, a2;      // 分母系数
+    float x1, x2;      // 前两个输入值
+    float y1, y2;      // 前两个输出值
+} ButterworthFilter;
 
-// 二阶巴特沃斯滤波器初始化，参数系数需要设计得到后填入
-void IIR2_Init(IIR2_Filter_t* filter);
-float IIR2_Filter_Calc(IIR2_Filter_t* filter, float input);
+void butterworth_init(ButterworthFilter *filter, float cutoff_freq, float sample_freq);
+float butterworth_filter(ButterworthFilter *filter, float input);
 void HighPassFliter(uint8 Alpha, float* Data, float Last_Raw);
 void LowPassFliter(uint16_t Alpha,float* Data,float Last_Data);
 float DualLowPassFliter(uint8_t Alpha, float Data);
