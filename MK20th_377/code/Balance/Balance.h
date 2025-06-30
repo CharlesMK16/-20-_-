@@ -8,7 +8,7 @@
 
 #define X_Init      L0/2
 #define Y_Init      40
-#define Balance_Angle   90
+#define Balance_Angle   91.6
 
 #define Max_Jump_Times  5
 #define Round_Times     1
@@ -26,7 +26,7 @@
 #define Max_VMC     30                  //vmc加速度环输出x限制
 #define Max_ACC     400                //加速度环输出最大加速度
 #define Max_Roll    120
-#define Min_Roll    40                  //翻滚姿态控制限制
+#define Min_Roll    30                  //翻滚姿态控制限制
 
 #define SERVO_FREQ 300
 #define MAX_ANGLE  170

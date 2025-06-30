@@ -356,10 +356,10 @@ void Bal_Roll(float* LY, float* RY)
     }
     else if(!singleflag)
     {
-//        OutPut = Bal_Marc();
+        OutPut = Bal_Marc();
 
-        *LY = Y_Init + fabs(OutPut) + OutPut;
-        *RY = Y_Init + fabs(OutPut) - OutPut;
+        *LY = Y_Init - fabs(OutPut) + OutPut;
+        *RY = Y_Init - fabs(OutPut) - OutPut;
     }
 
     *LY = *LY > Max_Roll ? Max_Roll : *LY;
