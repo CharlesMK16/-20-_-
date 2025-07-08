@@ -73,8 +73,8 @@ Menu Menu2_5[6] =  // 第2级 摄像头菜单
     {6, "Bias_Up", TYPE_PARAM, NULL, Menu1_1, &Bias_Up},
     {6, "Bias_Down", TYPE_PARAM, NULL, Menu1_1, &Bias_Down},
     {6, "Exposure", TYPE_PARAM, NULL, Menu1_1, &Exp_Time},
-    {6, "Inf_Up", TYPE_PARAM, NULL, Menu1_1, &Inf_Up},
-    {6, "Inf_Down", TYPE_PARAM, NULL, Menu1_1, &Inf_Down},
+    {6, "Special_Up", TYPE_PARAM, NULL, Menu1_1, &Special_Up},
+    {6, "Special_Down", TYPE_PARAM, NULL, Menu1_1, &Special_Down},
 };
 Menu Menu2_6[6] =  // 第2级 特殊元素菜单
 {

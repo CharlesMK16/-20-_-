@@ -30,15 +30,15 @@ extern uint8_t white_max_point;
 extern uint8_t white_min_point;
 extern uint8_t Standard_Width[MT9V03X_H];                                    //标准赛道宽度
 extern uint8_t reference_col_line[SEARCH_IMAGE_H];                            //参考列绘制
-extern uint8_t leftside[SEARCH_IMAGE_H];                                      //左右边界数组
-extern uint8_t rightside[SEARCH_IMAGE_H];
-extern uint8_t centerline[SEARCH_IMAGE_H];
+extern uint16_t leftside[SEARCH_IMAGE_H];                                      //左右边界数组
+extern uint16_t rightside[SEARCH_IMAGE_H];
+extern uint16_t centerline[SEARCH_IMAGE_H];
 extern uint8_t lost_leftline;//左边界丢失数
 extern uint8_t lost_rightline;//右边界丢失数
 extern uint32_t if_count;
 extern int16_t Offset;
 extern int16_t Bias;
-extern float Bias_Up,Bias_Down,Exposure,Inf_Up,Inf_Down;
+extern float Bias_Up,Bias_Down,Exposure,Special_Up,Special_Down;
 extern float offset_point_coefficient;
 extern float Exp_Time;
 extern float Basic_gap;
@@ -63,6 +63,7 @@ void find_longest_white_col(void);                          //找最长白列
 void find_first_point(void);                                //找第一行起始点
 void search_boundary(void);                                 //搜线函数
 void CenterLine_Calculate(void);                            //中线计算函数
+void Circle_Bias(uint8_t Dir);                              //圆环前瞻计算
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up);     //误差计算
 void find_inflection_point(void);                           //找拐点函数
 void lost_line(void);                                       //计算丢线数

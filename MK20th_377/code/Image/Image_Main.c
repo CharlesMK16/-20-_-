@@ -26,8 +26,8 @@ void imageGrey_process(void)
     lost_line();                          //丢线计算
     Cal_width();                          //计算宽度
 
-    zebra_line_recognize(60, 55);          //斑马线判断
-    block_recognize();                    //横断判断
+//    zebra_line_recognize(60, 55);          //斑马线判断
+//    block_recognize();                    //横断判断
     ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
 //    single_bridge_recognize();            //单边桥判断
@@ -38,13 +38,3 @@ void imageGrey_process(void)
     Change_Exposure(Exp_Time);            //更改曝光
 }
 
-void image_init()
-{
-//    float K = 0;
-//    K = (Max_Width - Min_Width) / ((MT9V03X_H - 5) * 1.0);            //算出边线变化斜率
-//
-//    for(uint8_t i = 0; i < MT9V03X_H - 1; i ++)
-//    {
-//        Standard_Width[i] = K * (i - 5) + Min_Width;                  //更新到标准赛道宽度
-//    }
-}

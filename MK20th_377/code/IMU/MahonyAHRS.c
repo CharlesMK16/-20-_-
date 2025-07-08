@@ -129,13 +129,6 @@ void QuaternionsToEulerAngle()
     yaw_mahony = Ifx_LutAtan2F32_float32(q1*q2 + q0*q3, 0.5f - q2*q2 - q3*q3);
     eulerAngle.yaw = 57.29578f * yaw_mahony;
 
-    /*×ËÌ¬ÏÞÖÆ*/
-    if (eulerAngle.roll > 90 || eulerAngle.roll < -90)
-    {
-        if (eulerAngle.pitch > 0) eulerAngle.pitch = 180 - eulerAngle.pitch;
-        if (eulerAngle.pitch < 0) eulerAngle.pitch = -(180 + eulerAngle.pitch);
-    }
-
 }
 
 // ¼ÆËãºá¹ö½Ç¡¢¸©Ñö½ÇºÍÆ«º½½Ç

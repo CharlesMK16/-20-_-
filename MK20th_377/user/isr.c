@@ -70,8 +70,8 @@ IFX_INTERRUPT(cc60_pit_ch1_isr, CCU6_0_CH1_INT_VECTAB_NUM, CCU6_0_CH1_ISR_PRIORI
     interrupt_global_enable(0);                     // ¿ªÆôÖÐ¶ÏÇ¶Ì×
     pit_clear_flag(CCU60_CH1);
 
-//       if(!Limit_Flag)Double_Motor_Torque(-Bat_Voltage/12,-Bat_Voltage/12);
-    if(!Limit_Flag)Double_Motor_Torque(-TorqueL,-TorqueR);
+//       if(!Limit_Flag)Double_Motor_Torque(Bat_Voltage/12,-Bat_Voltage/12);
+    if(!Limit_Flag)Double_Motor_Torque(TorqueL,-TorqueR);
     else Double_Motor_Torque(0,0);
 //       OpenLoop(20,1);
 //       OpenLoop(20,0);

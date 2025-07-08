@@ -23,7 +23,7 @@ void SingleSide_Adding(uint8_t Start_Row, uint8_t End_Row, uint8_t Ref_Dir)     
         case 0:
             for(uint8_t i = Start_Row; i > End_Row; i --)
             {
-                rightside[i] = leftside[i] + Standard_Width[i] < MT9V03X_W - 1 ? leftside[i] + Standard_Width[i] : MT9V03X_W - 1;
+                rightside[i] = (leftside[i] + Standard_Width[i]) < MT9V03X_W ? (leftside[i] + Standard_Width[i]) : MT9V03X_W - 1;
             }
             break;
         case 1:
@@ -72,6 +72,7 @@ void Cross_Adding(uint8_t Cross_Type)
                 a = left_turn_down[1] - fabs(K_leftside) * (i - left_turn_down[0]);
                 leftside[i] = a;
             }
+            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
             break;
         case right_bias_cross:
             if(rightside[right_turn_down[0] + 10] != MT9V03X_W - 1)           //拐点下面十个点且不丢线
@@ -85,6 +86,7 @@ void Cross_Adding(uint8_t Cross_Type)
                 b = right_turn_down[1] + fabs(K_rightside) * (i - right_turn_down[0]);
                 rightside[i] = b;
             }
+            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
             break;
         default:
             break;
@@ -107,8 +109,8 @@ void Circle_Adding(uint8_t Circle_Type)
 
                     if(leftdown_point_flag)             //左下有拐点就是拐点和下方斜率补线
                     {
-                        if(leftside[left_turn_down[0] + 10] != 0)           //拐点下面十个点且不丢线
-                            K_leftside = (float) - (leftside[left_turn_down[0] + 10] - left_turn_down[1]) / 10;
+                        if(leftside[left_turn_down[0] + 8] != 0)           //拐点下面十个点且不丢线
+                            K_leftside = (float) - (leftside[left_turn_down[0] + 8] - left_turn_down[1]) / 8;
                         else                                                //拐点下十个点有丢线，说明非常靠边，直接算角落到拐点的斜率
                             K_leftside = (float) - (leftside[MT9V03X_H - 1] - left_turn_down[1]) / (MT9V03X_H - 1 - left_turn_down[0]);
 
@@ -120,7 +122,7 @@ void Circle_Adding(uint8_t Circle_Type)
                     else                                //左下无拐点就是左下边界和圆环外切点补线
                     {
                         K_leftside = (float) - (leftside[MT9V03X_H - 1] - leftside[Stop_Point]) / (MT9V03X_H - 1 - Stop_Point);
-                        
+
                         for(uint8_t i = MT9V03X_H - 5; i > Stop_Point ; i --)
                         {
                             leftside[i] = leftside[MT9V03X_H - 1] - K_leftside * (i - MT9V03X_H + 1);//补线
@@ -128,8 +130,7 @@ void Circle_Adding(uint8_t Circle_Type)
                     }
                     break;
                 case 2:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
-                    break;
+//                case 3:
                 case 4:
                     SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
                     break;
@@ -149,8 +150,8 @@ void Circle_Adding(uint8_t Circle_Type)
 
                     if(rightdown_point_flag)             //右下有拐点就是拐点和下方斜率补线
                     {
-                        if(rightside[right_turn_down[0] + 10] != MT9V03X_W - 1)           //拐点下面十个点且不丢线
-                            K_rightside = (float) - (rightside[right_turn_down[0] + 10] - right_turn_down[1]) / 10;
+                        if(rightside[right_turn_down[0] + 8] != MT9V03X_W - 1)           //拐点下面十个点且不丢线
+                            K_rightside = (float) - (rightside[right_turn_down[0] + 8] - right_turn_down[1]) / 8;
                         else                                                //拐点下十个点有丢线，说明非常靠边，直接算角落到拐点的斜率
                             K_rightside = (float) - (rightside[MT9V03X_H - 1] - right_turn_down[1]) / (MT9V03X_H - 1 - right_turn_down[0]);
 
@@ -162,7 +163,7 @@ void Circle_Adding(uint8_t Circle_Type)
                     else                                //右下无拐点就是右下边界和圆环外切点补线
                     {
                         K_rightside = (float) - (rightside[MT9V03X_H - 1] - rightside[Stop_Point]) / (MT9V03X_H - 1 - Stop_Point);
-                        
+
                         for(uint8_t i = MT9V03X_H - 5; i > Stop_Point ; i --)
                         {
                             rightside[i] = rightside[MT9V03X_H - 1] - K_rightside * (i - MT9V03X_H + 1);//补线
@@ -170,8 +171,7 @@ void Circle_Adding(uint8_t Circle_Type)
                     }
                     break;
                 case 2:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
-                    break;
+//                case 3:
                 case 4:
                     SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
                     break;

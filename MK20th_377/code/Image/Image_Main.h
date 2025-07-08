@@ -24,6 +24,5 @@ extern uint8_t zebra_flag;
 extern float Jump_Dis;
 
 void imageGrey_process(void);
-void image_init(void);
 
 #endif

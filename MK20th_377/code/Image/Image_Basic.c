@@ -3,7 +3,7 @@
 boolean Image_Flag = 0;
 
 int16_t Bias = 0;
-float Bias_Up=0,Bias_Down=0,Exposure=0,Inf_Up=0,Inf_Down=0;
+float Bias_Up=0,Bias_Down=0,Exposure=0,Special_Up = 0,Special_Down = 0;
 float Exp_Time = 50 ;
 float Basic_gap;
 
@@ -18,9 +18,9 @@ uint8_t white_min_point = 0;                                                 //∞
 
 uint8_t L_first_point;                                                       //◊ÛÀ—œﬂ∆ ºµ„
 uint8_t R_first_point;                                                       //”“À—œﬂ∆ ºµ„
-uint8_t leftside[SEARCH_IMAGE_H];                                            //◊Û”“±ﬂΩÁ ˝◊È
-uint8_t rightside[SEARCH_IMAGE_H];
-uint8_t centerline[SEARCH_IMAGE_H];                                          //÷–œﬂ ˝◊È
+uint16_t leftside[SEARCH_IMAGE_H];                                            //◊Û”“±ﬂΩÁ ˝◊È
+uint16_t rightside[SEARCH_IMAGE_H];
+uint16_t centerline[SEARCH_IMAGE_H];                                          //÷–œﬂ ˝◊È
 uint8_t lost_leftline;//◊Û±ﬂΩÁ∂™ ß ˝
 uint8_t lost_rightline;//”“±ﬂΩÁ∂™ ß ˝
 
@@ -77,19 +77,27 @@ void find_ring_points(uint8_t Dir)
 
     if(!Dir)
     {
-        for(uint8_t i = leftdown_point_flag ? left_turn_down[0] - 5 : MT9V03X_H - 5
-            ; i > longest_white_col[1] && i > 5; i -= 5)
+        for(uint8_t i = leftdown_point_flag ? left_turn_down[0] - 10 : MT9V03X_H - 10
+            ; i > longest_white_col[1] && i > 20; i -= 1)
         {
-            if(abs(leftside[i] - leftside[i - 1]) < 5 && abs(leftside[i] - leftside[i + 1]) < 5)
+            if(abs(leftside[i] - leftside[i - 1]) < 5 && abs(leftside[i] - leftside[i + 1]) < 5
+                    && leftside[i - 1] != 0 && leftside[i + 1] != 0
+                    && leftside[i - 2] != 0 && leftside[i + 2] != 0
+                    && leftside[i - 3] != 0 && leftside[i + 3] != 0
+                    && leftside[i - 4] != 0 && leftside[i + 4] != 0)
                 ring_left_point = (leftside[i] >= leftside[ring_left_point] || ring_left_point == 0) ? i : ring_left_point;
         }
     }
     else
     {
-        for(uint8_t i = rightdown_point_flag ? right_turn_down[0] - 5 : MT9V03X_H - 5
-            ; i > longest_white_col[1] && i > 5; i -= 5)
+        for(uint8_t i = rightdown_point_flag ? right_turn_down[0] - 10 : MT9V03X_H - 10
+            ; i > longest_white_col[1] && i > 20; i -= 1)
         {
-            if(abs(rightside[i] - rightside[i - 1]) < 5 && abs(rightside[i] - rightside[i + 1]) < 5)
+            if(abs(rightside[i] - rightside[i - 1]) < 5 && abs(rightside[i] - rightside[i + 1]) < 5
+                    && rightside[i - 1] != MT9V03X_W - 1 && rightside[i + 1] != MT9V03X_W - 1
+                    && rightside[i - 2] != MT9V03X_W - 1 && rightside[i + 2] != MT9V03X_W - 1
+                    && rightside[i - 3] != MT9V03X_W - 1 && rightside[i + 3] != MT9V03X_W - 1
+                    && rightside[i - 4] != MT9V03X_W - 1 && rightside[i + 4] != MT9V03X_W - 1)
                 ring_right_point = (rightside[i] <= rightside[ring_right_point] || ring_right_point == 0) ? i : ring_right_point;
         }
     }
@@ -100,17 +108,17 @@ void find_ring_points(uint8_t Dir)
 
 void Cal_width(void)
 {
-       float max_width = -1.84 * eulerAngle.pitch + 159.64;
-       float min_width = -2.8 * eulerAngle.pitch + 57;
+       float max_width = -2.43 * eulerAngle.pitch + 147.1;
+       float min_width = -3.18 * eulerAngle.pitch + 60;
 
-       Basic_gap = (max_width - min_width) / 80.0;
+       Basic_gap = (max_width - min_width) / 60.0;
        for(uint8_t i = 0; i < MT9V03X_H; i++)
        {
            Standard_Width[i] = min_width + Basic_gap * (i - 20);
            Standard_Width[i] = Standard_Width[i] > 187 ? 187 : Standard_Width[i];
        }
-//      ips200_show_int(200,120,Standard_Width[MT9V03X_H - 10],3);
-//      ips200_show_int(240,120,Standard_Width[10],3);
+//      ips200_show_int(200,120,rightside[MT9V03X_H - 40] - leftside[MT9V03X_H - 40],3);
+//      ips200_show_int(240,120,rightside[20] - leftside[20],3);
 }
 
 
@@ -428,6 +436,7 @@ void Width_Identify()
 void CenterLine_Calculate()
 {
     Boundary_Limit();
+
     for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1]; i --)
     {
         centerline[i] = (leftside[i] + rightside[i]) / 2;
@@ -493,22 +502,40 @@ void offset_process(void)
 
 void Special_Bias()
 {
-//    static int16_t Last_Bias = 0;
-
-    if(left_ring == 2 || right_ring == 2
-            || left_ring == 4 || right_ring == 4)
+    if(left_ring == 2 || left_ring == 3 || left_ring == 4)
     {
-        Bias = left_ring ? -abs(Bias) : abs(Bias);
-//        Bias = 0.2 * Bias + 0.8 * Last_Bias;
-//        Last_Bias = Bias;
+//        Circle_Bias(0);                     //º∆À„◊Û‘≤ª∑«∞’∞
+//        Bias_Up = Special_Up;
+//        Bias_Down = Special_Down;
+        Bias = - abs(Bias);
     }
-    else if(left_ring == 5 || right_ring == 5)
+    else if(right_ring == 2|| right_ring == 3 || right_ring == 4)
     {
-//        Bias = 0.2 * Bias + 0.8 * Last_Bias;
-//        Last_Bias = Bias;
-    }
+//        Circle_Bias(1);                     //º∆À„”“‘≤ª∑«∞’∞
+//        Bias_Up = Special_Up;
+//        Bias_Down = Special_Down;
+        Bias = abs(Bias);
+    }                                                   //Œ˚Œ˚£¨œÎ≤ªµΩŒ“µƒÃÿ ‚‘≤ª∑∞…
 }
 
+void Circle_Bias(uint8_t Dir)
+{
+    uint8_t Special_Dis = Special_Down - Special_Up;
+    uint8_t i = 0;
+
+    for(i = Special_Up; i < MT9V03X_H - 1; i ++)
+    {
+        if((centerline[i] - MT9V03X_W / 2) < -15
+            && (centerline[i + Special_Dis] - MT9V03X_W / 2) < -15
+            && !Dir)break;
+        else if((centerline[i] - MT9V03X_W / 2) > 15
+                && (centerline[i + Special_Dis] - MT9V03X_W / 2) > 15
+                && Dir)break;
+    }
+
+    Special_Up = i;
+    Special_Down = i + Special_Dis;
+}
 
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 {
@@ -525,8 +552,8 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
                 && abs(centerline[i - 1] - centerline[i + 4]) > 10)
         {
 //            ips200_draw_line(132, i, 319, i, RGB565_PINK);
-            Bias_Up = Bias_Up > i ? Bias_Up : i;
-            Bias_Down = Bias_Up + Bias_Dis;                 //÷–œﬂÃ¯±‰£¨∏¸∏ƒ«∞’∞æ‡¿Î
+//            Bias_Up = Bias_Up > i + 5 ? Bias_Up : i + 5;
+//            Bias_Down = Bias_Up + Bias_Dis;                 //÷–œﬂÃ¯±‰£¨∏¸∏ƒ«∞’∞æ‡¿Î
             break;
         }
     }
@@ -544,7 +571,7 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
 
-    Special_Bias();
+    Special_Bias();                         //‘≤ª∑Ãÿ ‚¥¶¿Ì
 }
 
 //π’µ„
@@ -556,18 +583,20 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 void find_rightdown_point(int start_point, int end_point)
 {
     int j;
+
+    end_point = end_point < longest_white_col[1] + 5 ? longest_white_col[1] + 5 : end_point;
     for (j = start_point; j > end_point; j--)
     {
         //’“”“±ﬂÕª±‰(œ¬π’µ„)
         if (
 //                rightside[j + 2] - rightside[j + 1] <= 1.5 * (rightside[j + 1] - rightside[j])
 //                && rightside[j - 2] - rightside[j] >= 2 * ((rightside[j + 2] - rightside[j]))
-                 rightside[j + 2] - rightside[j + 1] < 6
-                && rightside[j + 1] - rightside[j] < 6
-                && rightside[j - 2] - rightside[j] > 8)//¥À»˝µ„’“µΩ£¨[j-1]”¶∏√Œ™Œ¥…®µΩœﬂ
+                rightside[j + 4] - rightside[j + 2] < 6 && rightside[j + 4] - rightside[j + 2] >= 0
+                && rightside[j + 2] - rightside[j] < 6 && rightside[j + 2] - rightside[j] >= 0
+                && rightside[j - 2] - rightside[j] > 6)//¥À»˝µ„’“µΩ£¨[j-1]”¶∏√Œ™Œ¥…®µΩœﬂ
         {
             right_turn_down[0] = (uint8_t)j ;//”√“ªŒ¨ ˝◊È¡Ω∏ˆ÷µ¿¥º«¬ºπ’µ„◊¯±Í£¨Œ™y=j£¨x=rightline[j]
-            right_turn_down[1] = rightside[j];
+            right_turn_down[1] = (uint8_t)rightside[j];
 //            ips200_draw_line(132, right_turn_down[0], 239, right_turn_down[0], RGB565_PINK);
 //            ips200_draw_line(132 + right_turn_down[1], 0, 132 + right_turn_down[1], MT9V03X_H, RGB565_PINK);
             rightdown_point_flag = 1;
@@ -584,28 +613,29 @@ void find_leftdown_point(int start_point, int end_point)
 {
     int j;
     //’“ Æ◊÷◊Ûœ¬π’µ„
-        for (j = start_point; j >end_point; j--)
-        {
-            //’“◊Û±ﬂÕª±‰(œ¬π’µ„)
-            if (
+    end_point = end_point < longest_white_col[1] + 5 ? longest_white_col[1] + 5 : end_point;
+    for (j = start_point; j > end_point; j--)
+    {
+        //’“◊Û±ﬂÕª±‰(œ¬π’µ„)
+        if (
 //                    leftside[j + 1] - leftside[j + 2] <=  1.5 * (leftside[j] - leftside[j + 1])
 //                    && leftside[j] - leftside[j - 2] >= 2 * (leftside[j] - leftside[j + 2])
-                     leftside[j + 1] - leftside[j + 2] < 6
-                    && leftside[j] - leftside[j + 1] < 6
-                    && leftside[j] - leftside[j - 2] > 8)
-            {
-                left_turn_down[0] = (uint8_t)j;//Õ¨…œ
-                left_turn_down[1] = leftside[j];
-//                ips200_draw_line(132, left_turn_down[0], 239, left_turn_down[0], RGB565_YELLOW);
-//                ips200_draw_line(132 + left_turn_down[1], 0, 132 + left_turn_down[1], MT9V03X_H, RGB565_YELLOW);
-                leftdown_point_flag = 1;
-                break;
-            }
-            else
-            {
-                leftdown_point_flag = 0;
-            }
+                leftside[j + 2] - leftside[j + 4] < 6 && leftside[j + 2] - leftside[j + 4] >= 0
+                && leftside[j] - leftside[j + 2] < 6 && leftside[j] - leftside[j + 2] >= 0
+                && leftside[j] - leftside[j - 2] > 6)
+        {
+            left_turn_down[0] = (uint8_t)j;//Õ¨…œ
+            left_turn_down[1] = (uint8_t)leftside[j];
+//            ips200_draw_line(132, left_turn_down[0], 239, left_turn_down[0], RGB565_YELLOW);
+//            ips200_draw_line(132 + left_turn_down[1], 0, 132 + left_turn_down[1], MT9V03X_H, RGB565_YELLOW);
+            leftdown_point_flag = 1;
+            break;
         }
+        else
+        {
+            leftdown_point_flag = 0;
+        }
+    }
 }
 //’“◊Û…œπ’µ„∫Ø ˝
 void find_leftup_point(int start_point, int end_point)
@@ -619,7 +649,7 @@ void find_leftup_point(int start_point, int end_point)
                     && leftside[j-2] - leftside[j-1] >= 0)
             {
                 left_turn_up[0] = (uint8_t)j;
-                left_turn_up[1] = leftside[j];
+                left_turn_up[1] = (uint8_t)leftside[j];
 //                ips200_draw_line(132, left_turn_up[0], 239, left_turn_up[0], RGB565_YELLOW);
 //                ips200_draw_line(132 + left_turn_up[1], 0, 132 + left_turn_up[1], MT9V03X_H, RGB565_YELLOW);
                 leftup_point_flag = 1;
@@ -643,7 +673,7 @@ void find_rightup_point(int start_point, int end_point)
                     && rightside[j -1] - rightside[j-2] >= 0)
             {
                 right_turn_up[0] = (uint8_t)j;
-                right_turn_up[1] = rightside[j];
+                right_turn_up[1] = (uint8_t)rightside[j];
 //                ips200_draw_line(132, right_turn_up[0], 239, right_turn_up[0], RGB565_PINK);
 //                ips200_draw_line(132 + right_turn_up[1], 0, 132 + right_turn_up[1], MT9V03X_H, RGB565_PINK);
                 rightup_point_flag = 1;

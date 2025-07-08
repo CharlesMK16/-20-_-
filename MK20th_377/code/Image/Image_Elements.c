@@ -84,7 +84,7 @@ void cross_recognize(void)
     if(!left_ring && !right_ring && !singleflag
             && rightdown_point_flag == 1
             && leftdown_point_flag == 1
-            && longest_white_col[1] < 40
+            && longest_white_col[1] < 20
             && lost_leftline >= 20
             && lost_rightline >= 20)
     {
@@ -92,14 +92,14 @@ void cross_recognize(void)
     }
     else if(!left_ring && !right_ring && !singleflag
             && leftdown_point_flag == 1
-            && lost_rightline >= 60
+            && lost_rightline >= 80
             && longest_white_col[1] < 30)
     {
         crossflag = 2;//左斜十
     }
     else if(!left_ring && !right_ring && !singleflag
             && rightdown_point_flag==1
-            && lost_leftline >= 60
+            && lost_leftline >= 80
             && longest_white_col[1] < 30)
     {
         crossflag = 3;//右斜十
@@ -108,7 +108,11 @@ void cross_recognize(void)
     {
         crossflag = 0;
     }
-//    ips200_show_int(200,120,crossflag,3);
+//    ips200_show_int(170,152,crossflag,1);
+//    ips200_show_uint(180,120,lost_leftline,3);
+//    ips200_show_uint(180,136,lost_rightline,3);
+//    ips200_show_uint(230,120,leftdown_point_flag, 1);
+//    ips200_show_uint(230,136,rightdown_point_flag, 1);
 
 }
 //-------------------------------------------------------------------------------------------------------------------
@@ -127,12 +131,12 @@ void ring_recognize()
 //    ips200_show_uint(170,120,left_ring,1);
 //    ips200_show_uint(170,136,right_ring,1);
 //
-//    ips200_show_uint(180,120,lost_leftline,3);
-//    ips200_show_uint(180,136,lost_rightline,3);
+//    ips200_show_uint(180,120,ring_left_point,3);
+//    ips200_show_uint(180,136,ring_right_point,3);
 //    ips200_show_uint(210,120,decide_straight_line(MT9V03X_H - lost_leftline, 0, &K_Left),1);
 //    ips200_show_uint(210,136,decide_straight_line(MT9V03X_H - lost_rightline, 1, &K_Right),1);
-//    ips200_show_float(230, 120, K_Left, 3, 2);
-//    ips200_show_float(230, 136, K_Right, 3, 2);
+//    ips200_show_uint(230,120,leftdown_point_flag, 1);
+//    ips200_show_uint(230,136,rightdown_point_flag, 1);
 //    ips200_show_float(280,120,Now_Yaw,2,1);
 
     switch(left_ring)
@@ -140,27 +144,32 @@ void ring_recognize()
             case 0 :
                 if(!crossflag && !right_ring && !blockflag && !singleflag
                     && leftdown_point_flag &&!rightdown_point_flag
-                    && leftside[left_turn_down[0] - 5] == 0
-                    && leftside[left_turn_down[0] - 10] == 0                     //拐点上面几个点肯定丢线
                     && lost_leftline > 30 && lost_leftline < 100                //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
                     && longest_white_col[1] <= 8)
                 {
                     Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
                     Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
-                    if(Straight_Line_L == 0 && Straight_Line_R == 1)
+
+                    if(Straight_Line_L == 0 && Straight_Line_R == 1
+                        && leftside[left_turn_down[0] - 2] == 0
+                        && leftside[left_turn_down[0] - 5] == 0)                //拐点上面几个点肯定丢线
                         left_ring += 1;                                         //左边不是直线，右边是直线
+
                     Bias_Up_Ori = Bias_Up;
                     Bias_Down_Ori = Bias_Down;                                  //进入圆环后把前瞻拉低，防止误差突变
                 }
                 break;
             case 1:
-                Bias_Up = 45;
-                Bias_Down = 50;
-                if(ring_left_point > 35 && ring_left_point < 60
+                Bias_Up = Bias_Up_Ori > ring_left_point ? Bias_Up_Ori : ring_left_point;
+                Bias_Down = Bias_Up + Bias_Down_Ori - Bias_Up_Ori;
+
+                if(ring_left_point > 45 && ring_left_point < 70
                         && !leftdown_point_flag)                                   //到达入口
                 {
                     Now_Yaw = 0;
                     system_start();                 //为下个状态开始计时
+                    Bias_Up = Special_Up;
+                    Bias_Down = Special_Down;
                     left_ring += 1;
                 }
                 break;
@@ -168,7 +177,8 @@ void ring_recognize()
                 dt = system_getval_ms();            //再次进入的时间
                 Now_Yaw += icm_data.gyro_z * dt * 0.057;         //偏航角积分获得,转化为角度和s的系数
                 system_start();
-                if(Now_Yaw >= 60 && Bias < 0)  //积分到一定值 并且满足左转误差
+
+                if(Now_Yaw >= 60)  //积分到一定值
                 {
                     system_getval();                //停止计数
                     Now_Yaw = 0;                    //积分清零
@@ -186,7 +196,8 @@ void ring_recognize()
                 dt = system_getval_ms();            //再次进入的时间
                 Now_Yaw += icm_data.gyro_z * dt * 0.057;    //偏航角积分获得
                 system_start();
-                if(Now_Yaw > 100 && rightdown_point_flag == 1)
+
+                if(Now_Yaw > 90 && rightdown_point_flag == 1)
                 {
                     system_getval();                //停止计时
                     Now_Yaw = 0;                    //积分清零
@@ -233,28 +244,33 @@ void ring_recognize()
                 case 0 :
                     if(!crossflag && !left_ring && !blockflag && !singleflag
                         && rightdown_point_flag &&!leftdown_point_flag
-                        && rightside[right_turn_down[0] - 5] == MT9V03X_W - 1
-                        && rightside[right_turn_down[0] - 10] == MT9V03X_W  - 1      //拐点上面几个点肯定丢线
                         && lost_rightline > 30 && lost_rightline < 100               //圆环侧丢线较多，不统计另一侧是因为弯接圆环可能靠近出口导致另一侧丢线数量更多
                         && longest_white_col[1] <= 8)
 
                     {
                         Straight_Line_L = decide_straight_line(MT9V03X_H - lost_leftline, 0, NULL);
                         Straight_Line_R = decide_straight_line(MT9V03X_H - lost_rightline, 1, NULL);
-                        if(Straight_Line_R == 0 && Straight_Line_L == 1)
+
+                        if(Straight_Line_R == 0 && Straight_Line_L == 1
+                            && rightside[right_turn_down[0] - 2] == MT9V03X_W - 1
+                            && rightside[right_turn_down[0] - 5] == MT9V03X_W  - 1)     //拐点上面几个点肯定丢线
                             right_ring += 1;                                         //外侧是直线
+
                         Bias_Up_Ori = Bias_Up;
                         Bias_Down_Ori = Bias_Down;                                  //进入圆环后把前瞻拉低，防止误差突变
                     }
                     break;
                 case 1:
-                    Bias_Up = 45;
-                    Bias_Down = 50;
-                    if(ring_right_point > 35 && ring_right_point < 60
+                    Bias_Up = Bias_Up_Ori > ring_right_point ? Bias_Up_Ori : ring_right_point;
+                    Bias_Down = Bias_Up + Bias_Down_Ori - Bias_Up_Ori;
+
+                    if(ring_right_point > 45 && ring_right_point < 70
                             && !rightdown_point_flag)                                   //到达入口
                     {
                         Now_Yaw = 0;
                         system_start();                 //为下个状态开始计时
+                        Bias_Up = Special_Up;
+                        Bias_Down = Special_Down;
                         right_ring += 1;
                     }
                     break;
@@ -262,7 +278,8 @@ void ring_recognize()
                     dt = system_getval_ms();            //再次进入的时间
                     Now_Yaw -= icm_data.gyro_z * dt * 0.057;         //偏航角积分获得
                     system_start();
-                    if(Now_Yaw >= 60 && Bias > 0)  //积分到一定值 并且满足右转误差
+
+                    if(Now_Yaw >= 60)  //积分到一定值
                     {
                         system_getval();                //停止计数
                         Now_Yaw = 0;                    //积分清零
@@ -280,7 +297,7 @@ void ring_recognize()
                     dt = system_getval_ms();            //再次进入的时间
                     Now_Yaw -= icm_data.gyro_z * dt * 0.057;    //偏航角积分获得
                     system_start();
-                    if(Now_Yaw > 100 && leftdown_point_flag == 1)
+                    if(Now_Yaw > 90 && leftdown_point_flag == 1)
                     {
                         system_getval();                //停止计时
                         Now_Yaw = 0;                    //积分清零
@@ -345,14 +362,14 @@ void single_bridge_recognize()
                 {
                     if((leftside[i + 5] - leftside[i + 10]) * 6 < leftside[i] - leftside[i + 5] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i] && decide_straight_line(MT9V03X_H - 1, 1 , NULL))                //寻找突变点
                     {
-                        X = leftside[i];
+                        X = (uint8_t)leftside[i];
                         Y = i;
                         singleflag += 1;
                         break;
                     }
                     if((rightside[i + 10] - rightside[i + 5]) * 6 < rightside[i + 5] - rightside[i] && rightside[i] - leftside[i] < 0.7 * Standard_Width[i] && decide_straight_line(MT9V03X_H - 1, 0 , NULL))
                     {
-                        X = rightside[i];
+                        X = (uint8_t)rightside[i];
                         Y = i;
                         singleflag += 1;
                         break;

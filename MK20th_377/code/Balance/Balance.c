@@ -268,7 +268,7 @@ float Bal_Vel(float Target_Vel)
 float Bal_ACC(float Target_Acc)
 {
     static float Vel_Last = 0 , Err_Last = 0;
-    float Vel_Now = -(Motor_Speed_L + Motor_Speed_R)/2, Acc_Now = Vel_Now - Vel_Last;
+    float Vel_Now = -(- Motor_Speed_L + Motor_Speed_R)/2, Acc_Now = Vel_Now - Vel_Last;
     float Err = (Target_Acc - Acc_Now) / 1000, OutPut = 0;
     Vel_Last = Vel_Now;
 
@@ -283,7 +283,7 @@ float Bal_ACC(float Target_Acc)
 
 float Bal_VMC_Vel(float Target_Vel)
 {
-    float SpeedL = - Motor_Speed_L, SpeedR = - Motor_Speed_R;
+    float SpeedL = Motor_Speed_L, SpeedR = - Motor_Speed_R;
     float Vel = 0;//-(Motor_Speed_L + Motor_Speed_R)/2;
     static float Vel_Last = 0;
 
@@ -316,7 +316,7 @@ float Bal_Turn(float Bias)
     float OutPut = 0, Err = Bias / 100;
     static float Last_Err = 0;
 
-    OutPut = - s_Kp4 * Err - s_Kpp4 * fabs(Err) * Err - s_Kd4 * (Err - Last_Err) - s_KdG * icm_data.gyro_z;
+    OutPut = - s_Kp4 * Err - s_Kpp4 * fabs(Err) * Err - s_Kd4 * (Err - Last_Err) - s_KdG * icm_data.gyro_z / 10;
     Last_Err = Err;
 
     OutPut> Max_Delta? Max_Delta:OutPut;
@@ -372,7 +372,7 @@ void Bal_Roll(float* LY, float* RY)
 void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float RY)
 {
     float L_Temp = 0,R_Temp = 0;
-    float SpeedL = - Motor_Speed_L, SpeedR = - Motor_Speed_R;
+    float SpeedL = Motor_Speed_L, SpeedR = - Motor_Speed_R;
     L_Temp = SpeedL > 0 ? Target_Torque * (1 - Target_Delta) : Target_Torque * (1 + Target_Delta);       //前进时外侧加速，内侧减速；后退时候内侧加速，外侧减速
     R_Temp = SpeedR > 0 ? Target_Torque * (1 + Target_Delta) : Target_Torque * (1 - Target_Delta);
 
