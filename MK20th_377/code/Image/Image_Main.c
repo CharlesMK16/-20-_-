@@ -27,7 +27,7 @@ void imageGrey_process(void)
     Cal_width();                          //º∆À„øÌ∂»
 
 //    zebra_line_recognize(60, 55);          //∞ﬂ¬Ìœﬂ≈–∂œ
-//    block_recognize();                    //∫·∂œ≈–∂œ
+    block_recognize();                    //∫·∂œ≈–∂œ
     ring_recognize();                     //‘≤ª∑≈–∂œ
     cross_recognize();                    // Æ◊÷≈–∂œ
 //    single_bridge_recognize();            //µ•±ﬂ«≈≈–∂œ

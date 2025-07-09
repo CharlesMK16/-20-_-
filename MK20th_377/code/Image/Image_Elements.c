@@ -104,6 +104,15 @@ void cross_recognize(void)
     {
         crossflag = 3;//右斜十
     }
+    else if(!left_ring && !right_ring && !singleflag
+            && rightup_point_flag == 1
+            && leftup_point_flag == 1
+            && longest_white_col[1] < 20
+            && lost_leftline > 50
+            && lost_rightline > 50)
+    {
+        crossflag = 4;  //十字中
+    }
     else
     {
         crossflag = 0;
@@ -111,8 +120,10 @@ void cross_recognize(void)
 //    ips200_show_int(170,152,crossflag,1);
 //    ips200_show_uint(180,120,lost_leftline,3);
 //    ips200_show_uint(180,136,lost_rightline,3);
-//    ips200_show_uint(230,120,leftdown_point_flag, 1);
-//    ips200_show_uint(230,136,rightdown_point_flag, 1);
+//    ips200_show_uint(230,120,leftup_point_flag, 1);
+//    ips200_show_uint(230,136,leftdown_point_flag, 1);
+//    ips200_show_uint(270,120,rightup_point_flag, 1);
+//    ips200_show_uint(270,136,rightdown_point_flag, 1);
 
 }
 //-------------------------------------------------------------------------------------------------------------------
@@ -163,7 +174,7 @@ void ring_recognize()
                 Bias_Up = Bias_Up_Ori > ring_left_point ? Bias_Up_Ori : ring_left_point;
                 Bias_Down = Bias_Up + Bias_Down_Ori - Bias_Up_Ori;
 
-                if(ring_left_point > 45 && ring_left_point < 70
+                if(ring_left_point > 40 && ring_left_point < 65
                         && !leftdown_point_flag)                                   //到达入口
                 {
                     Now_Yaw = 0;
@@ -264,7 +275,7 @@ void ring_recognize()
                     Bias_Up = Bias_Up_Ori > ring_right_point ? Bias_Up_Ori : ring_right_point;
                     Bias_Down = Bias_Up + Bias_Down_Ori - Bias_Up_Ori;
 
-                    if(ring_right_point > 45 && ring_right_point < 70
+                    if(ring_right_point > 40 && ring_right_point < 65
                             && !rightdown_point_flag)                                   //到达入口
                     {
                         Now_Yaw = 0;
@@ -458,8 +469,8 @@ void block_recognize()
     {
         case 0:
             if( //!crossflag && !left_ring && !right_ring &&  && !ramp_flag &&
-//                    Start_Flag == 2       //元素互斥
-                lost_leftline + lost_rightline > 2 * Jump_Dis              //丢线在一定区间
+                    Start_Flag == 2       //元素互斥
+                && lost_leftline + lost_rightline > 2 * Jump_Dis              //丢线在一定区间
                 && lost_leftline + lost_rightline < 120
                 && longest_white_col[1] > Jump_Dis
 //                && find_jump_point(Jump_Dis, Jump_Dis + 20) >= 2       //需要调整，左右跳变点数
@@ -522,13 +533,13 @@ void block_recognize()
 //            ips200_show_float(132, 136, L_W, 3,3);
         break;
         case 1:
-            Bias /= 8;
+            Bias = 0;
             Jump_Times += 1;
             if(Jump_Flag) blockflag += 1;   //已经起跳
             break;
         case 2:
-            Bias /= 8;
-            if(!Jump_Flag)blockflag = 0;    //跳跃结束
+            Bias = 0;
+            if(Jump_Flag == 0 || Jump_Flag == 4) blockflag = 0;    //跳跃结束
             break;
 //        case 3:
 //            Tim = system_getval_ms();

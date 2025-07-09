@@ -1,7 +1,7 @@
 #include "Balance.h"
 
 uint8_t Jump_Flag=0;
-float K_Up=0,K_Down=0,Area_Up=0,Area_Down=0;
+float Up_Target = 0,Down_Target = 0,Area_Up = 0,Area_Down = 0,K_Push = 0;
 
 float s_Kp0=0,s_Kd0=0;               //角速度环
 float s_Kp1=0,s_Kd1=0;               //角度环
@@ -401,30 +401,65 @@ void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float R
     }
 }
 
+float Pole2Win(float Basic_Target)
+{
+    static float Temp = 0;
+    static uint8_t Status = 0;          //0:原速，1：加速，2：减速
+    float Up = Up_Target * 20, Down = Down_Target * 20;
+
+    if(longest_white_col[1] < Area_Up && fabs(Bias) < 10) Status = 1;
+    else if(longest_white_col[1] > Area_Down || fabs(Bias) > 30) Status = 2;
+
+    switch (Status)
+    {
+        case 0:
+            Temp += K_Push * (Basic_Target - Temp);              //细分加减速，0-1对应加减速平滑程度，1为不细分
+            if(fabs(Basic_Target - Temp) < 5) Temp = Basic_Target;
+            break;
+        case 1:
+            Temp += K_Push * (Up - Temp);                 //加速加速加速！！！
+            if((Up - Temp) < 100) Temp = Up;
+            break;
+        case 2:
+            Temp += K_Push * (Down - Temp);               //减速到对应最低速度
+            if((Temp - Down) < 100) Temp = Down;
+            break;
+        default:
+            break;
+    }
+
+    Temp = Temp > Up ? Up : Temp;
+    Temp = Temp < Down ? Down :Temp;          //输出限制在上下限
+
+    return Temp;
+}
+
 void MK_Balance(float Target_Vel,float Bias,float Target_Height)
 {
     static float Target_Gyro = 0, Target_Delta = 0, Target_Torque = 0;
     static float Target_X = X_Init, LY = Y_Init, RY = Y_Init;
     static uint16_t Time = 0;    //进入函数次数，分频使用
+    static float Vel = 0;              //速度决策后的目标速度
 
     if(Time % 5 == 0)                           //五分频，角度5ms周期
     {
         if(Time % 10 == 0)                      //十分频，速度10ms周期
         {
+            Vel = Pole2Win(Target_Vel);
             Target_Delta = Bal_Turn(Bias);                  //转向差速
             Bal_Roll(&LY,&RY);                              //翻滚角控制
         }
-        Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
+        Target_X = Bal_VMC_Vel(Vel);           //纯舵机速度环
 //        Target_X = Bal_ACC(Target_Acc);                     //加速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
 
-//        MK_Jump(Target_X, 30, 140, 40);         //跳跃！
+        MK_Jump(Target_X, 30, 140, 40);         //跳跃！
     }
     Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期
 
     Bal_Torque_Delta(Target_Torque, Target_Delta, LY, RY);  //差速输出
 
-    if(!Limit_Flag && !Jump_Flag)Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
+    if(!Limit_Flag && (Jump_Flag == 0 || Jump_Flag == 4))Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
 
     Time = Time > 16000 ? 0 : Time + 1;                         //计时限幅
 }

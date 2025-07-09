@@ -141,30 +141,37 @@ void get_white_reference_value(void)
 //    ips200_show_int(180, 180, motor.desire, 5);
 }
 
-uint8_t findExtremeValue(uint8_t arr[], int size, int mode)
+uint8_t findExtremeValue(uint8_t arr[], uint8_t Start, uint8_t End, uint8_t mode)
 {
-    uint8_t extremeValue;
-
+    uint8_t extremeValue = arr[Start];
+    uint8_t x = Start;
     // 初始化极端值，对于最大值模式，我们使用数组的第一个元素；
     // 对于最小值模式，我们也使用数组的第一个元素。
     // 这种方法假设数组至少有一个元素。
-    extremeValue = arr[0];
 
-    for (uint8_t i = 1; i < size; i++) {
-        if (mode) {
+    for (uint8_t i = Start; i < End; i++)
+    {
+        if (mode)
+        {
             // 找最大值
-            if (arr[i] > extremeValue) {
+            if (arr[i] > extremeValue)
+            {
                 extremeValue = arr[i];
+                x = i;
             }
-        } else {
+        }
+        else
+        {
             // 找最小值
-            if (arr[i] < extremeValue) {
+            if (arr[i] < extremeValue)
+            {
                 extremeValue = arr[i];
+                x = i;
             }
         }
     }
 
-    return extremeValue;
+    return x;
 }
 
 //120*188图像大小
@@ -187,23 +194,27 @@ void find_longest_white_col(void)
         if (every_longest_white_col_flag[i] == 1) continue; // 如果已经处理过，则跳过
 
         // 从底部向上遍历
-        for (uint8_t j = SEARCH_IMAGE_H - 1; j >= STOPROW; j--) {
+        for (uint8_t j = SEARCH_IMAGE_H - 1; j >= STOPROW; j--)
+        {
             temp1 = mt9v03x_image[j][i * 5]; //被比较点像素值
             temp2 = mt9v03x_image[j - CONTRASTOFFSET][i * 5]; // 比较点像素值
 
             //如果比较点位像素值大于白色最大值，直接进行下一循环
-            if (temp2 > white_max_point) {
+            if (temp2 > white_max_point)
+            {
                 continue;
             }
 
             //如果比较点位像素值小于白色最小值，直接赋值后跳出这一级循环
-            if (temp2 < white_min_point) {
-                if(j == SEARCH_IMAGE_H - 1) {
+            if (temp2 < white_min_point)
+            {
+                if(j == SEARCH_IMAGE_H - 1)
+                {
                     every_longest_white_col[i] = (uint8_t)j;
                     every_longest_white_col_flag[i] = 1;
                     break;
                 }
-                every_longest_white_col[i] = (uint8_t)(j - 2);
+                every_longest_white_col[i] = (uint8_t)(j - STOPROW + 1);
                 every_longest_white_col_flag[i] = 1;
                 break;
             }
@@ -212,13 +223,15 @@ void find_longest_white_col(void)
             temp3 = ((temp1 - temp2) << 8) / (temp1 + temp2);
 
             // 如果对比度超过阈值或到达停止行，则记录并退出循环
-            if (temp3 > CBH_Threshold || j == STOPROW) {
-                if(j == SEARCH_IMAGE_H - 1) {
+            if (temp3 > CBH_Threshold || j == STOPROW)
+            {
+                if(j == SEARCH_IMAGE_H - 1)
+                {
                     every_longest_white_col[i] = (uint8_t)j;
                     every_longest_white_col_flag[i] = 1;
                     break;
                 }
-                every_longest_white_col[i] = (uint8_t)(j - 2);
+                every_longest_white_col[i] = (uint8_t)(j - STOPROW + 1);
                 every_longest_white_col_flag[i] = 1;
                 break;
             }
@@ -226,12 +239,23 @@ void find_longest_white_col(void)
     }
 
     // 找到最长白色区域的列（这里假设是找最小值，即最上面的行）
-    longest_white_col[1] = findExtremeValue(every_longest_white_col, 38, 0); // 找到最长白列的值Y轴
-    for(uint8_t i = 0; i < 38; i ++) {                                                          //找到最长白列所在列
-        if(every_longest_white_col[i] == longest_white_col[1]) {
-            longest_white_col[0] = i * 5;//X轴
-            break;
-        }
+    if(left_ring == 2 || left_ring == 4)
+    {
+        longest_white_col[0] = findExtremeValue(every_longest_white_col, 0, 18, 0); //左圆环入环找左边最长
+        longest_white_col[1] = every_longest_white_col[longest_white_col[0]];
+        longest_white_col[0] *= 5;
+    }
+    else if(right_ring == 2 || right_ring == 4)
+    {
+        longest_white_col[0] = findExtremeValue(every_longest_white_col, 19, 38, 0); //左圆环入环找右边最长
+        longest_white_col[1] = every_longest_white_col[longest_white_col[0]];
+        longest_white_col[0] *= 5;
+    }
+    else
+    {
+        longest_white_col[0] = findExtremeValue(every_longest_white_col, 0, 38, 0); // 正常情况找到最长白列的值Y轴
+        longest_white_col[1] = every_longest_white_col[longest_white_col[0]];
+        longest_white_col[0] *= 5;
     }
 }
 
@@ -507,14 +531,16 @@ void Special_Bias()
 //        Circle_Bias(0);                     //计算左圆环前瞻
 //        Bias_Up = Special_Up;
 //        Bias_Down = Special_Down;
-        Bias = - abs(Bias);
+//        Bias = - abs(C);
+        Bias = Bias < 0? Bias:0;
     }
     else if(right_ring == 2|| right_ring == 3 || right_ring == 4)
     {
 //        Circle_Bias(1);                     //计算右圆环前瞻
 //        Bias_Up = Special_Up;
 //        Bias_Down = Special_Down;
-        Bias = abs(Bias);
+//        Bias = abs(Bias);
+        Bias = Bias > 0? Bias:0;
     }                                                   //嘻嘻，想不到我的特殊圆环吧
 }
 
@@ -539,21 +565,21 @@ void Circle_Bias(uint8_t Dir)
 
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 {
-    static int32_t Temp_Last = 0;
+//    static int32_t Temp_Last = 0;
     uint8_t Bias_Dis = 0;
     int32_t Temp = 0;
 
     Bias_Dis = Bias_Down - Bias_Up;
 
-    for(uint8_t i = MT9V03X_H / 2; i > longest_white_col[1]; i --)
+    for(uint8_t i = (MT9V03X_H + longest_white_col[1]) / 2; i > longest_white_col[1] + 6; i --)  //老铁666
     {
-        if(abs(centerline[i - 5] - centerline[i]) > 10
-                && abs(centerline[i - 3] - centerline[i + 2]) > 10
-                && abs(centerline[i - 1] - centerline[i + 4]) > 10)
+        if(abs(centerline[i - 5] - centerline[i]) > 16
+                && abs(centerline[i - 3] - centerline[i + 2]) > 16
+                && abs(centerline[i - 1] - centerline[i + 4]) > 16)
         {
 //            ips200_draw_line(132, i, 319, i, RGB565_PINK);
-//            Bias_Up = Bias_Up > i + 5 ? Bias_Up : i + 5;
-//            Bias_Down = Bias_Up + Bias_Dis;                 //中线跳变，更改前瞻距离
+            Bias_Up = Bias_Up > i + 10 ? Bias_Up : i + 10;
+            Bias_Down = Bias_Up + Bias_Dis;                 //中线跳变，更改前瞻距离
             break;
         }
     }
@@ -566,8 +592,10 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
     {
         Temp += centerline[i] - mid_line;
     }
-    Temp = Temp * 0.8 + Temp_Last * 0.2;
-    Temp_Last = Temp;                                               //误差一阶互补滤波
+//    Temp = Temp * 0.8 + Temp_Last * 0.2;
+//    Temp = Temp - Temp_Last > 10 ? Temp_Last + 10 : Temp;
+//    Temp = Temp_Last - Temp > 10 ? Temp_Last - 10 : Temp;
+//    Temp_Last = Temp;                                               //误差一阶互补滤波
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
 

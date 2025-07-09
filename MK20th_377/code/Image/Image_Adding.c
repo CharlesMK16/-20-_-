@@ -8,6 +8,7 @@ typedef enum
     normal_cross,             //正十字
     left_bias_cross ,         //左斜十
     right_bias_cross,         //右斜十
+    internal_cross,           //十字中
     Long_straight,            //长直道
     continuous_curve,         //连续弯道
     curve,                     //弯道
@@ -16,20 +17,42 @@ typedef enum
 
 float K_leftside = 0, K_rightside = 0;
 
-void SingleSide_Adding(uint8_t Start_Row, uint8_t End_Row, uint8_t Ref_Dir)             //单边补线，不是单边桥补线
+void SingleSide_Adding(uint8_t Start_Row, uint8_t End_Row, uint8_t Ref_Dir , uint8_t diff)             //单边补线，不是单边桥补线
 {
     switch(Ref_Dir)
     {
         case 0:
             for(uint8_t i = Start_Row; i > End_Row; i --)
             {
-                rightside[i] = (leftside[i] + Standard_Width[i]) < MT9V03X_W ? (leftside[i] + Standard_Width[i]) : MT9V03X_W - 1;
+                if(diff == 0)
+                {
+                    rightside[i] = (leftside[i] + Standard_Width[i]) < MT9V03X_W ? (leftside[i] + Standard_Width[i]) : MT9V03X_W - 1;
+                }
+                else if(diff == 1)
+                {
+                    rightside[i] = (leftside[i] + 0.9 * Standard_Width[i]) < MT9V03X_W ? (leftside[i] + 0.9 * Standard_Width[i]) : MT9V03X_W - 1;
+                }
+                else
+                {
+                    rightside[i] = (leftside[i] + 1.1 * Standard_Width[i]) < MT9V03X_W ? (leftside[i] + 1.1 * Standard_Width[i]) : MT9V03X_W - 1;
+                }
             }
             break;
         case 1:
             for(uint8_t i = Start_Row; i > End_Row; i --)
             {
-                leftside[i] = rightside[i] > Standard_Width[i] ? rightside[i] - Standard_Width[i] : 0;
+                if(diff == 0)
+                {
+                    leftside[i] = rightside[i] > Standard_Width[i] ? rightside[i] - Standard_Width[i] : 0;
+                }
+                else if(diff == 1)
+                {
+                    leftside[i] = rightside[i] > 0.9 * Standard_Width[i] ? rightside[i] - 0.9 * Standard_Width[i] : 0;
+                }
+                else
+                {
+                    leftside[i] = rightside[i] > 1.1 * Standard_Width[i] ? rightside[i] - 1.1 * Standard_Width[i] : 0;
+                }
             }
             break;
         default:
@@ -56,10 +79,11 @@ void Cross_Adding(uint8_t Cross_Type)
 
             for(uint8_t i = left_turn_down[0] > right_turn_down[0] ? left_turn_down[0] : right_turn_down[0] ; i > longest_white_col[1] ; i --)
             {
-                leftside[i] = left_turn_down[1] - K_leftside * (i - left_turn_down[0]); //补线
-                rightside[i] = right_turn_down[1] - K_rightside * (i - right_turn_down[0]); //补线
+                leftside[i] = leftside[i] == 0 ? left_turn_down[1] - K_leftside * (i - left_turn_down[0]) : leftside[i]; //补线
+                rightside[i] = rightside[i] == MT9V03X_W - 1 ? right_turn_down[1] - K_rightside * (i - right_turn_down[0]) : rightside[i]; //补线
             }
             break;
+
         case left_bias_cross:
             if(leftside[left_turn_down[0] + 10] != 0)           //拐点下面十个点且不丢线
                 K_leftside = (float) - (leftside[left_turn_down[0] + 10] - left_turn_down[1]) / 10;
@@ -68,12 +92,11 @@ void Cross_Adding(uint8_t Cross_Type)
 
             for(uint8_t i = left_turn_down[0]; i >= longest_white_col[1]; i--)//补左边界
             {
-                uint8_t a;
-                a = left_turn_down[1] - fabs(K_leftside) * (i - left_turn_down[0]);
-                leftside[i] = a;
+                leftside[i] = leftside[i] == 0 ? left_turn_down[1] - fabs(K_leftside) * (i - left_turn_down[0]) : leftside[i];
             }
-            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
+            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0, 0);
             break;
+
         case right_bias_cross:
             if(rightside[right_turn_down[0] + 10] != MT9V03X_W - 1)           //拐点下面十个点且不丢线
                 K_rightside = (float) - (rightside[right_turn_down[0] + 10] - right_turn_down[1]) / 10;
@@ -82,12 +105,23 @@ void Cross_Adding(uint8_t Cross_Type)
 
             for(uint8_t i = right_turn_down[0]; i >= longest_white_col[1]; i--)//补右边界
             {
-                uint8_t b;
-                b = right_turn_down[1] + fabs(K_rightside) * (i - right_turn_down[0]);
-                rightside[i] = b;
+                rightside[i] = rightside[i] == MT9V03X_W - 1 ? right_turn_down[1] + fabs(K_rightside) * (i - right_turn_down[0]) : rightside[i];
             }
-            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
+            SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1, 0);
             break;
+
+        case internal_cross:
+            K_leftside = (float) (left_turn_up[1] - 0) / (left_turn_up[0] - MT9V03X_H + 1);
+            K_rightside = (float) (right_turn_up[1] - MT9V03X_W + 1) / (right_turn_up[0] - MT9V03X_H + 1);
+
+            for(uint8_t i = MT9V03X_H - 1; i >= longest_white_col[1]; i--)//补右边界
+            {
+                leftside[i] = leftside[i] == 0 ? K_leftside * (i - MT9V03X_H + 1) : leftside[i];
+                rightside[i] = rightside[i] == MT9V03X_W - 1 ? K_rightside * (i - MT9V03X_H + 1) + MT9V03X_W - 1 : rightside[i];
+            }
+
+            break;
+
         default:
             break;
     }
@@ -130,12 +164,36 @@ void Circle_Adding(uint8_t Circle_Type)
                     }
                     break;
                 case 2:
+                    if(leftup_point_flag)
+                    {
+                        K_rightside=(float)-(rightside[95]-left_turn_up[1])/(95-left_turn_up[0]);//  X/Y
+                        for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                        {
+                            rightside[i] = (rightside[95]-K_rightside*(i-95));
+                        }
+                        break;
+                    }
+                    else
+                        SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0, 0);
+                    break;
 //                case 3:
+//                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0, 0);
+//                    break;
                 case 4:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
+                    if(rightdown_point_flag)
+                    {
+                        K_rightside=(float)(right_turn_down[1] - rightside[right_turn_down[0] + 9]) / 9;//  X/Y
+                        for(int i = right_turn_down[0];i >= longest_white_col[1];i--)//补右边界
+                        {
+                            rightside[i] = rightside[i] == MT9V03X_W - 1 ? (rightside[right_turn_down[0]]-K_rightside*(i-right_turn_down[0])) : rightside[i];
+                        }
+                        break;
+                    }
+                    else
+                        SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0, 0);
                     break;
                 case 5:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
+                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1, 2);
                     break;
                 default:
                     break;
@@ -171,12 +229,36 @@ void Circle_Adding(uint8_t Circle_Type)
                     }
                     break;
                 case 2:
+                    if(rightup_point_flag)
+                    {
+                        K_leftside=(float)-(leftside[95]-right_turn_up[1])/(95-right_turn_up[0]);//  X/Y
+                        for(int i=95;i>=longest_white_col[1];i--)//补左边界
+                        {
+                            leftside[i] = (leftside[95]-K_leftside*(i-95));
+                        }
+                        break;
+                    }
+                    else
+                        SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1, 0);
+                    break;
 //                case 3:
+//                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1, 1);
+//                    break;
                 case 4:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1);
+                    if(leftdown_point_flag)
+                    {
+                        K_leftside=(float)(left_turn_down[1] - leftside[left_turn_down[0] + 9]) / 9;//  X/Y
+                        for(int i = left_turn_down[0];i >= longest_white_col[1];i--)//补左边界
+                        {
+                            leftside[i] = leftside[i] == 0 ? (leftside[left_turn_down[0]]-K_leftside*(i - left_turn_down[0])) : leftside[i];
+                        }
+                        break;
+                    }
+                    else
+                        SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 1, 0);
                     break;
                 case 5:
-                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0);
+                    SingleSide_Adding(MT9V03X_H - 5, longest_white_col[1], 0, 2);
                     break;
                 default:
                     break;

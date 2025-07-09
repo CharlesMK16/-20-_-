@@ -84,6 +84,7 @@ void core1_main(void)
             }
         }
         MKMenu();
+
 //        MT6701_Get_Absolute_Angle(&Angle_L,0);
 //        MT6701_Get_Absolute_Angle(&Angle_R,1);
 //        ips200_show_float(0  ,208,Angle_L,4,5);

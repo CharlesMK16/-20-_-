@@ -65,7 +65,7 @@ int core0_main(void)
             IMU_Flag=0;
             Mahony_GetAngles();
             if(Start_Flag == 2 && !zebra_flag)
-                MK_Balance(Target*20,Bias,40);
+                MK_Balance(Target * 20,Bias,40);
             else
             {
                 TorqueL = 0;

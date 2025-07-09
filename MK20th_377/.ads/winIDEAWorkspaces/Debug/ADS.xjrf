@@ -607,7 +607,7 @@
         <Count>0</Count>
         <Enabled>true</Enabled>
         <Expression></Expression>
-        <Location>&quot;..\..\..\user\cpu1_main.c&quot;::88</Location>
+        <Location>&quot;..\..\..\code\Balance\Balance.c&quot;::452</Location>
         <ProcessFilter></ProcessFilter>
        </__.0>
       </BPs>

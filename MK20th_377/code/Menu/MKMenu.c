@@ -22,7 +22,7 @@ extern Menu Menu1_1[6];
 extern Menu Menu2_1[5];
 extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
-extern Menu Menu2_4[5];
+extern Menu Menu2_4[6];
 extern Menu Menu2_5[6];
 extern Menu Menu2_6[6];
 
@@ -59,13 +59,14 @@ Menu Menu2_3[5] =  // 第2级 速度环PID菜单
     {5, "Ki_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Ki3},
     {5, "Kd_Vel", TYPE_PARAM, NULL, Menu1_1, &s_Kd3},
 };
-Menu Menu2_4[5] =  // 第2级 速度决策菜单
+Menu Menu2_4[6] =  // 第2级 速度决策菜单
 {
-    {5, "Speed", TYPE_PARAM, NULL, Menu1_1, &Target},
-    {5, "K_Up", TYPE_PARAM, NULL, Menu1_1, &K_Up},
-    {5, "K_Down", TYPE_PARAM, NULL, Menu1_1, &K_Down},
-    {5, "Offset_Up", TYPE_PARAM, NULL, Menu1_1, &Area_Up},
-    {5, "Offset_Down", TYPE_PARAM, NULL, Menu1_1, &Area_Down},
+    {6, "Speed", TYPE_PARAM, NULL, Menu1_1, &Target},
+    {6, "Up_Target", TYPE_PARAM, NULL, Menu1_1, &Up_Target},
+    {6, "Down_Target", TYPE_PARAM, NULL, Menu1_1, &Down_Target},
+    {6, "Up_Area", TYPE_PARAM, NULL, Menu1_1, &Area_Up},
+    {6, "Down_Area", TYPE_PARAM, NULL, Menu1_1, &Area_Down},
+    {6, "K_Push", TYPE_PARAM, NULL, Menu1_1, &K_Push},
 };
 Menu Menu2_5[6] =  // 第2级 摄像头菜单
 {
