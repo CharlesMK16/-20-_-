@@ -69,6 +69,9 @@ void find_inflection_point(void);                           //找拐点函数
 void lost_line(void);                                       //计算丢线数
 void Cal_width(void);                                       //计算宽度
 void find_ring_points(uint8_t Dir);                          //找Stop_point
+void Block_Range_Seek(uint8_t* Start, uint8_t* End);         //找横断左右点
+float variance(uint16_t x[], uint8_t start,  uint8_t end);  //计算方差
+boolean Linear_Regression(uint16_t* y, uint16_t* x,uint8_t n, float* Slope_Up, float* Slope_Down, float* R2); //线性回归
 boolean Change_Exposure(uint16_t Exp_Time);                 //改变曝光时间
 
 

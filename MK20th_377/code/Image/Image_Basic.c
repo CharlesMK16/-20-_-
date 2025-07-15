@@ -108,17 +108,18 @@ void find_ring_points(uint8_t Dir)
 
 void Cal_width(void)
 {
-       float max_width = -2.43 * eulerAngle.pitch + 147.1;
-       float min_width = -3.18 * eulerAngle.pitch + 60;
+    float Height = LY > RY ? LY : RY;
+    float max_width = -1.72 * eulerAngle.pitch  + 130.45 - 0.31 * Height;
+    float min_width = -2.44 * eulerAngle.pitch + 55.27 - 0.13 * Height;
 
-       Basic_gap = (max_width - min_width) / 60.0;
-       for(uint8_t i = 0; i < MT9V03X_H; i++)
-       {
-           Standard_Width[i] = min_width + Basic_gap * (i - 20);
-           Standard_Width[i] = Standard_Width[i] > 187 ? 187 : Standard_Width[i];
-       }
-//      ips200_show_int(200,120,rightside[MT9V03X_H - 40] - leftside[MT9V03X_H - 40],3);
-//      ips200_show_int(240,120,rightside[20] - leftside[20],3);
+    Basic_gap = (max_width - min_width) / 60.0;
+    for(uint8_t i = 0; i < MT9V03X_H; i++)
+    {
+        Standard_Width[i] = min_width + Basic_gap * (i - 20);
+        Standard_Width[i] = Standard_Width[i] > 187 ? 187 : Standard_Width[i];
+    }
+//          ips200_show_int(200,120,rightside[MT9V03X_H - 40] - leftside[MT9V03X_H - 40],3);
+//          ips200_show_int(240,120,rightside[20] - leftside[20],3);
 }
 
 
@@ -339,7 +340,7 @@ void search_boundary(void)
 
     for(uint8_t i = start_raw; i > stop_raw; i --)
     {
-        search_flag=2;
+        search_flag = 2;
         do
         {
             L_start = leftside[i] + SEARCHRANGE;          //从上一行边线开始搜线
@@ -384,7 +385,7 @@ void search_boundary(void)
 
     for(uint8_t i = start_raw; i > stop_raw; i --)
     {
-        search_flag=2;
+        search_flag = 2;
         do {
             R_start = rightside[i] - SEARCHRANGE;
             if(search_flag == 1)
@@ -471,21 +472,17 @@ void CenterLine_Calculate()
     }
 }
 
-void Bias_Stable(uint8_t* Bias_Up, uint8_t* Bias_Down)
+void Bias_Stable(uint8_t* Bias_Up)
 {
     int8_t Pitch = (int8_t)eulerAngle.pitch;      //获取俯仰角整数
-    int8_t Temp_Up=*Bias_Up,Temp_Down=*Bias_Down,Delta=*Bias_Down - *Bias_Up;
+    int8_t Temp_Up = *Bias_Up;
 
-    Temp_Up += Pitch > -50 && Pitch <50 ? 1.1*Pitch : 0;
-    Temp_Down += Pitch > -50 && Pitch <50 ? 1.1*Pitch : 0;
+    Temp_Up += Pitch > -50 && Pitch <50 ? 1.1 *Pitch : 0;
 
     Temp_Up = Temp_Up < longest_white_col[1] ? longest_white_col[1] : Temp_Up;
-    Temp_Down = Temp_Down > Bias_Max ? Bias_Max : Temp_Down;
-    Temp_Up = Temp_Down >= Bias_Max ? Bias_Max - Delta : Temp_Up;
-    Temp_Down = Temp_Up <= longest_white_col[1] ? longest_white_col[1] + Delta : Temp_Down;
+    Temp_Up = Temp_Up > MT9V03X_H - 20 ? MT9V03X_H - 20 : Temp_Up;
 
     *Bias_Up = Temp_Up;
-    *Bias_Down = Temp_Down;
 
 //    ips200_draw_line(132, *Bias_Up, 319, *Bias_Up, RGB565_PURPLE);
 //    ips200_draw_line(132, *Bias_Down, 319, *Bias_Down, RGB565_YELLOW);
@@ -532,7 +529,7 @@ void Special_Bias()
 //        Bias_Up = Special_Up;
 //        Bias_Down = Special_Down;
 //        Bias = - abs(C);
-        Bias = Bias < 0? Bias:0;
+        Bias = Bias < 0 ? Bias:0;
     }
     else if(right_ring == 2|| right_ring == 3 || right_ring == 4)
     {
@@ -540,8 +537,12 @@ void Special_Bias()
 //        Bias_Up = Special_Up;
 //        Bias_Down = Special_Down;
 //        Bias = abs(Bias);
-        Bias = Bias > 0? Bias:0;
+        Bias = Bias > 0 ? Bias:0;
     }                                                   //嘻嘻，想不到我的特殊圆环吧
+
+    if(blockflag && Jump_Flag != 4) Bias /= 8;
+
+//    if(singleflag == 1 ||singleflag == 2 || singleflag == 3) Bias *= 1.5;
 }
 
 void Circle_Bias(uint8_t Dir)
@@ -565,41 +566,49 @@ void Circle_Bias(uint8_t Dir)
 
 void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 {
-//    static int32_t Temp_Last = 0;
+    static uint8_t Up_Last = 0;
     uint8_t Bias_Dis = 0;
     int32_t Temp = 0;
 
     Bias_Dis = Bias_Down - Bias_Up;
 
-    for(uint8_t i = (MT9V03X_H + longest_white_col[1]) / 2; i > longest_white_col[1] + 6; i --)  //老铁666
+    for(uint8_t i = (MT9V03X_H - longest_white_col[1]) / 2 + longest_white_col[1]; i > longest_white_col[1] + 6; i --)  //老铁666
     {
-        if(abs(centerline[i - 5] - centerline[i]) > 16
-                && abs(centerline[i - 3] - centerline[i + 2]) > 16
-                && abs(centerline[i - 1] - centerline[i + 4]) > 16)
+        if(abs(centerline[i - 5] - centerline[i]) > 10
+                && abs(centerline[i - 3] - centerline[i + 2]) > 10
+                && abs(centerline[i - 1] - centerline[i + 4]) > 10)
+//                && ((leftside[i - 5] == 0 && leftside[i] != 0) || (rightside[i - 5] == MT9V03X_W - 1 && rightside[i] != MT9V03X_W - 1)))
         {
-//            ips200_draw_line(132, i, 319, i, RGB565_PINK);
-            Bias_Up = Bias_Up > i + 10 ? Bias_Up : i + 10;
-            Bias_Down = Bias_Up + Bias_Dis;                 //中线跳变，更改前瞻距离
+            Bias_Up = Bias_Up > i + 5 ? Bias_Up : i + 5;
             break;
         }
     }
 
+    Bias_Stable(&Bias_Up);
+
+    Bias_Up = Bias_Up * 0.1 + Up_Last * 0.9;
+    Up_Last = Bias_Up;
+
     Bias_Up = Bias_Up < longest_white_col[1] ? longest_white_col[1] : Bias_Up;
     Bias_Down = Bias_Up + Bias_Dis > MT9V03X_H - 1 ? MT9V03X_H - 1 : Bias_Up + Bias_Dis;    //限制不超过最长白列和赛道最下面
 
-    Bias_Stable(&Bias_Up, &Bias_Down);
+//    ips200_draw_line(132, Bias_Up, 319, Bias_Up, RGB565_PINK);
+
     for(uint8_t i = Bias_Up; i < Bias_Down; i++)
     {
         Temp += centerline[i] - mid_line;
     }
 //    Temp = Temp * 0.8 + Temp_Last * 0.2;
-//    Temp = Temp - Temp_Last > 10 ? Temp_Last + 10 : Temp;
-//    Temp = Temp_Last - Temp > 10 ? Temp_Last - 10 : Temp;
 //    Temp_Last = Temp;                                               //误差一阶互补滤波
+
+//    if((Temp - Temp_Last) > 20 * (Bias_Down - Bias_Up + 1)) Temp = Temp_Last + 20 * (Bias_Down - Bias_Up + 1);
+//    else if((Temp_Last - Temp) > 20 * (Bias_Down - Bias_Up + 1))Temp = Temp_Last - 20 * (Bias_Down - Bias_Up + 1);   //限制误差变化
+
+//    Temp_Last = Temp;
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
 
-    Special_Bias();                         //圆环特殊处理
+    Special_Bias();                         //特殊处理
 }
 
 //拐点
@@ -669,49 +678,49 @@ void find_leftdown_point(int start_point, int end_point)
 void find_leftup_point(int start_point, int end_point)
 {
     int j;
-        for (j = start_point; j<= end_point; j++)
+    for (j = start_point; j<= end_point; j++)
+    {
+        //左上拐点
+        if ((leftside[j] - leftside[j +1]) > 6
+                && leftside[j-1] - leftside[j] >= 0 && leftside[j-1] - leftside[j] < 6
+                && leftside[j-2] - leftside[j-1] >= 0 && leftside[j-2] - leftside[j-1] < 6)
         {
-            //左上拐点
-            if ((leftside[j] - leftside[j +1]) > 6 && leftside[j-1] - leftside[j] <= 3
-                    && leftside[j-1] - leftside[j] >= 0 && leftside[j-2] - leftside[j-1] <= 3
-                    && leftside[j-2] - leftside[j-1] >= 0)
-            {
-                left_turn_up[0] = (uint8_t)j;
-                left_turn_up[1] = (uint8_t)leftside[j];
-//                ips200_draw_line(132, left_turn_up[0], 239, left_turn_up[0], RGB565_YELLOW);
-//                ips200_draw_line(132 + left_turn_up[1], 0, 132 + left_turn_up[1], MT9V03X_H, RGB565_YELLOW);
-                leftup_point_flag = 1;
-                break;
-            }
-            else
-            {
-                leftup_point_flag = 0;
-            }
+            left_turn_up[0] = (uint8_t)j;
+            left_turn_up[1] = (uint8_t)leftside[j];
+//            ips200_draw_line(132, left_turn_up[0], 239, left_turn_up[0], RGB565_YELLOW);
+//            ips200_draw_line(132 + left_turn_up[1], 0, 132 + left_turn_up[1], MT9V03X_H, RGB565_YELLOW);
+            leftup_point_flag = 1;
+            break;
         }
+        else
+        {
+            leftup_point_flag = 0;
+        }
+    }
 }
 //找右上拐点
 void find_rightup_point(int start_point, int end_point)
 {
     int j;
-        for (j = start_point; j <= end_point; j++)
+    for (j = start_point; j <= end_point; j++)
+    {
+        //右上拐点
+        if (rightside[j+1] - rightside[j] > 6
+                && rightside[j] - rightside[j - 1] >= 0 && rightside[j] - rightside[j - 1] < 6
+                && rightside[j -1] - rightside[j-2] >= 0 && rightside[j -1] - rightside[j-2] < 6)
         {
-            //右上拐点
-            if (rightside[j+1] - rightside[j] > 6 && rightside[j] - rightside[j - 1] <= 3
-                    && rightside[j] - rightside[j - 1] >= 0 && rightside[j -1] - rightside[j-2] <= 3
-                    && rightside[j -1] - rightside[j-2] >= 0)
-            {
-                right_turn_up[0] = (uint8_t)j;
-                right_turn_up[1] = (uint8_t)rightside[j];
+            right_turn_up[0] = (uint8_t)j;
+            right_turn_up[1] = (uint8_t)rightside[j];
 //                ips200_draw_line(132, right_turn_up[0], 239, right_turn_up[0], RGB565_PINK);
 //                ips200_draw_line(132 + right_turn_up[1], 0, 132 + right_turn_up[1], MT9V03X_H, RGB565_PINK);
-                rightup_point_flag = 1;
-                break;
-            }
-            else
-            {
-                rightup_point_flag = 0;
-            }
+            rightup_point_flag = 1;
+            break;
         }
+        else
+        {
+            rightup_point_flag = 0;
+        }
+    }
 }
 
 
@@ -769,6 +778,191 @@ void lost_line(void)
         }
     }
 }
+
+void Block_Range_Seek(uint8_t* Start, uint8_t* End)
+{
+    for(uint8_t i = longest_white_col[0] / 5; i > 0; i --)
+    {
+        if(abs(every_longest_white_col[i] - longest_white_col[1]) > 10)
+        {
+            *Start = i + 1;
+            break;
+        }
+    }
+    for(uint8_t i = longest_white_col[0] / 5; i < 38; i ++)
+    {
+        if(abs(every_longest_white_col[i] - longest_white_col[1]) > 10)
+        {
+            *End = i - 1;
+            break;
+        }
+    }
+}
+
+float variance(uint16_t x[], uint8_t start,  uint8_t end)
+{
+
+    uint8_t n = end - start + 1;
+    float sum = 0;
+    for (uint8_t i = start; i <= end; i++)
+    {
+        sum += x[i];
+    }
+    float mean = sum / n;
+
+    float variance_sum = 0.0;
+    for (uint8_t i = start; i <= end; i++)
+    {
+        float diff = x[i] - mean;
+        variance_sum += diff * diff;
+    }
+
+    return variance_sum / n;
+}
+
+boolean Linear_Regression(uint16_t* y, uint16_t* x,uint8_t n, float* Slope_Up, float* Slope_Down, float* R2)
+{
+    if(n < 3) return 0;
+    int64_t  sum_x = 0, sum_y = 0, sum_xy = 0, sum_x2 = 0, sum_y2 = 0;
+
+    const static float t_table[] =
+    {
+            12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,  // df=1-10
+            2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,  // df=11-20
+            2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042,  // df=21-30
+            2.040, 2.037, 2.035, 2.032, 2.030, 2.028  // df=31-36
+    };
+
+    for (uint8_t i = 0; i < n; i++)
+    {
+        sum_x += x[i];
+        sum_y += y[i];
+        sum_xy += x[i] * y[i];
+        sum_x2 += x[i] * x[i];
+        sum_y2 += y[i] * y[i];
+    }
+
+    // 计算斜率 (b) 和截距 (a)
+    float denom = (float)n * sum_x2 - sum_x * sum_x;
+    if (fabs(denom) < 1e-4)
+    {
+        return false;
+    }
+
+    float slope = (n * sum_xy - sum_x * sum_y) / denom;
+    float intercept = (sum_y - slope * sum_x) / n;
+
+    float sse = 0.0;
+    float s_xx = 0.0;
+    float x_mean = 1.0 * sum_x / n;
+    float y_mean = 1.0 * sum_y / n;
+
+    for (uint8_t i = 0; i < n; i++)
+    {
+        float y_pred = intercept + slope * x[i];
+        float residual = y[i] - y_pred;
+        sse += residual * residual;
+        s_xx += (x[i] - x_mean) * (x[i] - x_mean);
+    }
+
+    float sst = 0.0;
+    for (uint8_t i = 0; i < n; i++)
+    {
+        sst += (y[i] - y_mean) * (y[i] - y_mean);
+    }
+
+//    *R2 = (sst > 1e-10) ? (1.0f - sse/sst) : 1.0f;
+//    *R2 = sqrt(sst / n);
+    *R2 = sqrt(s_xx / n);
+
+    float mse = sse / (n - 2);
+    float se_b = sqrt(mse / s_xx);
+
+    int df = n - 2;
+    float t_value;
+
+    if (df >= 1 && df <= 36)
+    {
+        t_value = t_table[df - 1];
+    }
+    else if (df > 36)
+    {
+        t_value = 1.96; // 大样本使用正态分布近似
+    }
+
+    *Slope_Up = slope - t_value * se_b;
+    *Slope_Down = slope + t_value * se_b;
+
+    return 1;
+}
+
+//
+//boolean Linear_Regression(uint8_t* Data, uint8_t Start, uint8_t End, uint8_t gain, float* Slope_Up, float* Slope_Down, float* SSE)
+//{
+//    int64_t sum_x = 0, sum_y = 0, sum_xy = 0, sum_x2 = 0;
+//    uint8_t n = End - Start;
+//
+//    if(n < 3) return 0;
+//
+//    const static float t_table[] =
+//    {
+//        12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,  // df=1-10
+//        2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,  // df=11-20
+//        2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042,  // df=21-30
+//        2.040, 2.037, 2.035, 2.032, 2.030, 2.028  // df=31-36
+//    };
+//
+//    // 计算基本统计量
+//    for (uint8_t i = Start; i < End; i++)
+//    {
+//        sum_x += i * gain;
+//        sum_y += Data[i];
+//        sum_xy += i * gain * Data[i];
+//        sum_x2 += i * i * gain^2;
+//    }
+//
+//    // 计算斜率 (b) 和截距 (a)
+//    float denom = (float)n * sum_x2 - sum_x * sum_x;
+//    float slope = (n * sum_xy - sum_x * sum_y) / denom;
+//    float intercept = (sum_y - slope * sum_x) / n;
+//
+//    // 计算残差平方和 (SSE) 和 S_xx
+//    float sse = 0;
+//    float s_xx = 0;
+//    float x_mean = 1.0 * sum_x / n;
+//
+//    for (int i = Start; i < End; i++)
+//    {
+//        float y_pred = intercept + slope * i * gain;
+//        float residual = Data[i] - y_pred;
+//        sse += residual * residual;
+//        s_xx += (i * gain - x_mean) * (i * gain - x_mean);
+//    }
+//
+//    // 计算斜率的标准误差 (SE_b)
+//    float mse = sse / (n - 2); // 均方误差
+//    float se_b = sqrtf(mse / s_xx);
+//
+//    *SSE = sqrt(mse);
+//
+//    int df = n - 2;
+//    float t_value;
+//
+//    if (df >= 1 && df <= 36)
+//    {
+//        t_value = t_table[df - 1];
+//    }
+//    else if (df > 36)
+//    {
+//        t_value = 1.96; // 大样本使用正态分布近似
+//    }
+//
+//    // 计算置信区间
+//    *Slope_Up = slope - t_value * se_b;
+//    *Slope_Down = slope + t_value * se_b;
+//
+//    return 1;
+//}
 
 boolean Change_Exposure(uint16_t Exp_Time)
 {

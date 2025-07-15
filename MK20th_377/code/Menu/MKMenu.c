@@ -83,7 +83,7 @@ Menu Menu2_6[6] =  // 第2级 特殊元素菜单
     {6, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
     {6, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
     {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
-    {6, "Kp_Delta", TYPE_PARAM, NULL, Menu1_1, &s_KpD},
+    {6, "Single_V", TYPE_PARAM, NULL, Menu1_1, &single_Velocity},
     {6, "Single_H", TYPE_PARAM, NULL, Menu1_1, &Single_Height},
 };
 

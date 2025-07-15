@@ -23,7 +23,7 @@ void MT6701_Get_Absolute_Angle(float* Angle,uint8_t Dir)
         Count = 0;
         Angle_Temp = (Temp>>10) % 16383;                    //防止奇怪值
         if(!Dir)*Angle = Angle_Temp * 360 / 16383.0;//14bit;
-        else *Angle = Angle_Temp * 360 / 16383.0;               //转一下就卡住就看这个，编码器的增长方向
+        else *Angle = 360 - Angle_Temp * 360 / 16383.0;               //转一下就卡住就看这个，编码器的增长方向
     }
     else
     {

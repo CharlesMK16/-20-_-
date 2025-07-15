@@ -30,7 +30,7 @@ void imageGrey_process(void)
     block_recognize();                    //∫·∂œ≈–∂œ
     ring_recognize();                     //‘≤ª∑≈–∂œ
     cross_recognize();                    // Æ◊÷≈–∂œ
-//    single_bridge_recognize();            //µ•±ﬂ«≈≈–∂œ
+    single_bridge_recognize();            //µ•±ﬂ«≈≈–∂œ
 
     adding_line_process();                //≤πœﬂ¥¶¿Ì
     CenterLine_Calculate();                 //º∆À„÷–œﬂ

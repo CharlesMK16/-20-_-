@@ -3,7 +3,7 @@
 
 #include "Image_Main.h"
 
-uint8_t decide_straight_line(uint8_t row,uint8_t dir,float* K);  //≈–∂œ÷±œﬂ
+uint8_t decide_straight_line(uint8_t Start_row,uint8_t End_Row, uint8_t dir,float* K);  //≈–∂œ÷±œﬂ
 void cross_recognize(void);                                     //≈–∂œ Æ◊÷
 void ring_recognize(void);                                      //≈–∂œ‘≤ª∑
 void single_bridge_recognize(void);                             //≈–∂œµ•±ﬂ«≈

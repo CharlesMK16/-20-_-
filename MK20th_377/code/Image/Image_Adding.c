@@ -9,6 +9,8 @@ typedef enum
     left_bias_cross ,         //×óÐ±Ê®
     right_bias_cross,         //ÓÒÐ±Ê®
     internal_cross,           //Ê®×ÖÖÐ
+    left_internal_cross,        //×óÊ®×ÖÖÐ
+    right_internal_cross,       //ÓÒÊ®×ÖÖÐ
     Long_straight,            //³¤Ö±µÀ
     continuous_curve,         //Á¬ÐøÍäµÀ
     curve,                     //ÍäµÀ
@@ -119,7 +121,20 @@ void Cross_Adding(uint8_t Cross_Type)
                 leftside[i] = leftside[i] == 0 ? K_leftside * (i - MT9V03X_H + 1) : leftside[i];
                 rightside[i] = rightside[i] == MT9V03X_W - 1 ? K_rightside * (i - MT9V03X_H + 1) + MT9V03X_W - 1 : rightside[i];
             }
-
+            break;
+        case left_internal_cross:
+            K_leftside = (float) (left_turn_up[1] - 0) / (left_turn_up[0] - MT9V03X_H + 1);
+            for(uint8_t i = MT9V03X_H - 1; i >= longest_white_col[1]; i--)//²¹ÓÒ±ß½ç
+            {
+                leftside[i] = leftside[i] == 0 ? K_leftside * (i - MT9V03X_H + 1) : leftside[i];
+            }
+            break;
+        case right_internal_cross:
+            K_rightside = (float) (right_turn_up[1] - MT9V03X_W + 1) / (right_turn_up[0] - MT9V03X_H + 1);
+            for(uint8_t i = MT9V03X_H - 1; i >= longest_white_col[1]; i--)//²¹ÓÒ±ß½ç
+            {
+                rightside[i] = rightside[i] == MT9V03X_W - 1 ? K_rightside * (i - MT9V03X_H + 1) + MT9V03X_W - 1 : rightside[i];
+            }
             break;
 
         default:
@@ -268,14 +283,30 @@ void Circle_Adding(uint8_t Circle_Type)
 
 void Single_Adding()
 {
+    uint8_t L_S = 0,R_S = 0;
+
+    L_S = decide_straight_line(MT9V03X_H - lost_leftline, longest_white_col[1], 0, NULL);
+    R_S = decide_straight_line(MT9V03X_H - lost_rightline, longest_white_col[1], 1, NULL);
+
     for(uint8_t i = MT9V03X_H - 5; i > longest_white_col[1]; i --)
     {
-        if(rightside[i] - leftside[i] < Standard_Width[i] * 3 / 4)
+        if(rightside[i] - leftside[i] < Standard_Width[i] * 0.8 && leftside[i] != 0 && rightside[i] != MT9V03X_W - 1)
         {
-            if(leftside[i] < MT9V03X_W - rightside[i])                  //¿¿½ü×ó±ßÔò²¹ÓÒ±ß
+            if((L_S && R_S) || (!L_S && !R_S))
+            {
+                if(leftside[i] < MT9V03X_W - rightside[i])                  //¿¿½ü×ó±ßÔò²¹ÓÒ±ß
+                    rightside[i] = leftside[i] + Standard_Width[i];
+                else
+                    leftside[i] = rightside[i] - Standard_Width[i];         //¿¿½üÓÒ±ßÔò²¹×ó±ß
+            }
+            else if(L_S)
+            {
                 rightside[i] = leftside[i] + Standard_Width[i];
-            else
-                leftside[i] = rightside[i] - Standard_Width[i];         //¿¿½üÓÒ±ßÔò²¹×ó±ß
+            }
+            else if(R_S)
+            {
+                leftside[i] = rightside[i] - Standard_Width[i];
+            }
         }
     }
 }

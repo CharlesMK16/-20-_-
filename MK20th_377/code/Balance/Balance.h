@@ -8,7 +8,7 @@
 
 #define X_Init      L0/2
 #define Y_Init      40
-#define Balance_Angle   93
+#define Balance_Angle   98
 
 #define Max_Jump_Times  5
 #define Round_Times     1
@@ -18,9 +18,9 @@
 #define Alpha_Min   90
 #define Beta_Min    -60
 
-#define Max_Delta   1                   //转向环输出目标力矩限制
+#define Max_Delta   Bat_Voltage/6       //转向环输出目标力矩限制
 #define Max_Torque  Bat_Voltage/4       //角速度环输出目标力矩限制
-#define Max_Gyro    20                   //角度环输出目标角速度限制
+#define Max_Gyro    60                   //角度环输出目标角速度限制
 #define Max_Pitch   30                  //速度环输出目标俯仰角限幅
 
 #define Max_VMC     30                  //vmc加速度环输出x限制
@@ -41,8 +41,9 @@
 extern uint8_t Jump_Flag;
 extern float Up_Target,Down_Target,Area_Up,Area_Down,K_Push;
 extern float s_Kp0,s_Kd0,s_Kp1,s_Kd1,s_Kp2,s_Kd2,s_Kp3,s_Ki3,s_Kd3,s_Kp4,s_Kpp4,s_Kd4,s_KdG,s_KpS,s_KdS,s_KpMarc,s_KpJ,TorqueL,TorqueR;
-extern float s_KpD,Single_Height;
-extern float Now_X,Now_Y;
+extern float single_Velocity,Single_Height;
+
+extern float LY, RY;
 
 extern float Speed;
 
