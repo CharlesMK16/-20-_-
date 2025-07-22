@@ -20,8 +20,10 @@ extern uint8_t blockflag;
 extern uint8_t ramp_flag;
 extern uint8_t singleflag;
 extern uint8_t zebra_flag;
+extern uint8_t Barrier_Flag;
 
-extern float Jump_Dis;
+extern float Barrier_Gain, Block_Gain;
+extern float Single_Dis, Jump_Dis;
 
 void imageGrey_process(void);
 

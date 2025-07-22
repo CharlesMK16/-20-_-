@@ -38,7 +38,7 @@
 // 将本语句与#pragma section all restore语句之间的全局变量都放在CPU1的RAM中
 uint16_t tim = 0;
 uint8_t Send_Flag = 0;
-//float Angle_L = 0,Angle_R = 0;
+float Angle_L = 0,Angle_R = 0;
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
 // 本例程是开源库空工程 可用作移植或者测试各类内外设
@@ -62,7 +62,7 @@ void core1_main(void)
             imageGrey_process();
             mt9v03x_finish_flag=0;
         }
-        if(gpio_get_level(P21_5) && !Start_Flag)
+        if(!Start_Flag)
         {
             ips200_show_gray_image(132, 0, (const uint8 *)mt9v03x_image, MT9V03X_W, MT9V03X_H, MT9V03X_W, MT9V03X_H, 0);
 
@@ -73,6 +73,7 @@ void core1_main(void)
             ips200_set_font(IPS200_8X16_FONT);
 
             ips200_show_int(132,120,Bias, 3);
+            ips200_show_int(132,136,longest_white_col[1], 3);
 
             Bat_InfoShow(240,224,RGB565_YELLOW,RGB565_RED);
 

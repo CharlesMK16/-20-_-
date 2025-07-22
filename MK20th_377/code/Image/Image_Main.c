@@ -12,8 +12,97 @@ uint8_t blockflag = 0;
 uint8_t ramp_flag = 0;
 uint8_t zebra_flag = 0;
 uint8_t singleflag = 0;
+uint8_t Barrier_Flag = 0;
 
-float Jump_Dis = 0;
+float Barrier_Gain = 1.5, Block_Gain = 2;
+float Single_Dis = 5, Jump_Dis = 20;
+
+void Elements_Process()
+{
+    static uint8_t Status = 0;
+    static uint16_t Tim = 0;
+
+    switch(Status)
+    {
+        case 0:
+            if(Start_Flag == 2)
+            {
+                Status += 1;
+                system_start();                 //起跑，开始计时
+            }
+            break;
+
+        case 1:
+            Tim += system_getval_ms();          //计算当前状态持续时间
+            system_start();
+
+            if(Tim < 800)
+            {
+                zebra_line_recognize(60, 55);   //0.8s内识别斑马线
+                if(zebra_flag)
+                {
+                    system_getval();            //结束计时
+                    Status += 1;
+                    Tim = 0;
+                    break;
+                }
+            }
+            else
+            {
+                system_getval();                //停止计时
+                Status += 1;                  //超过0.8s直接退出
+                Tim = 0;
+                break;
+            }
+            break;
+
+        case 2:
+            block_recognize();                    //横断判断
+            ring_recognize();                     //圆环判断
+            cross_recognize();                    //十字判断
+            single_bridge_recognize();            //单边桥判断
+
+            if(singleflag)
+            {
+                singleflag = gpio_get_level(P21_5) ? 1 : 0;
+                system_start();
+                Status += 1;
+            }
+            break;
+
+        case 4:
+            block_recognize();                    //横断判断
+            ring_recognize();                     //圆环判断
+            cross_recognize();                    //十字判断
+            single_bridge_recognize();            //单边桥判断
+
+            if(singleflag)
+            {
+                singleflag = !gpio_get_level(P21_5) ? 1 : 0;
+                system_start();
+                Status += 1;
+            }
+            break;
+
+        case 6:
+            block_recognize();                    //横断判断
+            ring_recognize();                     //圆环判断
+            cross_recognize();                    //十字判断
+            break;
+
+        default:
+            block_recognize();                    //横断判断
+            ring_recognize();                     //圆环判断
+            cross_recognize();                    //十字判断
+            Tim += system_getval_ms();              //计时
+            if(Tim > 1000)
+            {
+                Status += 1;
+                system_getval();
+            }
+            break;
+    }
+}
 
 void imageGrey_process(void)
 {
@@ -31,6 +120,7 @@ void imageGrey_process(void)
     ring_recognize();                     //圆环判断
     cross_recognize();                    //十字判断
     single_bridge_recognize();            //单边桥判断
+    Barrier_Recognize();                //小路障判断
 
     adding_line_process();                //补线处理
     CenterLine_Calculate();                 //计算中线

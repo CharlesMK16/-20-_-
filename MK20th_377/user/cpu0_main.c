@@ -73,12 +73,12 @@ int core0_main(void)
                 Set_SERVO_Rectangular(X_Init,Y_Init,X_Init,Y_Init);                     //初始化到对应腿状态
             }
         }
+
         if(Bat_Flag)          //2s一次
         {
             Bat_Flag = 0;
             Bat_Get();
         }
-
 //        if(Wireless_Flag)
 //        {
 //            Purple_Control();

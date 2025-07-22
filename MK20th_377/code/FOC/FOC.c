@@ -287,28 +287,27 @@ void Torque_Turn(float Uq,uint8_t Dir)
 {
     float EAngle_L = 0,EAngle_R = 0;
     static uint8_t Cnt = 0;
-    if(Uq<Bat_Voltage/2&&Uq>-Bat_Voltage/2)
-    {
-        Cnt += 1;
-        if(!Dir)
-        {
-            EAngle_L = Get_EAngle(Dir);
-//            ips200_show_float(0,223,EAngle_L,3,2);
-            SPWM_DriveMos(Uq,0,EAngle_L,Dir);
-        }
-        else
-        {
-            EAngle_R = Get_EAngle(Dir);
-//            ips200_show_float(80,223,EAngle_R,3,2);
-            SPWM_DriveMos(Uq,0,EAngle_R,Dir);
-        }
 
-        if(Cnt >= 9)
-        {
-            Motor_Speed_L = Dir == 0 ? MT6701_Get_Vel(Now_Angle_L,t_reciprocal,0) : Motor_Speed_L;
-            Motor_Speed_R = Dir == 1 ? MT6701_Get_Vel(Now_Angle_R,t_reciprocal,1) : Motor_Speed_R;
-            Cnt = 0;
-        }
+    Uq = Uq > Bat_Voltage * 0.8 ? Bat_Voltage * 0.8 : Uq;
+    Uq = Uq < -Bat_Voltage * 0.8 ? -Bat_Voltage * 0.8 : Uq;
+    if(!Dir)
+    {
+        EAngle_L = Get_EAngle(Dir);
+//            ips200_show_float(0,223,EAngle_L,3,2);
+        SPWM_DriveMos(Uq,0,EAngle_L,Dir);
+    }
+    else
+    {
+        EAngle_R = Get_EAngle(Dir);
+//            ips200_show_float(80,223,EAngle_R,3,2);
+        SPWM_DriveMos(Uq,0,EAngle_R,Dir);
+    }
+    Cnt += 1;
+    if(Cnt >= 9)
+    {
+        Motor_Speed_L = Dir == 0 ? -MT6701_Get_Vel(Now_Angle_L,t_reciprocal,0) : Motor_Speed_L;
+        Motor_Speed_R = Dir == 1 ? MT6701_Get_Vel(Now_Angle_R,t_reciprocal,1) : Motor_Speed_R;
+        Cnt = 0;
     }
 }
 /*-------------------------------------电机转动----------------------------------------------------------------------*/

@@ -1,7 +1,7 @@
 #include "Balance.h"
 
 uint8_t Jump_Flag=0;
-float Up_Target = 0,Down_Target = 0,Area_Up = 0,Area_Down = 0,K_Push = 0;
+float Up_K = 0,Down_K = 0,Area_Up = 0,Area_Down = 0,K_Push = 0;
 
 float s_Kp0=0,s_Kd0=0;               //角速度环
 float s_Kp1=0,s_Kd1=0;               //角度环
@@ -9,9 +9,10 @@ float s_Kp2=0,s_Kd2=0;               //加速度环
 float s_Kp3=0,s_Ki3=0,s_Kd3=0;       //速度环
 
 float s_Kp4=0,s_Kpp4=0,s_Kd4=0,s_KdG=0;       //方向环
+float s_Kp5=0,s_Ki5=0;                      //z轴角速度环
 
-float s_KpS=0,s_KdS=0,s_KpMarc = 0;              //舵机控制,翻滚
-float single_Velocity = 140, Single_Height=40;                  //单边桥升高高度
+float s_KpS=0,s_KiS=0,s_KpMarc = 0;              //舵机控制,翻滚
+float single_Velocity = 140, Single_Height = 60;                  //单边桥升高高度
 float s_KpJ=0;                      //跳跃收腿比例系数
 
 float TorqueL=0,TorqueR=0;          //输出力矩
@@ -126,12 +127,28 @@ void Set_SERVO_Rectangular(float L_X,float L_Y,float R_X,float R_Y)
     RSERVO_SET_ANGLE(Beta+90,270-Alpha);
 }
 
-void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
+void Get_Average_Speed(float* Speed_Avg, uint16_t Get_Num)
+{
+    static uint8_t Cnt = 0;
+    static float Speed_Sum = 0;
+
+    Speed_Sum += (Motor_Speed_L + Motor_Speed_R) / 2;
+    Cnt += 1;
+    if(Cnt >= Get_Num)
+    {
+        *Speed_Avg = Speed_Sum / Cnt;
+        Speed_Sum = 0;
+        Cnt = 0;
+    }
+}
+
+void MK_Jump(float Length_Start,float Length_Jump,float Length_End)
 {
     static float Count = 0;
     static uint16_t Start_Time = 0;
     static float Length = 140;
     static uint8_t Jump_Times = 0;
+    static float KpV_Origin = 0,KpP_Origin = 0;
 
     if(Limit_Flag)  Jump_Flag = 0;
     if(!Jump_Flag)  Start_Time += 1;
@@ -139,7 +156,6 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
     switch (Jump_Flag)
     {
         case 0:                     //保持为0，不跳等待指令
-
 //            if(Start_Time >= 600)        //自己跳那就从0自己进入喔
 //            {
 //                Start_Time = 0;
@@ -148,6 +164,8 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
 //            }
             if(blockflag == 1)
             {
+                KpV_Origin = s_Kp3;
+                KpP_Origin = s_Kp1;
                 Jump_Flag += 1;
                 system_start();
             }
@@ -155,10 +173,11 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
         case 1:                     //收腿到最低
             if(Jump_Times < Max_Jump_Times)
             {
-                Set_SERVO_Rectangular(X,Length_Start, X, Length_Start);
+                LY = Length_Start;
+                RY = Length_Start;
                 Count += system_getval_ms();
                 system_start();
-                if(Count >= 20)          //收腿等一会
+                if(Count >= 60)          //收腿等一会
                 {
                     Jump_Times += 1;
                     Count = 0;
@@ -178,12 +197,14 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
                 break;
             }
             break;
-        case 2:                     //伸腿
-            Set_SERVO_Rectangular(X,Length_Jump, X, Length_Jump);
+        case 2:                      //伸腿
+            s_Kp3 = 1.2;            //速度环给小
+            LY = Length_Jump;
+            RY = Length_Jump;
             Length = Length_Jump;
             Count += system_getval_ms();
             system_start();
-            if(Count >= 100)         //伸腿后等一会
+            if(Count >= 80)         //伸腿后等一会
             {
                 Count = 0;
                 Jump_Flag += 1;
@@ -194,7 +215,8 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
             Length -= s_KpJ * (Length - Length_End);
             if(Length - Length_End < 2) Length = Length_End;
 
-            Set_SERVO_Rectangular(X,Length, X, Length);
+            LY = Length;
+            RY = Length;
             if(Length == Length_End)
             {
                 Count = 0;
@@ -207,6 +229,9 @@ void MK_Jump(float X,float Length_Start,float Length_Jump,float Length_End)
             system_start();
             if(Count >= 300)
             {
+                s_Kp3 = KpV_Origin;
+                s_Kp1 = KpP_Origin;
+                Count = 0;
                 Jump_Flag = 0;
                 system_getval();
             }
@@ -230,14 +255,29 @@ float Bal_Gyro(float Target_Gyro)
     return OutPut;
 }
 
+float Bal_Z_Gyro(float Target_Gyro)
+{
+    float Err = Target_Gyro - icm_data.gyro_z, OutPut = 0;
+    static float Err_Sum = 0;
+
+    Err /= 100;
+    Err_Sum += Err;
+    Err_Sum = Err_Sum > 10 ? 10 : Err_Sum;
+    Err_Sum = Err_Sum < -10 ? -10 : Err_Sum;
+
+    OutPut = s_Kp5 * Err + s_Ki5 * Err_Sum;
+
+    OutPut = OutPut > Max_Delta ? Max_Delta : OutPut;
+    OutPut = OutPut <-Max_Delta ?-Max_Delta : OutPut;                  //输出限幅
+
+    return OutPut;
+}
+
 float Bal_Pitch(float Target_Pitch)
 {
     float Err = 0, OutPut = 0;
     static float Last_Err = 0;
 
-//    if(singleflag == 1 || singleflag == 2)
-//        Err = 95 - 90 - eulerAngle.pitch;
-//    else
     Err = Target_Pitch - eulerAngle.pitch;
 
     Err /= 100;
@@ -275,7 +315,7 @@ float Bal_Vel(float Target_Vel)
 float Bal_ACC(float Target_Acc)
 {
     static float Vel_Last = 0 , Err_Last = 0;
-    float Vel_Now = -(- Motor_Speed_L + Motor_Speed_R)/2, Acc_Now = Vel_Now - Vel_Last;
+    float Vel_Now = -(Motor_Speed_L + Motor_Speed_R)/2, Acc_Now = Vel_Now - Vel_Last;
     float Err = (Target_Acc - Acc_Now) / 1000, OutPut = 0;
     Vel_Last = Vel_Now;
 
@@ -320,54 +360,61 @@ float Bal_VMC_Vel(float Target_Vel)
 
 float Bal_Turn(float Bias)
 {
-    float OutPut = 0, Err = Bias / 100;
+    float OutPut = 0, Err = Bias / 10;
     static float Last_Err = 0;
 
     OutPut = - s_Kp4 * Err - s_Kpp4 * fabs(Err) * Err - s_Kd4 * (Err - Last_Err) - s_KdG * icm_data.gyro_z / 10;
 
     Last_Err = Err;
 
-    OutPut> Max_Delta? Max_Delta:OutPut;
-    OutPut<-Max_Delta?-Max_Delta:OutPut;
+//    OutPut> Max_Delta? Max_Delta:OutPut;
+//    OutPut<-Max_Delta?-Max_Delta:OutPut;
+    OutPut> Max_Z_Gyro? Max_Z_Gyro:OutPut;
+    OutPut<-Max_Z_Gyro?-Max_Z_Gyro:OutPut;
 
     return OutPut;
 }
 
-float Bal_Marc()
+float Bal_Marc(float Target_GyroZ)
 {
-    float DeltaV = - icm_data.gyro_z * 2.8;                        //根据角速度推算左右轮速度差
-//    float DeltaV = - Motor_Speed_L / 60 + Motor_Speed_R / 60;    //左右轮速度差，左减右
-    static float DeltaV_Last = 0;
     float OutPut = 0;
 
-    LowPassFliter(500, &DeltaV, DeltaV_Last);
+    OutPut = - s_KpMarc * Target_GyroZ;
 
-    OutPut = 2.318 * DeltaV;        //线性拟合出的高度差,单位是mm，别几把算半天不对劲
+    OutPut = OutPut > 15 ? 15 : OutPut;
+    OutPut = OutPut < -15 ? -15 : OutPut;
 
     return OutPut;
 }
 
-void Bal_Roll(float* LY, float* RY)
+void Bal_Roll(float Target_Roll, float* LY, float* RY)
 {
-    float Err = - eulerAngle.roll;
-    static float Err_Last = 0;
+    float Err = Target_Roll - eulerAngle.roll;
+    static float Err_Last = 0, Err_Sum = 0;
     static float OutPut = 0;                    //Output是两腿高度差递增值
 
-    if(singleflag != 0)
-    {
-        LowPassFliter(2000, &Err, Err_Last);
-        OutPut = s_KpS * Err + s_KdS * icm_data.gyro_y;
-        Err_Last = Err;
+    Err_Sum += Err;                             //误差累积
+    Err_Sum = Err_Sum > 100 ? 100 : Err_Sum;
+    Err_Sum = Err_Sum < -100 ? -100 : Err_Sum;
 
+    LowPassFliter(2000, &Err, Err_Last);
+
+    OutPut = s_KpS * Err + s_KiS * Err_Sum;
+    Err_Last = Err;
+    if(singleflag == 1 || singleflag == 2)
+    {
+        *LY = 30 + OutPut;
+        *RY = 30 - OutPut;
+    }
+    else if(singleflag > 2)
+    {
         *LY = Single_Height + OutPut;
         *RY = Single_Height - OutPut;
     }
-    else if(!singleflag)
+    else
     {
-        OutPut = Bal_Marc();
-
-        *LY = Y_Init - fabs(OutPut) + OutPut;
-        *RY = Y_Init - fabs(OutPut) - OutPut;
+        *LY = Y_Init;
+        *RY = Y_Init;
     }
 
     *LY = *LY > Max_Roll ? Max_Roll : *LY;
@@ -380,22 +427,11 @@ void Bal_Roll(float* LY, float* RY)
 void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float RY)
 {
     float L_Temp = 0,R_Temp = 0;
-//    float SpeedL = Motor_Speed_L, SpeedR = Motor_Speed_R;
-//    L_Temp = SpeedL > 0 ? Target_Torque * (1 - Target_Delta) : Target_Torque * (1 + Target_Delta);       //前进时外侧加速，内侧减速；后退时候内侧加速，外侧减速
-//    R_Temp = SpeedR > 0 ? Target_Torque * (1 + Target_Delta) : Target_Torque * (1 - Target_Delta);
 
-//    if(singleflag)
-//    {
-        L_Temp = Target_Torque - Target_Delta;
-        R_Temp = Target_Torque + Target_Delta;
-//    }
-//    else
-//    {
-//        L_Temp = SpeedL > 0 ? Target_Torque * (1 - Target_Delta) : Target_Torque * (1 + Target_Delta);       //前进时外侧加速，内侧减速；后退时候内侧加速，外侧减速
-//        R_Temp = SpeedR > 0 ? Target_Torque * (1 + Target_Delta) : Target_Torque * (1 - Target_Delta);
-//    }
+    L_Temp = Target_Torque - Target_Delta;
+    R_Temp = Target_Torque + Target_Delta;
 
-    if(singleflag)
+    if(singleflag > 2)
     {
         if(LY < RY - 10)
         {
@@ -423,17 +459,27 @@ void Bal_Torque_Delta(float Target_Torque, float Target_Delta, float LY, float R
 float Pole2Win(float Basic_Target)
 {
     static float Temp = 0;
-    static uint8_t Status = 0;          //0:原速，1：加速，2：减速
-    float Up = Up_Target * 20, Down = Down_Target * 20;
+    uint8_t Status = 0;          //0:原速，1：加速，2：减速
+    float Up = Basic_Target * Up_K, Down = Basic_Target * Down_K;
 
-    if(longest_white_col[1] < Area_Up && fabs(Bias) < 10) Status = 1;
-    else if(longest_white_col[1] > Area_Down || fabs(Bias) > 30) Status = 2;
+    if(singleflag) return Basic_Target;
+
+    if(GetCurve(MT9V03X_W - 1, longest_white_col[1],0) < 0.9
+            && GetCurve(MT9V03X_W - 1, longest_white_col[1],1) < 0.9
+            && longest_white_col[1] < Area_Up && fabs(Bias) < 20)
+        Status = 1;
+    else if(longest_white_col[1] > Area_Down || fabs(Bias) > 30 )
+        Status = 2;
+    else Status = 0;
+
+    K_Push = K_Push > 1 ? 1 : K_Push;
+    K_Push = K_Push < 0 ? 0 : K_Push;
 
     switch (Status)
     {
         case 0:
             Temp += K_Push * (Basic_Target - Temp);              //细分加减速，0-1对应加减速平滑程度，1为不细分
-            if(fabs(Basic_Target - Temp) < 5) Temp = Basic_Target;
+            if(fabs(Basic_Target - Temp) < 100) Temp = Basic_Target;
             break;
         case 1:
             Temp += K_Push * (Up - Temp);                 //加速加速加速！！！
@@ -455,29 +501,34 @@ float Pole2Win(float Basic_Target)
 
 void MK_Balance(float Target_Vel,float Bias,float Target_Height)
 {
-    static float Target_Gyro = 0, Target_Delta = 0, Target_Torque = 0;
+    static float Target_Gyro = 0, Target_Delta = 0, Target_Torque = 0, Target_Z_Gyro = 0, Target_Roll = 0;
     static float Target_X = X_Init;
     static uint16_t Time = 0;    //进入函数次数，分频使用
-//    static float Vel = 0;              //速度决策后的目标速度
+    static float Vel = 0;              //速度决策后的目标速度
 
     if(Time % 5 == 0)                           //五分频，角度5ms周期
     {
         if(Time % 10 == 0)                      //十分频，速度10ms周期
         {
-//            Vel = Pole2Win(Target_Vel);
-            Target_Delta = Bal_Turn(Bias);                  //转向差速
-            Bal_Roll(&LY,&RY);                              //翻滚角控制
+            Vel = Pole2Win(Target_Vel);
+            Target_Z_Gyro = Bal_Turn(Bias);
+            Target_Roll = Bal_Marc(Target_Z_Gyro);
+//            Target_Delta = Bal_Turn(Bias);                  //转向差速
         }
-        Target_X = Bal_VMC_Vel(Target_Vel);           //纯舵机速度环
+
+        Bal_Roll(Target_Roll,&LY,&RY);                              //翻滚角控制
+        Target_X = Bal_VMC_Vel(Vel);           //纯舵机速度环
         Target_Gyro = Bal_Pitch(Balance_Angle - 90);        //角度环5ms周期
 
-        MK_Jump(Target_X, 30, 140, 40);         //跳跃！
+        MK_Jump(30, 140, 40);         //跳跃！
     }
+    Target_Delta = Bal_Z_Gyro(Target_Z_Gyro);
     Target_Torque = Bal_Gyro(Target_Gyro);                  //不分频，角速度1ms周期
 
     Bal_Torque_Delta(Target_Torque, Target_Delta, LY, RY);  //差速输出
 
-    if(!Limit_Flag && (Jump_Flag == 0 || Jump_Flag == 4))Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
+    if(!Limit_Flag && Jump_Flag != 2)Set_SERVO_Rectangular(Target_X, LY, Target_X, RY);                      //设置舵机打角
+    else if(Jump_Flag == 2) Set_SERVO_Rectangular(X_Init, LY, X_Init, RY);
 
     Time = Time > 16000 ? 0 : Time + 1;                         //计时限幅
 }

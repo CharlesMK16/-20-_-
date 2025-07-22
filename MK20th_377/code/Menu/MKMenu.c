@@ -19,7 +19,7 @@ uint8_t Menu_Flag=1;
 //结构体初始化//菜单定义,在这里将每一个菜单的关联设置好Menu
 
 extern Menu Menu1_1[6];
-extern Menu Menu2_1[5];
+extern Menu Menu2_1[6];
 extern Menu Menu2_2[4];
 extern Menu Menu2_3[5];
 extern Menu Menu2_4[6];
@@ -35,13 +35,14 @@ Menu Menu1_1[6] = // 第1级 主菜单
 	{6, "Camera", TYPE_SUBMENU, Menu2_5, NULL, NULL},
     {6, "Elements", TYPE_SUBMENU, Menu2_6, NULL, NULL},
 };
-Menu Menu2_1[5] =  // 第2级 转向PID菜单
+Menu Menu2_1[6] =  // 第2级 转向PID菜单
 {
-    {5, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
-    {5, "Kp2_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kpp4},
-    {5, "Kd_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kd4},
-    {5, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
-    {5, "Kp_Marc", TYPE_PARAM, NULL, Menu1_1, &s_KpMarc},
+    {6, "Kp_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kp4},
+    {6, "Kp2_Turn", TYPE_PARAM, NULL, Menu1_1, &s_Kpp4},
+    {6, "Kd_Gyro", TYPE_PARAM, NULL, Menu1_1, &s_KdG},
+    {6, "Kp_Marc", TYPE_PARAM, NULL, Menu1_1, &s_KpMarc},
+    {6, "Kp_GyroZ", TYPE_PARAM, NULL, Menu1_1, &s_Kp5},
+    {6, "Ki_GyroZ", TYPE_PARAM, NULL, Menu1_1, &s_Ki5},
 
 };
 Menu Menu2_2[4] =  // 第2级 直立环PID菜单
@@ -62,8 +63,8 @@ Menu Menu2_3[5] =  // 第2级 速度环PID菜单
 Menu Menu2_4[6] =  // 第2级 速度决策菜单
 {
     {6, "Speed", TYPE_PARAM, NULL, Menu1_1, &Target},
-    {6, "Up_Target", TYPE_PARAM, NULL, Menu1_1, &Up_Target},
-    {6, "Down_Target", TYPE_PARAM, NULL, Menu1_1, &Down_Target},
+    {6, "Up_K", TYPE_PARAM, NULL, Menu1_1, &Up_K},
+    {6, "Down_K", TYPE_PARAM, NULL, Menu1_1, &Down_K},
     {6, "Up_Area", TYPE_PARAM, NULL, Menu1_1, &Area_Up},
     {6, "Down_Area", TYPE_PARAM, NULL, Menu1_1, &Area_Down},
     {6, "K_Push", TYPE_PARAM, NULL, Menu1_1, &K_Push},
@@ -74,14 +75,14 @@ Menu Menu2_5[6] =  // 第2级 摄像头菜单
     {6, "Bias_Up", TYPE_PARAM, NULL, Menu1_1, &Bias_Up},
     {6, "Bias_Down", TYPE_PARAM, NULL, Menu1_1, &Bias_Down},
     {6, "Exposure", TYPE_PARAM, NULL, Menu1_1, &Exp_Time},
-    {6, "Special_Up", TYPE_PARAM, NULL, Menu1_1, &Special_Up},
-    {6, "Special_Down", TYPE_PARAM, NULL, Menu1_1, &Special_Down},
+    {6, "Barrier_Gain", TYPE_PARAM, NULL, Menu1_1, &Barrier_Gain},
+    {6, "Block_Gain", TYPE_PARAM, NULL, Menu1_1, &Block_Gain},
 };
 Menu Menu2_6[6] =  // 第2级 特殊元素菜单
 {
-    {6, "Jump_Dis", TYPE_PARAM, NULL, Menu1_1, &Jump_Dis},
+    {6, "Single_Dis", TYPE_PARAM, NULL, Menu1_1, &Single_Dis},
     {6, "Kp_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KpS},
-    {6, "Kd_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KdS},
+    {6, "Ki_Roll", TYPE_PARAM, NULL, Menu1_1, &s_KiS},
     {6, "Kp_Jump", TYPE_PARAM, NULL, Menu1_1, &s_KpJ},
     {6, "Single_V", TYPE_PARAM, NULL, Menu1_1, &single_Velocity},
     {6, "Single_H", TYPE_PARAM, NULL, Menu1_1, &Single_Height},

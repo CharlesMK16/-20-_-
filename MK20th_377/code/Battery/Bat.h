@@ -3,7 +3,7 @@
 #include "MyDevice.h"
 
 #define ADC_12          122         //12v对应的adc值
-#define Max_Bat         13.6
+#define Max_Bat         12.6
 #define Min_Bat         11.1
 #define Warning_Bat     11.6
 

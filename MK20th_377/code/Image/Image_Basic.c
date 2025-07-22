@@ -458,14 +458,39 @@ void Width_Identify()
 
 }
 
+//点集三角滤波
+void blur_points(uint16_t pts_in[], int num, uint16_t pts_out[])
+{
+#define Blue_Size (9)
+    zf_assert(Blue_Size&1);
+    int half=Blue_Size>>1;
+    for (int i = 0; i < num; i++)
+    {
+        float temp = 0;
+        for (int j = -half; j <= half; j++)
+        {
+            temp += (float)pts_in[func_limit_ab(MT9V03X_H - i - 1 + j,MT9V03X_H - num - 1, MT9V03X_H - 1)] * (half + 1 - abs(j));
+        }
+        pts_out[MT9V03X_H - i - 1] = (uint16_t)func_limit_ab((temp / ((half + 1) * (half + 1))),0,MT9V03X_W - 1);
+    }
+#undef Blue_Size
+}
+
 void CenterLine_Calculate()
 {
-    Boundary_Limit();
+//    uint16_t Temp[MT9V03X_H];
 
+    Boundary_Limit();
     for(uint8_t i = MT9V03X_H - 1; i > longest_white_col[1]; i --)
     {
         centerline[i] = (leftside[i] + rightside[i]) / 2;
+        if(abs(centerline[i] - centerline[i + 1]) > 4 && i < MT9V03X_H - 1)
+        {
+            centerline[i] = centerline[i] * 0.2 + centerline[i + 1] * 0.8;
+        }
     }
+//    blur_points(Temp, MT9V03X_H - 1 - longest_white_col[1], centerline);
+
     for(uint8_t i = longest_white_col[1] - 1; i > 0; i --)
     {
         centerline[i] = mid_line;
@@ -523,26 +548,28 @@ void offset_process(void)
 
 void Special_Bias()
 {
-    if(left_ring == 2 || left_ring == 3 || left_ring == 4)
+    static int16_t Bias_Last = 0;
+    if(left_ring)
     {
-//        Circle_Bias(0);                     //计算左圆环前瞻
-//        Bias_Up = Special_Up;
-//        Bias_Down = Special_Down;
-//        Bias = - abs(C);
-        Bias = Bias < 0 ? Bias:0;
+        Bias = Bias * 0.8 + Bias_Last * 0.2;
+        if(left_ring == 2 || left_ring == 3 || left_ring == 4)
+        {
+            Bias = Bias < 0 ? Bias : 0;
+        }
     }
-    else if(right_ring == 2|| right_ring == 3 || right_ring == 4)
+    else if(right_ring)
     {
-//        Circle_Bias(1);                     //计算右圆环前瞻
-//        Bias_Up = Special_Up;
-//        Bias_Down = Special_Down;
-//        Bias = abs(Bias);
-        Bias = Bias > 0 ? Bias:0;
-    }                                                   //嘻嘻，想不到我的特殊圆环吧
+        Bias = Bias * 0.8 + Bias_Last * 0.2;
+        if(right_ring == 2 || right_ring == 3 || right_ring == 4)
+        {
+            Bias = Bias > 0 ? Bias : 0;
+        }
+    }                                                 //嘻嘻，想不到我的特殊圆环吧
 
-    if(blockflag && Jump_Flag != 4) Bias /= 8;
+    if(blockflag && Jump_Flag != 4) Bias = 0;
 
-//    if(singleflag == 1 ||singleflag == 2 || singleflag == 3) Bias *= 1.5;
+//    if(singleflag == 1 ||singleflag == 2 || singleflag == 3) Bias = 0;
+    Bias_Last = Bias;
 }
 
 void Circle_Bias(uint8_t Dir)
@@ -572,12 +599,12 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
 
     Bias_Dis = Bias_Down - Bias_Up;
 
-    for(uint8_t i = (MT9V03X_H - longest_white_col[1]) / 2 + longest_white_col[1]; i > longest_white_col[1] + 6; i --)  //老铁666
+    for(uint8_t i = MT9V03X_H / 2; i > longest_white_col[1] + 6; i --)  //老铁666
     {
-        if(abs(centerline[i - 5] - centerline[i]) > 10
-                && abs(centerline[i - 3] - centerline[i + 2]) > 10
-                && abs(centerline[i - 1] - centerline[i + 4]) > 10)
-//                && ((leftside[i - 5] == 0 && leftside[i] != 0) || (rightside[i - 5] == MT9V03X_W - 1 && rightside[i] != MT9V03X_W - 1)))
+        if(abs(centerline[i - 5] - centerline[i]) > 12
+                && abs(centerline[i - 3] - centerline[i + 2]) > 12
+                && abs(centerline[i - 1] - centerline[i + 4]) > 12
+                && !left_ring && !right_ring)
         {
             Bias_Up = Bias_Up > i + 5 ? Bias_Up : i + 5;
             break;
@@ -598,13 +625,6 @@ void Bias_Calculate(uint8_t Bias_Down,uint8_t Bias_Up)
     {
         Temp += centerline[i] - mid_line;
     }
-//    Temp = Temp * 0.8 + Temp_Last * 0.2;
-//    Temp_Last = Temp;                                               //误差一阶互补滤波
-
-//    if((Temp - Temp_Last) > 20 * (Bias_Down - Bias_Up + 1)) Temp = Temp_Last + 20 * (Bias_Down - Bias_Up + 1);
-//    else if((Temp_Last - Temp) > 20 * (Bias_Down - Bias_Up + 1))Temp = Temp_Last - 20 * (Bias_Down - Bias_Up + 1);   //限制误差变化
-
-//    Temp_Last = Temp;
 
     Bias = Temp / (Bias_Down - Bias_Up + 1);
 
@@ -818,6 +838,23 @@ float variance(uint16_t x[], uint8_t start,  uint8_t end)
     }
 
     return variance_sum / n;
+}
+
+//起始行 终止行 左/右
+float GetCurve(uint8_t end, uint8_t start, uint8_t ref)
+{
+    int16_t Curve_sum = 0;
+    uint8_t cnt = 0;
+    for (uint8_t i = start + 1; i < end - 1; i++)
+    {
+        //算左右二阶差分
+        Curve_sum += ref ? rightside[i + 1] - 2 * rightside[i] + rightside[i - 1] : leftside[i + 1] - 2 * leftside[i] + leftside[i - 1];
+        cnt++;
+    }
+
+    cnt = !cnt ? 1 : cnt;
+
+    return 1.0 * Curve_sum / cnt;
 }
 
 boolean Linear_Regression(uint16_t* y, uint16_t* x,uint8_t n, float* Slope_Up, float* Slope_Down, float* R2)
